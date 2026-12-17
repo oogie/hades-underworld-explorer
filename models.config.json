@@ -1,0 +1,429 @@
+{
+    "topography": "P/data/topo4c.bin",
+    "models": [
+        {
+            "id": "BS2000",
+            "file": "Tomo_plot/Models_Web/BS2000/BS2000.bin",
+            "metadata": "Tomo_plot/F.files_Web/f.BS2000",
+            "type": "P",
+            "status": "historical",
+            "year": 2000,
+            "citation": "Bijwaard and Spakman (2000)",
+            "urls": [
+                "https://doi.org/10.1046/j.1365-246X.2000.00053.x"
+            ],
+            "group": "utrecht"
+        },
+        {
+            "id": "BSE",
+            "file": "Tomo_plot/Models_Web/BSE/BSE.bin",
+            "metadata": "Tomo_plot/F.files_Web/f.BSE",
+            "type": "P",
+            "status": "historical",
+            "year": 1998,
+            "citation": "Bijwaard et al. (1998)",
+            "urls": [
+                "https://doi.org/10.1029/98JB02467"
+            ],
+            "group": "utrecht"
+        },
+        {
+            "id": "DETOX-P2",
+            "file": "Tomo_plot/Models_Web/DETOX_MODELS/DETOX-P2_from_submachine/DETOX-P2.asc",
+            "metadata": "Tomo_plot/F.files_Web/f.DETOX-P2",
+            "type": "P",
+            "status": "relevant",
+            "year": 2020,
+            "citation": "Hosseini et al. (2020)",
+            "urls": [
+                "https://doi.org/10.1093/gji/ggz394"
+            ],
+            "group": "external"
+        },
+        {
+            "id": "EUR85A",
+            "file": "Tomo_plot/Models_Web/EUR85A/EUR85A",
+            "metadata": "Tomo_plot/F.files_Web/f.EUR85A",
+            "type": "P",
+            "status": "historical",
+            "year": 1991,
+            "citation": "Spakman (1991)",
+            "urls": [
+                "https://doi.org/10.1111/j.1365-246X.1991.tb00828.x"
+            ],
+            "group": "utrecht",
+            "layerBounds": {
+                "x1": -25,
+                "y1": 30,
+                "x2": 45,
+                "y2": 60
+            },
+            "depthRangeKm": {
+                "min": 0,
+                "max": 670
+            }
+        },
+        {
+            "id": "EUR89A",
+            "file": "Tomo_plot/Models_Web/EUR89A+B/EUR89A",
+            "metadata": "Tomo_plot/F.files_Web/f.EUR89A",
+            "type": "P",
+            "status": "historical",
+            "year": 1993,
+            "citation": "Spakman et al. (1993)",
+            "urls": [
+                "https://doi.org/10.1016/0031-9201(93)90142-V"
+            ],
+            "group": "utrecht",
+            "layerBounds": {
+                "x1": -25,
+                "y1": 30,
+                "x2": 45,
+                "y2": 60
+            },
+            "depthRangeKm": {
+                "min": 0,
+                "max": 1420
+            }
+        },
+        {
+            "id": "EUR89B",
+            "file": "Tomo_plot/Models_Web/EUR89A+B/EUR89B",
+            "metadata": "Tomo_plot/F.files_Web/f.EUR89B",
+            "type": "P",
+            "status": "historical",
+            "year": 1993,
+            "citation": "Spakman et al. (1993)",
+            "urls": [
+                "https://doi.org/10.1016/0031-9201(93)90142-V"
+            ],
+            "group": "utrecht",
+            "layerBounds": {
+                "x1": -25,
+                "y1": 30,
+                "x2": 45,
+                "y2": 60
+            },
+            "depthRangeKm": {
+                "min": 0,
+                "max": 1420
+            }
+        },
+        {
+            "id": "GAP_P4",
+            "file": "Tomo_plot/Models_Web/GAP_P4/GAP_P4.bin",
+            "metadata": "Tomo_plot/F.files_Web/f.GAP_P4",
+            "type": "P",
+            "status": "relevant",
+            "year": 2013,
+            "citation": "Obayashi et al. (2013)",
+            "urls": [
+                "https://doi.org/10.1002/2013GL057401"
+            ],
+            "group": "external"
+        },
+        {
+            "id": "GLAD-M25",
+            "file": "Tomo_plot/Models_Web/GLAD-M25/GLAD-M25_10km-CMB.bin",
+            "metadata": "Tomo_plot/F.files_Web/f.GLAD-M25",
+            "type": "S",
+            "status": "relevant",
+            "year": 2020,
+            "citation": "Lei et al. (2020)",
+            "urls": [
+                "https://doi.org/10.1093/gji/ggaa253"
+            ],
+            "group": "external"
+        },
+        {
+            "id": "GyPSuM_P",
+            "file": "Tomo_plot/Models_Web/GypSum/GyPSuM/MOD_GyPSuM_P.bin",
+            "metadata": "Tomo_plot/F.files_Web/f.GyPSuM_P",
+            "type": "P",
+            "status": "relevant",
+            "year": 2010,
+            "citation": "Simmons et al. (2010)",
+            "urls": [
+                "https://doi.org/10.1029/2010JB007631"
+            ],
+            "group": "external"
+        },
+        {
+            "id": "GyPSuM_S",
+            "file": "Tomo_plot/Models_Web/GypSum/GyPSuM/MOD_GyPSuM_S.bin",
+            "metadata": "Tomo_plot/F.files_Web/f.GyPSuM_S",
+            "type": "S",
+            "status": "relevant",
+            "year": 2010,
+            "citation": "Simmons et al. (2010)",
+            "urls": [
+                "https://doi.org/10.1029/2010JB007631"
+            ],
+            "group": "external"
+        },
+        {
+            "id": "LLNL_G3D_JPS",
+            "file": "Tomo_plot/Models_Web/LLNL_G3D_JPS/LLNL_G3D_JPS.bin",
+            "metadata": "Tomo_plot/F.files_Web/f.LLNL_G3D_JPS",
+            "type": "P",
+            "status": "relevant",
+            "year": 2015,
+            "citation": "Simmons et al. (2015, 2019)",
+            "urls": [
+                "https://doi.org/10.1002/2015GL066237",
+                "https://doi.org/10.1093/gji/ggz102"
+            ],
+            "group": "external"
+        },
+        {
+            "id": "LLNL_G3Dv3",
+            "file": "Tomo_plot/Models_Web/LLNL_G3DVv3_Vp_Simmons_2012/MOD_LLNL_G3Dv3.bin",
+            "metadata": "Tomo_plot/F.files_Web/f.LLNL_G3Dv3",
+            "type": "P",
+            "status": "relevant",
+            "year": 2012,
+            "citation": "Simmons et al. (2012)",
+            "urls": [
+                "https://doi.org/10.1029/2012JB009525"
+            ],
+            "group": "external"
+        },
+        {
+            "id": "MIT-P08",
+            "file": "Tomo_plot/Models_Web/Li_Hilst_2008/MIT-2008.bin",
+            "metadata": "Tomo_plot/F.files_Web/f.MIT-P08",
+            "type": "P",
+            "status": "relevant",
+            "year": 2008,
+            "citation": "Li et al. (2008)",
+            "urls": [
+                "https://doi.org/10.1029/2007GC001806"
+            ],
+            "group": "external"
+        },
+        {
+            "id": "P+S_Votes",
+            "file": "Tomo_plot/Models_Web/VoteMaps/P+S_votes.bin",
+            "metadata": "Tomo_plot/F.files_Web/f.P+S_Votes",
+            "type": "votemap",
+            "status": "relevant",
+            "year": 2017,
+            "citation": "Shephard et al. (2017)",
+            "urls": [
+                "https://doi.org/10.1038/s41598-017-11039-w"
+            ],
+            "group": "external",
+            "voteComposition": "P+S"
+        },
+        {
+            "id": "P06_3Dloc",
+            "file": "Tomo_plot/Models_Web/UU-P06/P06_3Dloc.bin",
+            "metadata": "Tomo_plot/F.files_Web/f.P06_3Dloc",
+            "type": "P",
+            "status": "relevant-historical",
+            "year": 2007,
+            "citation": "Amaru (2007), PhD thesis",
+            "urls": [
+                "https://dspace.library.uu.nl/items/8b7df9ed-f47f-4af8-8496-83b5c02fb5cd/full"
+            ],
+            "group": "utrecht"
+        },
+        {
+            "id": "P06_CSloc",
+            "file": "Tomo_plot/Models_Web/UU-P06/P06_CSloc.bin",
+            "metadata": "Tomo_plot/F.files_Web/f.P06_CSloc",
+            "type": "P",
+            "status": "relevant-historical",
+            "year": 2007,
+            "citation": "Amaru (2007), PhD thesis",
+            "urls": [
+                "https://dspace.library.uu.nl/items/8b7df9ed-f47f-4af8-8496-83b5c02fb5cd/full"
+            ],
+            "group": "utrecht"
+        },
+        {
+            "id": "P_Votes",
+            "file": "Tomo_plot/Models_Web/VoteMaps/P_Votes.bin",
+            "metadata": "Tomo_plot/F.files_Web/f.P_Votes",
+            "type": "votemap",
+            "status": "relevant",
+            "year": 2017,
+            "citation": "Shephard et al. (2017)",
+            "urls": [
+                "https://doi.org/10.1038/s41598-017-11039-w"
+            ],
+            "group": "external",
+            "voteComposition": "P"
+        },
+        {
+            "id": "REVEAL_p",
+            "file": "Tomo_plot/Models_Web/REVEAL/REVEAL_p.asc",
+            "metadata": "Tomo_plot/F.files_Web/f.REVEAL_p",
+            "type": "P",
+            "status": "relevant",
+            "year": 2024,
+            "citation": "Thrastarson et al. (2024)",
+            "urls": [
+                "https://doi.org/10.1785/0120230273"
+            ],
+            "group": "external"
+        },
+        {
+            "id": "REVEAL_sv",
+            "file": "Tomo_plot/Models_Web/REVEAL/REVEAL_sv.asc",
+            "metadata": "Tomo_plot/F.files_Web/f.REVEAL_sv",
+            "type": "S",
+            "status": "relevant",
+            "year": 2024,
+            "citation": "Thrastarson et al. (2024)",
+            "urls": [
+                "https://doi.org/10.1785/0120230273"
+            ],
+            "group": "external"
+        },
+        {
+            "id": "S40RTS",
+            "file": "Tomo_plot/Models_Web/S40RTS/S40RTS.d3int.bin",
+            "metadata": "Tomo_plot/F.files_Web/f.S40RTS",
+            "type": "S",
+            "status": "relevant",
+            "year": 2011,
+            "citation": "Ritsema et al. (2011)",
+            "urls": [
+                "https://doi.org/10.1111/j.1365-246X.2010.04884.x"
+            ],
+            "group": "external"
+        },
+        {
+            "id": "SAVANI",
+            "file": "Tomo_plot/Models_Web/SAVANI/SAVANI_d3int.bin",
+            "metadata": "Tomo_plot/F.files_Web/f.SAVANI",
+            "type": "S",
+            "status": "relevant",
+            "year": 2014,
+            "citation": "Auer et al. (2014)",
+            "urls": [
+                "https://doi.org/10.1002/2013JB010773"
+            ],
+            "group": "external"
+        },
+        {
+            "id": "SEMUCB-WM1",
+            "file": "Tomo_plot/Models_Web/SEMUCB-WM1/UCB/SEMUCB-WM1.bin",
+            "metadata": "Tomo_plot/F.files_Web/f.SEMUCB-WM1",
+            "type": "S",
+            "status": "relevant",
+            "year": 2014,
+            "citation": "French and Romanowicz (2014)",
+            "urls": [
+                "https://doi.org/10.1093/gji/ggu334"
+            ],
+            "group": "external"
+        },
+        {
+            "id": "SL2013sv",
+            "file": "Tomo_plot/Models_Web/SL2013sv_Schaefer_Lebedev/SL2013sv_0.5d-grd_v0.5m/SL2013sv.bin",
+            "metadata": "Tomo_plot/F.files_Web/f.SL2013sv",
+            "type": "S",
+            "status": "relevant",
+            "year": 2013,
+            "citation": "Schaeffer and Lebedev (2013)",
+            "urls": [
+                "https://doi.org/10.1093/gji/ggt095"
+            ],
+            "group": "external"
+        },
+        {
+            "id": "S_Votes",
+            "file": "Tomo_plot/Models_Web/VoteMaps/S_votes.bin",
+            "metadata": "Tomo_plot/F.files_Web/f.S_Votes",
+            "type": "votemap",
+            "status": "relevant",
+            "year": 2017,
+            "citation": "Shephard et al. (2017)",
+            "urls": [
+                "https://doi.org/10.1038/s41598-017-11039-w"
+            ],
+            "group": "external",
+            "voteComposition": "S"
+        },
+        {
+            "id": "TX2015",
+            "file": "Tomo_plot/Models_Web/TX2015/TX2015outgoing/TX2015_d3int.bin",
+            "metadata": "Tomo_plot/F.files_Web/f.TX2015",
+            "type": "S",
+            "status": "relevant",
+            "year": 2016,
+            "citation": "Lu and Grand (2016)",
+            "urls": [
+                "https://doi.org/10.1093/gji/ggw072"
+            ],
+            "group": "external"
+        },
+        {
+            "id": "TX2019slab_P",
+            "alias": "TX2019_P",
+            "file": "Tomo_plot/Models_Web/TX2019slab/TX2019_P.bin",
+            "metadata": "Tomo_plot/F.files_Web/f.TX2019slab_P",
+            "type": "P",
+            "status": "relevant",
+            "year": 2019,
+            "citation": "Lu et al. (2019)",
+            "urls": [
+                "https://doi.org/10.1029/2019JB017448"
+            ],
+            "group": "external"
+        },
+        {
+            "id": "TX2019slab_S",
+            "alias": "TX2019_S",
+            "file": "Tomo_plot/Models_Web/TX2019slab/TX2019_S.bin",
+            "metadata": "Tomo_plot/F.files_Web/f.TX2019slab_S",
+            "type": "S",
+            "status": "relevant",
+            "year": 2019,
+            "citation": "Lu et al. (2019)",
+            "urls": [
+                "https://doi.org/10.1029/2019JB017448"
+            ],
+            "group": "external"
+        },
+        {
+            "id": "UU-P07",
+            "file": "Tomo_plot/Models_Web/UU-P07/P07.bin",
+            "metadata": "Tomo_plot/F.files_Web/f.UU-P07",
+            "type": "P",
+            "status": "recommended",
+            "year": 2007,
+            "citation": "Amaru (2007), PhD thesis",
+            "urls": [
+                "https://dspace.library.uu.nl/items/8b7df9ed-f47f-4af8-8496-83b5c02fb5cd/full"
+            ],
+            "group": "utrecht"
+        },
+        {
+            "id": "UU-P07_NL",
+            "file": "Tomo_plot/Models_Web/UU-P07_NL/P07_NL.bin",
+            "metadata": "Tomo_plot/F.files_Web/f.UU-P07_NL",
+            "type": "P",
+            "status": "relevant-historical",
+            "year": 2007,
+            "citation": "Amaru (2007), PhD thesis; called P06_NL in the thesis",
+            "urls": [
+                "https://dspace.library.uu.nl/items/8b7df9ed-f47f-4af8-8496-83b5c02fb5cd/full"
+            ],
+            "group": "utrecht"
+        },
+        {
+            "id": "UU-P26_Beta",
+            "file": "Tomo_plot/Models_Web/UU-P26_Beta/UU_0.4_H2.5_CS2_Y2_Z1_SD3_2.0.bin",
+            "metadata": "Tomo_plot/F.files_Web/f.UU-P26_Beta",
+            "type": "P",
+            "status": "work-in-progress",
+            "year": 2026,
+            "citation": "Spakman (2026), new global P-wave anomaly model",
+            "urls": [],
+            "group": "utrecht"
+        }
+    ]
+}

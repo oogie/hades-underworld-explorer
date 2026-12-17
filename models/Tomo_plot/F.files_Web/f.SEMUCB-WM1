@@ -1,0 +1,22 @@
+    \ SEMUCB-WM1: French and Romanowizc 2015
+    TOMO_TYPE=S
+
+     DIR=$TOMO_PLOT/Models_Web/SEMUCB-WM1/UCB
+    \ tomo-model
+    FILE1=$DIR/SEMUCB-WM1.bin
+    FILE2=$DIR
+    FILE3=$DIR
+    FILE4=$DIR                                      
+    FILE5=$DIR  
+    FILE6=$DIR
+    MAP=hi
+    EVENTS=$P/data/events_AK135_geocentric_2000
+
+
+
+
+
+
+
+
+

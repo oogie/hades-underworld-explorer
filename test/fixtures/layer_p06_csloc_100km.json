@@ -1,0 +1,7 @@
+{
+  "jobId": "layer-p06-csloc-100km",
+  "mode": "layer",
+  "modelId": "P06_CSloc",
+  "layer": { "depth": 100, "xazp": 0, "yazp": 0, "azp": 90, "x1": -180, "y1": -90, "x2": 180, "y2": 90, "interpolation": 1 },
+  "plot": { "contourMin": -2.5, "contourMax": 2.5, "legend": true }
+}

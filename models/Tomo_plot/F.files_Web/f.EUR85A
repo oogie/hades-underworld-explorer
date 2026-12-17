@@ -1,0 +1,13 @@
+    DIR=$TOMO_PLOT/Models_Web/EUR85A              
+
+    TOMO_TYPE=P
+    iter=16
+    FILE1=$DIR/EUR85A       
+    FILE2=$DIR/lsqr/ls.shm16
+    FILE3=$DIR/lsqr/ls.sp16
+    FILE4=$DIR/hitcount/cell.hitcount.log10
+    FILE5=$DIR/syn.shm
+    FILE6=$DIR/syn.spk
+    MAP=hi
+ MAP=$P/data/world1c_gmt
+    EVENTS=$P/data/events_AK135_geocentric_2000

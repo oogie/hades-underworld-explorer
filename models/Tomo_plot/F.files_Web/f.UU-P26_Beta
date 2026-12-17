@@ -1,0 +1,20 @@
+\  UU_0.4_H2.5_CS2_Y2_Z1_SD3_2.0
+    
+     TOMO_TYPE=P
+DIR=$TOMO_PLOT/Models_Web/UU-P26_Beta
+FILE1=$DIR/UU_0.4_H2.5_CS2_Y2_Z1_SD3_2.0.bin
+FILE2=$DIR/
+FILE3=$DIR/
+FILE4=$DIR/hitcount_log10
+FILE5=$DIR/../Synthetic_models/undefined.bin
+FILE6=$DIR/
+FILE7=$DIR/pathlength_sum_log10
+FILE8=$DIR/pathlength_sum_scaled_log10
+FILE9=$DIR/atadiag_log10
+FILE10=$DIR/atadiag_scaled_log10
+FILE11=$DIR/raydensity_log10
+FILE12=$DIR/column_scaling_log10
+MAP=$P/data/world1c_gmt
+EVENTS= -d $P/data/events_EHB_2021
+Bj_GRID_file=$DIR/../4_Matrix_equation_on_Bj_grid/BASIC_GRID_d3int
+STAG_file=$DIR/../5_Irregular_grid/stag_j_to_k_irregular_H=2.5

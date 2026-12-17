@@ -1,0 +1,62 @@
+@import '../styling/variables.css';
+
+/* sluier over alles, ook de header (z-index 1100) en de Leaflet-panes; het venster in het midden */
+.comp.confirmdialog {
+    position: fixed;
+    inset: 0;
+    z-index: 1200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background: rgb(0 0 0 / .3);
+    animation: confirmdialog-fade .15s ease-out;
+
+    & .box {
+        width: 100%;
+        max-width: 28rem;
+        padding: 1.25rem 1.5rem;
+        border-radius: var(--radius);
+        border-top: 4px solid var(--elm_primary);
+        background: var(--elm_background);
+        color: var(--txt_default);
+        box-shadow: 0 4px 16px rgb(0 0 0 / .3);
+        animation: confirmdialog-rise .15s ease-out;
+
+        & h4 {
+            margin: 0 0 0.25rem;
+        }
+
+        & p {
+            margin: 0 0 1.25rem;
+            line-height: 1.6;
+        }
+
+        & .dontask {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin: -0.5rem 0 1.25rem;
+            cursor: pointer;
+        }
+
+        & .buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.6rem;
+
+            & button {
+                box-shadow: none;
+                min-width: 6rem;
+            }
+        }
+    }
+}
+
+@keyframes confirmdialog-fade {
+    from { opacity: 0; }
+}
+
+@keyframes confirmdialog-rise {
+    from { transform: translateY(0.75rem); opacity: 0; }
+}

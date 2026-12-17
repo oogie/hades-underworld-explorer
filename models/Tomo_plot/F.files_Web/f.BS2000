@@ -1,0 +1,24 @@
+
+    TOMO_TYPE=P
+
+     DIR=$TOMO_PLOT/Models_Web/BS2000
+    \ tomo-model
+    FILE1=$DIR/BS2000.bin
+    FILE2=$DIR
+    FILE3=$DIR
+    FILE4=$DIR/hitlog.bin
+    FILE5=$DIR  
+    FILE6=$DIR
+    MAP=hi
+    \EVENTS=/usr/local/P/data/events_AK135
+    EVENTS=$P/data/events_AK135_geocentric_2000
+
+
+
+
+
+
+
+
+
+

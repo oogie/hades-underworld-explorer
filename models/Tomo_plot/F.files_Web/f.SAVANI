@@ -1,0 +1,23 @@
+    \ SAVANI  Auer_JGRSE_2014 
+
+    TOMO_TYPE=S
+
+     DIR=$TOMO_PLOT/Models_Web/SAVANI/
+    \ tomo-model
+    FILE1=$DIR/SAVANI_d3int.bin
+    FILE2=$DIR
+    FILE3=$DIR
+    FILE4=$DIR                                      
+    FILE5=$DIR  
+    FILE6=$DIR
+    MAP=hi
+    EVENTS=$P/data/events_AK135_geocentric_2000
+
+
+
+
+
+
+
+
+

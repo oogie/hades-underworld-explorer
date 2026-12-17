@@ -1,0 +1,191 @@
+/* De vormen en greepvarianten van slice_tool.js; de grepen zelf, het label en het draailijntje
+   staan in handles.css. Leaflet hangt deze elementen buiten de container van de kaart, dus dit staat
+   bewust niet genest onder .comp.map_canvas. */
+
+
+/* De doorsnede tussen de twee getekende punten: dit is wat -p vastlegt. Bij een
+   reeks zijn dit de twee eindprofielen, en dan zijn ze omgekeerd gekleurd zodat
+   je ziet welke de eerste is en welke de tweede. */
+.slice_line {
+    stroke: var(--elm_primary);
+    fill: none;
+    stroke-linecap: round;
+}
+
+.slice_line_second {
+    stroke: var(--elm_background);
+    fill: none;
+    stroke-linecap: round;
+}
+
+/* De randen: een bredere lijn onder de doorsnede door, waarvan alleen de rand
+   uitsteekt -- een stroke kent in SVG geen eigen rand. Het verschil in dikte is
+   de randdikte aan elke kant, dus houd het klein. */
+.slice_rim_first {
+    stroke: var(--elm_background);
+    fill: none;
+    stroke-linecap: round;
+}
+
+.slice_rim_second {
+    stroke: var(--elm_primary);
+    fill: none;
+    stroke-linecap: round;
+}
+
+/* De tussenliggende doorsnedes van een reeks: uitgerekend, niet aangewezen. In de
+   primaire kleur en dun -- vooral de dikte onderscheidt ze van de twee die je zelf
+   tekent, met een lichte doorzichtigheid als extra hint. */
+.slice_middle {
+    stroke: var(--elm_primary);
+    fill: none;
+    stroke-opacity: .6;
+    stroke-linecap: round;
+}
+
+/* De omhullenden: de lijnen door alle begin- en alle eindpunten. Samen laten ze
+   zien welk oppervlak je zou doorsnijden bij oneindig veel doorsnedes. Ook het boogje om het
+   draaipunt van een draaireeks. Ze liggen over de tussenliggende doorsnedes heen, vandaar donkerder
+   dan --elm_lesser: halverwege naar de inktkleur. */
+.slice_edge {
+    stroke: color-mix(in srgb, var(--elm_lesser), var(--elm_ink) 50%);
+    fill: none;
+    stroke-linecap: round;
+}
+
+/* De carets op de omhullenden: dezelfde kleur, iets zwaarder zodat ze op de dunne
+   lijn leesbaar blijven. Ze wijzen van profiel A naar B, de volgorde van de reeks. */
+.slice_edge_caret {
+    stroke: color-mix(in srgb, var(--elm_lesser), var(--elm_ink) 50%);
+    fill: none;
+    stroke-linecap: round;
+}
+
+/* De centerline van een curve: het bezier-pad van de middelpunten. Zwart en
+   gestippeld, zodat het zich losmaakt van de rode doorsnedes. */
+.slice_center {
+    stroke: var(--elm_ink);
+    fill: none;
+    stroke-linecap: round;
+}
+
+/* De hendellijntjes van de curve: van elk controlepunt naar het middelpunt waar
+   het aan vasthaakt. */
+.slice_handleline {
+    stroke: var(--elm_ink);
+    fill: none;
+}
+
+
+.slice_handle {
+    border-radius: 50%;
+    cursor: grab;
+
+    /* begin gevuld, eind open: zo blijft de richting van de doorsnede zichtbaar,
+       en die bepaalt wat er in het plaatje links en rechts komt. De twee randen
+       zijn even dun en elkaars omkering, net als bij de doorsnedes zelf. De L en
+       de R erin zeggen het nog eens, in de kleur van de rand. */
+    &.handle_start,
+    &.handle_end {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font: bold 9px/1 sans-serif;
+        user-select: none;
+    }
+
+    &.handle_start {
+        background: var(--elm_primary);
+        border-color: var(--elm_background);
+        color: var(--elm_background);
+    }
+
+    &.handle_end {
+        color: var(--elm_primary);
+    }
+
+    /* elke gevulde greep krijgt dezelfde dunne witte rand, zodat ze zich op elke
+       ondergrond losmaken en als één familie lezen */
+    &.handle_center {
+        border-color: var(--elm_background);
+        background: var(--elm_secondary);
+        transform: scale(.8);
+        cursor: move;
+    }
+
+    /* de lengtegreep van de vorm punt + azimut + lengte: schuift alleen langs de lijn, vandaar een
+       pil in de richting van de lijn met een dubbele pijl erin. De greep zelf (door Leaflet geplaatst)
+       is onzichtbaar; de pil is het element erin, dat slice_tool.js met de lijn meedraait. In de kleur
+       van de draaigreep, want ook hij verandert de lijn en niet een punt. */
+    &.handle_length {
+        border: none;
+        border-radius: 0;
+        background: none;
+        box-shadow: none;
+        cursor: grab;
+
+        & > span {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            box-sizing: border-box;
+            width: 26px;
+            height: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--elm_background);
+            border-radius: 7px;
+            background: var(--elm_secondary);
+            color: var(--elm_background);
+            box-shadow: 0 1px 3px rgb(0 0 0 / .35);
+            /* tot slice_tool.js de hoek zet */
+            transform: translate(-50%, -50%);
+        }
+
+        & svg {
+            display: block;
+        }
+    }
+
+    /* controlepunt van de bezier: zwart en vierkant, past bij de zwarte curve */
+    &.handle_control {
+        border-color: var(--elm_background);
+        background: var(--elm_ink);
+        border-radius: 2px;
+    }
+
+    /* een punt van een pad (slicing mode path): als het controlepunt van de curve, zwart en vierkant,
+       passend bij het gestippelde pad */
+    &.handle_path_point {
+        cursor: move;
+    }
+
+    /* het midden van een padstuk: slepen voegt daar een punt in. Kleiner en open, zodat hij zich als
+       "hier kan een punt bij" onderscheidt van de punten die er al zijn */
+    &.handle_path_insert {
+        border-color: var(--elm_ink);
+        border-width: 1.5px;
+        background: var(--elm_background);
+        opacity: .75;
+        cursor: copy;
+
+        &:hover {
+            opacity: 1;
+        }
+    }
+
+    /* de greep die de hele figuur verplaatst: als een middelpuntgreep, maar op ware grootte
+       zodat hij zich onderscheidt van de middelpunten van de losse profielen */
+    &.handle_figure {
+        border-color: var(--elm_background);
+        background: var(--elm_secondary);
+        cursor: move;
+    }
+
+    /* het draaipunt van een draaireeks: rood met een witte rand, in de kleur van de doorsnedes die
+       erdoorheen lopen, zodat het zich losmaakt van de blauwe draaigrepen */
+    &.handle_pivot {
+        background: var(--elm_primary);
+    }
+}

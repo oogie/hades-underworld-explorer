@@ -1,0 +1,49 @@
+@import '../styling/variables.css';
+
+/* de sluier over alles (boven de header, onder de dialogen) met een gestippeld vak erin; alleen zichtbaar
+   terwijl er een bestand boven het venster hangt (.over). De muis gaat erdoorheen, zie drop_zone.js */
+.comp.drop_zone {
+    position: fixed;
+    inset: 0;
+    z-index: 1150;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    background: rgb(255 255 255 / .8);
+    pointer-events: none;
+
+    &.over {
+        display: flex;
+        animation: drop_zone_fade .15s ease-out;
+    }
+
+    & .target {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
+        border: 3px dashed var(--elm_primary);
+        border-radius: var(--radius);
+        color: var(--txt_primary);
+        text-align: center;
+
+        & .icon {
+            font-size: 3em;
+        }
+
+        & p {
+            margin: 0;
+            font-size: 1.3em;
+            font-weight: 700;
+            padding: 0 1rem;
+        }
+    }
+}
+
+@keyframes drop_zone_fade {
+    from { opacity: 0; }
+}

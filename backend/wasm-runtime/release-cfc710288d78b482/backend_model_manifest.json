@@ -1,0 +1,4338 @@
+{
+  "generatedBy": "scripts/generate_backend_model_manifest.js",
+  "generatedAt": "2026-08-04T00:00:00.000Z",
+  "repoRoot": ".",
+  "source": {
+    "metadataDir": "Tomo_plot/F.files_Web",
+    "catalog": "runtime/shared/backend_model_catalog.json"
+  },
+  "productDefinitions": {
+    "data": {
+      "family": "velocity",
+      "label": "Model-native velocity anomaly",
+      "units": "%",
+      "suggestedColorScale": {
+        "min": -1.5,
+        "max": 1.5
+      },
+      "caveats": [
+        "The P- or S-wave identity is supplied by the selected model.",
+        "Compatibility alias; prefer the explicit P or S name in the UI."
+      ]
+    },
+    "P": {
+      "family": "velocity",
+      "wave": "P",
+      "label": "P-wave velocity anomaly",
+      "units": "%",
+      "suggestedColorScale": {
+        "min": -1.5,
+        "max": 1.5
+      },
+      "caveats": [
+        "Only scientifically valid for P-wave models."
+      ]
+    },
+    "S": {
+      "family": "velocity",
+      "wave": "S",
+      "label": "S-wave velocity anomaly",
+      "units": "%",
+      "suggestedColorScale": {
+        "min": -1.5,
+        "max": 1.5
+      },
+      "caveats": [
+        "Only scientifically valid for S-wave models."
+      ]
+    },
+    "Ptemp": {
+      "family": "temperature",
+      "wave": "P",
+      "label": "Temperature anomaly derived from P velocity",
+      "units": "K",
+      "suggestedColorScale": {
+        "min": -250,
+        "max": 250
+      },
+      "caveats": [
+        "Derived temperature anomaly using the legacy Vp_Vs_percent_250K scaling table; not a direct temperature observation or model. Velocity anomalies can have non-thermal causes."
+      ]
+    },
+    "Stemp": {
+      "family": "temperature",
+      "wave": "S",
+      "label": "Temperature anomaly derived from S velocity",
+      "units": "K",
+      "suggestedColorScale": {
+        "min": -250,
+        "max": 250
+      },
+      "caveats": [
+        "Derived temperature anomaly using the legacy Vp_Vs_percent_250K scaling table; not a direct temperature observation or model. Velocity anomalies can have non-thermal causes."
+      ]
+    },
+    "votemap": {
+      "family": "votes",
+      "label": "Tomographic vote map",
+      "units": "vote count/category",
+      "suggestedColorScale": null,
+      "caveats": [
+        "Applicable only to P_Votes, S_Votes, and P+S_Votes."
+      ]
+    }
+  },
+  "summary": {
+    "totalMetadataFiles": 31,
+    "existingPrimaryModels": 31,
+    "missingPrimaryModels": 0,
+    "provenModels": 30,
+    "activeModels": 30,
+    "withdrawnModels": 1
+  },
+  "models": [
+    {
+      "id": "BS2000",
+      "label": "BS2000",
+      "tomoType": "P",
+      "metadataPath": "Tomo_plot/F.files_Web/f.BS2000",
+      "raw": {
+        "DIR": "$TOMO_PLOT/Models_Web/BS2000",
+        "FILE1": "$DIR/BS2000.bin",
+        "MAP": "hi"
+      },
+      "modelFile": {
+        "path": "Tomo_plot/Models_Web/BS2000/BS2000.bin",
+        "exists": true,
+        "sizeBytes": 18782572
+      },
+      "demoManifest": null,
+      "runtimeInputs": {
+        "slice": {
+          "model": {
+            "url": "models/BS2000.bin",
+            "virtualPath": "/models/BS2000.bin",
+            "file": {
+              "path": "Tomo_plot/Models_Web/BS2000/BS2000.bin",
+              "exists": true,
+              "sizeBytes": 18782572
+            }
+          },
+          "metadata": {
+            "url": "metadata/f.BS2000",
+            "virtualPath": "/work/Tomo_plot/F.files_Web/f.BS2000",
+            "file": {
+              "path": "Tomo_plot/F.files_Web/f.BS2000",
+              "exists": true,
+              "sizeBytes": 299
+            }
+          },
+          "d3intHeader": [
+            "   600   300    26   0.60000   0.60000  -180.000   -90.000   145.000     0.000    90.000  0  1",
+            "     0    35    70   120   170   230   290   350   410   470   530   595   660   760   860   980  1100  1250  1400  1600  1800  2000  2200  2400  2560  2720  2889"
+          ],
+          "topography": {
+            "url": "models/topo4c.bin",
+            "virtualPath": "/models/topo4c.bin",
+            "file": {
+              "path": "P/data/topo4c.bin",
+              "exists": true,
+              "sizeBytes": 58341672
+            }
+          },
+          "expected": {
+            "vDataBytes": 507789,
+            "vBathyBytes": 678040,
+            "postscriptBytes": 878489
+          }
+        },
+        "layer": {
+          "model": {
+            "url": "models/BS2000.bin",
+            "virtualPath": "/models/BS2000.bin",
+            "file": {
+              "path": "Tomo_plot/Models_Web/BS2000/BS2000.bin",
+              "exists": true,
+              "sizeBytes": 18782572
+            }
+          },
+          "metadata": {
+            "url": "metadata/f.BS2000",
+            "virtualPath": "/work/Tomo_plot/F.files_Web/f.BS2000",
+            "file": {
+              "path": "Tomo_plot/F.files_Web/f.BS2000",
+              "exists": true,
+              "sizeBytes": 299
+            }
+          },
+          "d3intHeader": [
+            "   600   300    26   0.60000   0.60000  -180.000   -90.000   145.000     0.000    90.000  0  1",
+            "     0    35    70   120   170   230   290   350   410   470   530   595   660   760   860   980  1100  1250  1400  1600  1800  2000  2200  2400  2560  2720  2889"
+          ],
+          "expected": {
+            "vDataBytes": 693457,
+            "postscriptBytes": 4840176
+          }
+        }
+      },
+      "provenModes": [
+        "slice",
+        "layer"
+      ],
+      "notes": [],
+      "capabilities": {
+        "slice": {
+          "products": [
+            "data",
+            "Ptemp"
+          ],
+          "waves": [
+            "P"
+          ]
+        },
+        "layer": {
+          "products": [
+            "data",
+            "Ptemp"
+          ],
+          "waves": [
+            "P"
+          ]
+        }
+      },
+      "scientific": {
+        "wave": "P",
+        "group": "utrecht",
+        "year": 2000,
+        "citation": "Bijwaard and Spakman (2000)",
+        "referenceUrls": [
+          "https://doi.org/10.1046/j.1365-246X.2000.00053.x"
+        ],
+        "scientificStatus": "historical",
+        "publicReleaseStatus": "new-public-release",
+        "runtimeProducts": {
+          "slice": [
+            "data",
+            "Ptemp"
+          ],
+          "layer": [
+            "data",
+            "Ptemp"
+          ]
+        },
+        "plannedProducts": []
+      }
+    },
+    {
+      "id": "BSE",
+      "label": "BSE",
+      "tomoType": "P",
+      "metadataPath": "Tomo_plot/F.files_Web/f.BSE",
+      "raw": {
+        "DIR": "$TOMO_PLOT/Models_Web/BSE",
+        "FILE1": "$DIR/BSE.bin",
+        "MAP": "$P/data/world1c_gmt"
+      },
+      "modelFile": {
+        "path": "Tomo_plot/Models_Web/BSE/BSE.bin",
+        "exists": true,
+        "sizeBytes": 18782572
+      },
+      "demoManifest": null,
+      "runtimeInputs": {
+        "slice": {
+          "model": {
+            "url": "models/BSE.bin",
+            "virtualPath": "/models/BSE.bin",
+            "file": {
+              "path": "Tomo_plot/Models_Web/BSE/BSE.bin",
+              "exists": true,
+              "sizeBytes": 18782572
+            }
+          },
+          "metadata": {
+            "url": "metadata/f.BSE",
+            "virtualPath": "/work/Tomo_plot/F.files_Web/f.BSE",
+            "file": {
+              "path": "Tomo_plot/F.files_Web/f.BSE",
+              "exists": true,
+              "sizeBytes": 312
+            }
+          },
+          "d3intHeader": [
+            "   600   300    26   0.60000   0.60000  -180.000   -90.000   145.000     0.000    90.000  0  1",
+            "     0    35    70   120   170   230   290   350   410   470   530   595   660   760   860   980  1100  1250  1400  1600  1800  2000  2200  2400  2560  2720  2889"
+          ],
+          "topography": {
+            "url": "models/topo4c.bin",
+            "virtualPath": "/models/topo4c.bin",
+            "file": {
+              "path": "P/data/topo4c.bin",
+              "exists": true,
+              "sizeBytes": 58341672
+            }
+          },
+          "expected": {
+            "vDataBytes": 507789,
+            "vBathyBytes": 678040,
+            "postscriptBytes": 821841
+          }
+        },
+        "layer": {
+          "model": {
+            "url": "models/BSE.bin",
+            "virtualPath": "/models/BSE.bin",
+            "file": {
+              "path": "Tomo_plot/Models_Web/BSE/BSE.bin",
+              "exists": true,
+              "sizeBytes": 18782572
+            }
+          },
+          "metadata": {
+            "url": "metadata/f.BSE",
+            "virtualPath": "/work/Tomo_plot/F.files_Web/f.BSE",
+            "file": {
+              "path": "Tomo_plot/F.files_Web/f.BSE",
+              "exists": true,
+              "sizeBytes": 312
+            }
+          },
+          "d3intHeader": [
+            "   600   300    26   0.60000   0.60000  -180.000   -90.000   145.000     0.000    90.000  0  1",
+            "     0    35    70   120   170   230   290   350   410   470   530   595   660   760   860   980  1100  1250  1400  1600  1800  2000  2200  2400  2560  2720  2889"
+          ],
+          "expected": {
+            "vDataBytes": 808832,
+            "postscriptBytes": 4782944
+          }
+        }
+      },
+      "provenModes": [
+        "slice",
+        "layer"
+      ],
+      "notes": [],
+      "capabilities": {
+        "slice": {
+          "products": [
+            "data",
+            "Ptemp"
+          ],
+          "waves": [
+            "P"
+          ]
+        },
+        "layer": {
+          "products": [
+            "data",
+            "Ptemp"
+          ],
+          "waves": [
+            "P"
+          ]
+        }
+      },
+      "scientific": {
+        "wave": "P",
+        "group": "utrecht",
+        "year": 1998,
+        "citation": "Bijwaard et al. (1998)",
+        "referenceUrls": [
+          "https://doi.org/10.1029/98JB02467"
+        ],
+        "scientificStatus": "historical",
+        "publicReleaseStatus": "new-public-release",
+        "runtimeProducts": {
+          "slice": [
+            "data",
+            "Ptemp"
+          ],
+          "layer": [
+            "data",
+            "Ptemp"
+          ]
+        },
+        "plannedProducts": []
+      }
+    },
+    {
+      "id": "DETOX-P2",
+      "label": "DETOX-P2",
+      "tomoType": "P",
+      "metadataPath": "Tomo_plot/F.files_Web/f.DETOX-P2",
+      "raw": {
+        "DIR": "$TOMO_PLOT/Models_Web/DETOX_MODELS/DETOX-P2_from_submachine",
+        "FILE1": "$DIR/DETOX-P2.asc",
+        "MAP": "$P/data/world1c_gmt"
+      },
+      "modelFile": {
+        "path": "Tomo_plot/Models_Web/DETOX_MODELS/DETOX-P2_from_submachine/DETOX-P2.asc",
+        "exists": true,
+        "sizeBytes": 85649670
+      },
+      "demoManifest": null,
+      "runtimeInputs": {
+        "slice": {
+          "model": {
+            "url": "models/DETOX-P2.asc",
+            "virtualPath": "/models/DETOX-P2.asc",
+            "file": {
+              "path": "Tomo_plot/Models_Web/DETOX_MODELS/DETOX-P2_from_submachine/DETOX-P2.asc",
+              "exists": true,
+              "sizeBytes": 85649670
+            }
+          },
+          "metadata": {
+            "url": "metadata/f.DETOX-P2",
+            "virtualPath": "/work/Tomo_plot/F.files_Web/f.DETOX-P2",
+            "file": {
+              "path": "Tomo_plot/F.files_Web/f.DETOX-P2",
+              "exists": true,
+              "sizeBytes": 320
+            }
+          },
+          "d3intHeader": [
+            "   721   361    47   0.50000   0.50000  -180.000   -90.000     0.000     0.000    90.000  1  1",
+            "    50   100   150   200   250   300   350   400   450   500   550   600   650   700   750   800   850   900   950  1000  1050  1100  1150  1200  1275  1350  1425  1500  1575  1650  1725  1800  1875  1950  2025  2100  2175  2250  2325  2400  2475  2550  2625  2700  2775  2850  2900"
+          ],
+          "topography": {
+            "url": "models/topo4c.bin",
+            "virtualPath": "/models/topo4c.bin",
+            "file": {
+              "path": "P/data/topo4c.bin",
+              "exists": true,
+              "sizeBytes": 58341672
+            }
+          },
+          "expected": {
+            "vDataBytes": 898389,
+            "vBathyBytes": 678040,
+            "postscriptBytes": 812416
+          }
+        },
+        "layer": {
+          "model": {
+            "url": "models/DETOX-P2.asc",
+            "virtualPath": "/models/DETOX-P2.asc",
+            "file": {
+              "path": "Tomo_plot/Models_Web/DETOX_MODELS/DETOX-P2_from_submachine/DETOX-P2.asc",
+              "exists": true,
+              "sizeBytes": 85649670
+            }
+          },
+          "metadata": {
+            "url": "metadata/f.DETOX-P2",
+            "virtualPath": "/work/Tomo_plot/F.files_Web/f.DETOX-P2",
+            "file": {
+              "path": "Tomo_plot/F.files_Web/f.DETOX-P2",
+              "exists": true,
+              "sizeBytes": 320
+            }
+          },
+          "d3intHeader": [
+            "   721   361    47   0.50000   0.50000  -180.000   -90.000     0.000     0.000    90.000  1  1",
+            "    50   100   150   200   250   300   350   400   450   500   550   600   650   700   750   800   850   900   950  1000  1050  1100  1150  1200  1275  1350  1500  1575  1650  1725  1800  1875  1950  2025  2100  2175  2250  2325  2400  2475  2550  2625  2700  2775  2850  2900"
+          ],
+          "expected": {
+            "vDataBytes": 704571,
+            "postscriptBytes": 2367937
+          }
+        }
+      },
+      "provenModes": [
+        "slice",
+        "layer"
+      ],
+      "notes": [
+        "ASCII primary model; validated through the Wasm slice and layer pipelines"
+      ],
+      "capabilities": {
+        "slice": {
+          "products": [
+            "data",
+            "Ptemp"
+          ],
+          "waves": [
+            "P"
+          ]
+        },
+        "layer": {
+          "products": [
+            "data",
+            "Ptemp"
+          ],
+          "waves": [
+            "P"
+          ]
+        }
+      },
+      "scientific": {
+        "wave": "P",
+        "group": "external",
+        "year": 2020,
+        "citation": "Hosseini et al. (2020)",
+        "referenceUrls": [
+          "https://doi.org/10.1093/gji/ggz394"
+        ],
+        "scientificStatus": "relevant",
+        "publicReleaseStatus": "published",
+        "runtimeProducts": {
+          "slice": [
+            "data",
+            "Ptemp"
+          ],
+          "layer": [
+            "data",
+            "Ptemp"
+          ]
+        },
+        "plannedProducts": []
+      }
+    },
+    {
+      "id": "EUR85A",
+      "label": "EUR85A",
+      "tomoType": "P",
+      "metadataPath": "Tomo_plot/F.files_Web/f.EUR85A",
+      "raw": {
+        "DIR": "$TOMO_PLOT/Models_Web/EUR85A",
+        "FILE1": "$DIR/EUR85A",
+        "MAP": "$P/data/world1c_gmt"
+      },
+      "modelFile": {
+        "path": "Tomo_plot/Models_Web/EUR85A/EUR85A",
+        "exists": true,
+        "sizeBytes": 37701
+      },
+      "demoManifest": null,
+      "depthRangeKm": {
+        "min": 0,
+        "max": 670
+      },
+      "runtimeInputs": {
+        "slice": {
+          "model": {
+            "url": "models/EUR85A",
+            "virtualPath": "/models/EUR85A",
+            "file": {
+              "path": "Tomo_plot/Models_Web/EUR85A/EUR85A",
+              "exists": true,
+              "sizeBytes": 37701
+            }
+          },
+          "metadata": {
+            "url": "metadata/f.EUR85A",
+            "virtualPath": "/work/Tomo_plot/F.files_Web/f.EUR85A",
+            "file": {
+              "path": "Tomo_plot/F.files_Web/f.EUR85A",
+              "exists": true,
+              "sizeBytes": 340
+            }
+          },
+          "d3intHeader": [
+            "52  20   9  1 1  -24. -10.5 30. 40. 110. 0 1",
+            "0 33 66 110 170 240 320 420 540 670"
+          ],
+          "topography": {
+            "url": "models/topo4c.bin",
+            "virtualPath": "/models/topo4c.bin",
+            "file": {
+              "path": "P/data/topo4c.bin",
+              "exists": true,
+              "sizeBytes": 58341672
+            }
+          },
+          "expected": {
+            "vDataBytes": 162758,
+            "vBathyBytes": 565223,
+            "postscriptBytes": 1177330
+          }
+        },
+        "layer": {
+          "model": {
+            "url": "models/EUR85A",
+            "virtualPath": "/models/EUR85A",
+            "file": {
+              "path": "Tomo_plot/Models_Web/EUR85A/EUR85A",
+              "exists": true,
+              "sizeBytes": 37701
+            }
+          },
+          "metadata": {
+            "url": "metadata/f.EUR85A",
+            "virtualPath": "/work/Tomo_plot/F.files_Web/f.EUR85A",
+            "file": {
+              "path": "Tomo_plot/F.files_Web/f.EUR85A",
+              "exists": true,
+              "sizeBytes": 340
+            }
+          },
+          "d3intHeader": [
+            "52  20   9  1 1  -24. -10.5 30. 40. 110. 0 1",
+            "0 33 66 110 170 240 320 420 540 670"
+          ],
+          "expected": {
+            "vDataBytes": 9288,
+            "postscriptBytes": 1150605
+          }
+        }
+      },
+      "provenModes": [
+        "slice",
+        "layer"
+      ],
+      "notes": [
+        "ASCII regional model; validated through native and Wasm slice and layer pipelines",
+        "The promoted rectangular layer window is a conservative tested European view of the rotated grid"
+      ],
+      "capabilities": {
+        "slice": {
+          "products": [
+            "data",
+            "Ptemp"
+          ],
+          "waves": [
+            "P"
+          ]
+        },
+        "layer": {
+          "products": [
+            "data",
+            "Ptemp"
+          ],
+          "waves": [
+            "P"
+          ]
+        }
+      },
+      "scientific": {
+        "wave": "P",
+        "group": "utrecht",
+        "year": 1991,
+        "citation": "Spakman (1991)",
+        "referenceUrls": [
+          "https://doi.org/10.1111/j.1365-246X.1991.tb00828.x"
+        ],
+        "scientificStatus": "historical",
+        "publicReleaseStatus": "new-public-release",
+        "runtimeProducts": {
+          "slice": [
+            "data",
+            "Ptemp"
+          ],
+          "layer": [
+            "data",
+            "Ptemp"
+          ]
+        },
+        "plannedProducts": []
+      },
+      "layerBounds": {
+        "x1": -25,
+        "y1": 30,
+        "x2": 45,
+        "y2": 60
+      }
+    },
+    {
+      "id": "EUR89A",
+      "label": "EUR89A",
+      "tomoType": "P",
+      "metadataPath": "Tomo_plot/F.files_Web/f.EUR89A",
+      "raw": {
+        "DIR": "$TOMO_PLOT/Models_Web/EUR89A+B/",
+        "FILE1": "$DIR/EUR89A",
+        "MAP": "$P/data/world1c_gmt"
+      },
+      "modelFile": {
+        "path": "Tomo_plot/Models_Web/EUR89A+B/EUR89A",
+        "exists": true,
+        "sizeBytes": 201759
+      },
+      "demoManifest": null,
+      "depthRangeKm": {
+        "min": 0,
+        "max": 1420
+      },
+      "runtimeInputs": {
+        "slice": {
+          "model": {
+            "url": "models/EUR89A",
+            "virtualPath": "/models/EUR89A",
+            "file": {
+              "path": "Tomo_plot/Models_Web/EUR89A+B/EUR89A",
+              "exists": true,
+              "sizeBytes": 201759
+            }
+          },
+          "metadata": {
+            "url": "metadata/f.EUR89A",
+            "virtualPath": "/work/Tomo_plot/F.files_Web/f.EUR89A",
+            "file": {
+              "path": "Tomo_plot/F.files_Web/f.EUR89A",
+              "exists": true,
+              "sizeBytes": 451
+            }
+          },
+          "d3intHeader": [
+            "62 40 20 0.80 0.80 0.00 -16.00 -15.00 45.00 74.00 0 1",
+            "0 33 70 120 170 220 275 330 390 460 530 600 670 740 820 920 1020 1120 1220 1320 1420"
+          ],
+          "topography": {
+            "url": "models/topo4c.bin",
+            "virtualPath": "/models/topo4c.bin",
+            "file": {
+              "path": "P/data/topo4c.bin",
+              "exists": true,
+              "sizeBytes": 58341672
+            }
+          },
+          "expected": {
+            "vDataBytes": 341783,
+            "vBathyBytes": 565223,
+            "postscriptBytes": 1421929
+          }
+        },
+        "layer": {
+          "model": {
+            "url": "models/EUR89A",
+            "virtualPath": "/models/EUR89A",
+            "file": {
+              "path": "Tomo_plot/Models_Web/EUR89A+B/EUR89A",
+              "exists": true,
+              "sizeBytes": 201759
+            }
+          },
+          "metadata": {
+            "url": "metadata/f.EUR89A",
+            "virtualPath": "/work/Tomo_plot/F.files_Web/f.EUR89A",
+            "file": {
+              "path": "Tomo_plot/F.files_Web/f.EUR89A",
+              "exists": true,
+              "sizeBytes": 451
+            }
+          },
+          "d3intHeader": [
+            "62 40 20 0.80 0.80 0.00 -16.00 -15.00 45.00 74.00 0 1",
+            "0 33 70 120 170 220 275 330 390 460 530 600 670 740 820 920 1020 1120 1220 1320 1420"
+          ],
+          "expected": {
+            "vDataBytes": 12940,
+            "postscriptBytes": 1449856
+          }
+        }
+      },
+      "provenModes": [
+        "slice",
+        "layer"
+      ],
+      "notes": [
+        "ASCII regional model; validated through native and Wasm slice and layer pipelines",
+        "The promoted rectangular layer window is a conservative tested European view of the rotated grid"
+      ],
+      "capabilities": {
+        "slice": {
+          "products": [
+            "data",
+            "Ptemp"
+          ],
+          "waves": [
+            "P"
+          ]
+        },
+        "layer": {
+          "products": [
+            "data",
+            "Ptemp"
+          ],
+          "waves": [
+            "P"
+          ]
+        }
+      },
+      "scientific": {
+        "wave": "P",
+        "group": "utrecht",
+        "year": 1993,
+        "citation": "Spakman et al. (1993)",
+        "referenceUrls": [
+          "https://doi.org/10.1016/0031-9201(93)90142-V"
+        ],
+        "scientificStatus": "historical",
+        "publicReleaseStatus": "new-public-release",
+        "runtimeProducts": {
+          "slice": [
+            "data",
+            "Ptemp"
+          ],
+          "layer": [
+            "data",
+            "Ptemp"
+          ]
+        },
+        "plannedProducts": []
+      },
+      "layerBounds": {
+        "x1": -25,
+        "y1": 30,
+        "x2": 45,
+        "y2": 60
+      }
+    },
+    {
+      "id": "EUR89B",
+      "label": "EUR89B",
+      "tomoType": "P",
+      "metadataPath": "Tomo_plot/F.files_Web/f.EUR89B",
+      "raw": {
+        "DIR": "$TOMO_PLOT/Models_Web/EUR89A+B/",
+        "FILE1": "$DIR/EUR89B",
+        "MAP": "hi"
+      },
+      "modelFile": {
+        "path": "Tomo_plot/Models_Web/EUR89A+B/EUR89B",
+        "exists": true,
+        "sizeBytes": 201747
+      },
+      "demoManifest": null,
+      "depthRangeKm": {
+        "min": 0,
+        "max": 1420
+      },
+      "runtimeInputs": {
+        "slice": {
+          "model": {
+            "url": "models/EUR89B",
+            "virtualPath": "/models/EUR89B",
+            "file": {
+              "path": "Tomo_plot/Models_Web/EUR89A+B/EUR89B",
+              "exists": true,
+              "sizeBytes": 201747
+            }
+          },
+          "metadata": {
+            "url": "metadata/f.EUR89B",
+            "virtualPath": "/work/Tomo_plot/F.files_Web/f.EUR89B",
+            "file": {
+              "path": "Tomo_plot/F.files_Web/f.EUR89B",
+              "exists": true,
+              "sizeBytes": 299
+            }
+          },
+          "d3intHeader": [
+            "62 40 20 0.80 0.80 0.00 -16.00 -15.00 45.00 74.00 0 1",
+            "0 33 70 120 170 220 275 330 390 460 530 600 670 740 820 920 1020 1120 1220 1320 1420"
+          ],
+          "topography": {
+            "url": "models/topo4c.bin",
+            "virtualPath": "/models/topo4c.bin",
+            "file": {
+              "path": "P/data/topo4c.bin",
+              "exists": true,
+              "sizeBytes": 58341672
+            }
+          },
+          "expected": {
+            "vDataBytes": 341783,
+            "vBathyBytes": 565223,
+            "postscriptBytes": 1300731
+          }
+        },
+        "layer": {
+          "model": {
+            "url": "models/EUR89B",
+            "virtualPath": "/models/EUR89B",
+            "file": {
+              "path": "Tomo_plot/Models_Web/EUR89A+B/EUR89B",
+              "exists": true,
+              "sizeBytes": 201747
+            }
+          },
+          "metadata": {
+            "url": "metadata/f.EUR89B",
+            "virtualPath": "/work/Tomo_plot/F.files_Web/f.EUR89B",
+            "file": {
+              "path": "Tomo_plot/F.files_Web/f.EUR89B",
+              "exists": true,
+              "sizeBytes": 299
+            }
+          },
+          "d3intHeader": [
+            "62 40 20 0.80 0.80 0.00 -16.00 -15.00 45.00 74.00 0 1",
+            "0 33 70 120 170 220 275 330 390 460 530 600 670 740 820 920 1020 1120 1220 1320 1420"
+          ],
+          "expected": {
+            "vDataBytes": 12931,
+            "postscriptBytes": 971549
+          }
+        }
+      },
+      "provenModes": [
+        "slice",
+        "layer"
+      ],
+      "notes": [
+        "ASCII regional model; validated through native and Wasm slice and layer pipelines",
+        "The promoted rectangular layer window is a conservative tested European view of the rotated grid"
+      ],
+      "capabilities": {
+        "slice": {
+          "products": [
+            "data",
+            "Ptemp"
+          ],
+          "waves": [
+            "P"
+          ]
+        },
+        "layer": {
+          "products": [
+            "data",
+            "Ptemp"
+          ],
+          "waves": [
+            "P"
+          ]
+        }
+      },
+      "scientific": {
+        "wave": "P",
+        "group": "utrecht",
+        "year": 1993,
+        "citation": "Spakman et al. (1993)",
+        "referenceUrls": [
+          "https://doi.org/10.1016/0031-9201(93)90142-V"
+        ],
+        "scientificStatus": "historical",
+        "publicReleaseStatus": "new-public-release",
+        "runtimeProducts": {
+          "slice": [
+            "data",
+            "Ptemp"
+          ],
+          "layer": [
+            "data",
+            "Ptemp"
+          ]
+        },
+        "plannedProducts": []
+      },
+      "layerBounds": {
+        "x1": -25,
+        "y1": 30,
+        "x2": 45,
+        "y2": 60
+      }
+    },
+    {
+      "id": "GAP_P4",
+      "label": "GAP_P4",
+      "tomoType": "P",
+      "metadataPath": "Tomo_plot/F.files_Web/f.GAP_P4",
+      "raw": {
+        "DIR": "$TOMO_PLOT/Models_Web/GAP_P4",
+        "FILE1": "$DIR/GAP_P4.bin",
+        "MAP": "$P/data/world1c_gmt"
+      },
+      "modelFile": {
+        "path": "Tomo_plot/Models_Web/GAP_P4/GAP_P4.bin",
+        "exists": true,
+        "sizeBytes": 19310008
+      },
+      "demoManifest": {
+        "id": "GAP_P4",
+        "url": "models/GAP_P4.bin",
+        "virtualPath": "/models/GAP_P4.bin",
+        "metadataUrl": "metadata/f.GAP_P4",
+        "metadataVirtualPath": "/work/Tomo_plot/F.files_Web/f.GAP_P4",
+        "layerModel": null
+      },
+      "runtimeInputs": {
+        "slice": {
+          "model": {
+            "url": "models/GAP_P4.bin",
+            "virtualPath": "/models/GAP_P4.bin",
+            "file": {
+              "path": "Tomo_plot/Models_Web/GAP_P4/GAP_P4.bin",
+              "exists": true,
+              "sizeBytes": 19310008
+            }
+          },
+          "metadata": {
+            "url": "metadata/f.GAP_P4",
+            "virtualPath": "/work/Tomo_plot/F.files_Web/f.GAP_P4",
+            "file": {
+              "path": "Tomo_plot/F.files_Web/f.GAP_P4",
+              "exists": true,
+              "sizeBytes": 296
+            }
+          },
+          "d3intHeader": [
+            "   720   360    31   0.50000   0.50000  -180.000   -90.000   145.000     0.000    90.000  0  1",
+            "     5    15    28    53    90   135   185   235   285   335   385   440   500   563   628   710   810   920  1040  1175  1325  1500  1700  1900  2100  2300  2480  2650  2816  4022  5762"
+          ],
+          "topography": {
+            "url": "models/topo4c.bin",
+            "virtualPath": "/models/topo4c.bin",
+            "file": {
+              "path": "P/data/topo4c.bin",
+              "exists": true,
+              "sizeBytes": 58341672
+            }
+          },
+          "expected": {
+            "vDataBytes": 585909,
+            "vBathyBytes": 678040,
+            "postscriptBytes": 824035,
+            "render": {
+              "width": 992,
+              "height": 1403,
+              "minUniqueColors": 40,
+              "minNonWhiteFraction": 0.5,
+              "maxNonWhiteFraction": 0.52
+            }
+          }
+        },
+        "layer": {
+          "model": {
+            "url": "models/GAP_P4.bin",
+            "virtualPath": "/models/GAP_P4.bin",
+            "file": {
+              "path": "Tomo_plot/Models_Web/GAP_P4/GAP_P4.bin",
+              "exists": true,
+              "sizeBytes": 19310008
+            }
+          },
+          "metadata": {
+            "url": "metadata/f.GAP_P4",
+            "virtualPath": "/work/Tomo_plot/F.files_Web/f.GAP_P4",
+            "file": {
+              "path": "Tomo_plot/F.files_Web/f.GAP_P4",
+              "exists": true,
+              "sizeBytes": 296
+            }
+          },
+          "d3intHeader": [
+            "   720   360    31   0.50000   0.50000  -180.000   -90.000   145.000     0.000    90.000  0  1",
+            "     5    15    28    53    90   135   185   235   285   335   385   440   500   563   628   710   810   920  1040  1175  1325  1500  1700  1900  2100  2300  2480  2650  2816  4022  5762"
+          ]
+        }
+      },
+      "provenModes": [
+        "slice",
+        "layer"
+      ],
+      "notes": [],
+      "capabilities": {
+        "slice": {
+          "products": [
+            "data",
+            "Ptemp"
+          ],
+          "waves": [
+            "P"
+          ]
+        },
+        "layer": {
+          "products": [
+            "data",
+            "Ptemp"
+          ],
+          "waves": [
+            "P"
+          ]
+        }
+      },
+      "scientific": {
+        "wave": "P",
+        "group": "external",
+        "year": 2013,
+        "citation": "Obayashi et al. (2013)",
+        "referenceUrls": [
+          "https://doi.org/10.1002/2013GL057401"
+        ],
+        "scientificStatus": "relevant",
+        "publicReleaseStatus": "published",
+        "runtimeProducts": {
+          "slice": [
+            "data",
+            "Ptemp"
+          ],
+          "layer": [
+            "data",
+            "Ptemp"
+          ]
+        },
+        "plannedProducts": []
+      }
+    },
+    {
+      "id": "GLAD-M25",
+      "label": "GLAD-M25",
+      "tomoType": "S",
+      "metadataPath": "Tomo_plot/F.files_Web/f.GLAD-M25",
+      "raw": {
+        "DIR": "$TOMO_PLOT/Models_Web/GLAD-M25",
+        "FILE1": "$DIR/GLAD-M25_10km-CMB.bin",
+        "MAP": "$P/data/world1c_gmt"
+      },
+      "modelFile": {
+        "path": "Tomo_plot/Models_Web/GLAD-M25/GLAD-M25_10km-CMB.bin",
+        "exists": true,
+        "sizeBytes": 341393296
+      },
+      "demoManifest": null,
+      "runtimeInputs": {
+        "slice": {
+          "model": {
+            "url": "models/GLAD-M25_10km-CMB.bin",
+            "virtualPath": "/models/GLAD-M25_10km-CMB.bin",
+            "file": {
+              "path": "Tomo_plot/Models_Web/GLAD-M25/GLAD-M25_10km-CMB.bin",
+              "exists": true,
+              "sizeBytes": 341393296
+            }
+          },
+          "metadata": {
+            "url": "metadata/f.GLAD-M25",
+            "virtualPath": "/work/Tomo_plot/F.files_Web/f.GLAD-M25",
+            "file": {
+              "path": "Tomo_plot/F.files_Web/f.GLAD-M25",
+              "exists": true,
+              "sizeBytes": 342
+            }
+          },
+          "d3intHeader": [
+            "721   361   327   0.50000   0.50000  -180.000   -90.000     0.000     0.000    90.000  1  1",
+            "    10    11    12    13    14    15    16    17    18    19    20    22    24    26    28    30    32    34    36    38    40    42    44    46    48    50    52    54    56    58    60    62    64    66    68    70    72    74    76    78    80    85    90    95   100   105   110   115   120   125   130   135   140   145   150   155   160   165   170   175   180   185   190   195   200   205   210   215   220   225   230   235   240   245   250   255   260   265   270   275   280   285   290   295   300   305   310   315   320   325   330   335   340   345   350   355   360   365   370   375   380   385   390   395   400   405   410   410   415   420   425   430   435   440   445   450   455   460   465   470   475   480   485   490   495   500   505   510   515   520   525   530   535   540   545   550   555   560   565   570   575   580   585   590   595   600   605   610   615   620   625   630   635   640   645   650   650   655   660   665   670   675   680   685   690   695   700   705   710   715   720   725   730   735   740   745   750   755   760   765   770   775   780   785   790   795   800   815   830   845   860   875   890   905   920   935   950   965   980   995  1010  1025  1040  1055  1070  1085  1100  1115  1130  1145  1160  1175  1190  1205  1220  1235  1250  1265  1280  1295  1310  1325  1340  1355  1370  1385  1400  1415  1430  1445  1460  1475  1490  1505  1520  1535  1550  1565  1580  1595  1610  1625  1640  1655  1670  1685  1700  1715  1730  1745  1760  1775  1790  1805  1820  1835  1850  1865  1880  1895  1910  1925  1940  1955  1970  1985  2000  2015  2030  2045  2060  2075  2090  2105  2120  2135  2150  2165  2180  2195  2210  2225  2240  2255  2270  2285  2300  2315  2330  2345  2360  2375  2390  2405  2420  2435  2450  2465  2480  2495  2510  2525  2540  2555  2570  2585  2600  2615  2630  2645  2660  2675  2690  2705  2720  2735  2750  2765  2780  2795  2810  2825  2840  2855  2870  2885  2891"
+          ],
+          "expected": {
+            "vDataBytes": 6230088,
+            "vBathyBytes": 678040,
+            "postscriptBytes": 2720688
+          },
+          "topography": {
+            "url": "models/topo4c.bin",
+            "virtualPath": "/models/topo4c.bin",
+            "file": {
+              "path": "P/data/topo4c.bin",
+              "exists": true,
+              "sizeBytes": 58341672
+            }
+          }
+        },
+        "layer": {
+          "model": {
+            "url": "models/GLAD-M25_10km-CMB.bin",
+            "virtualPath": "/models/GLAD-M25_10km-CMB.bin",
+            "file": {
+              "path": "Tomo_plot/Models_Web/GLAD-M25/GLAD-M25_10km-CMB.bin",
+              "exists": true,
+              "sizeBytes": 341393296
+            }
+          },
+          "metadata": {
+            "url": "metadata/f.GLAD-M25",
+            "virtualPath": "/work/Tomo_plot/F.files_Web/f.GLAD-M25",
+            "file": {
+              "path": "Tomo_plot/F.files_Web/f.GLAD-M25",
+              "exists": true,
+              "sizeBytes": 342
+            }
+          },
+          "d3intHeader": [
+            "721   361   327   0.50000   0.50000  -180.000   -90.000     0.000     0.000    90.000  1  1",
+            "    10    11    12    13    14    15    16    17    18    19    20    22    24    26    28    30    32    34    36    38    40    42    44    46    48    50    52    54    56    58    60    62    64    66    68    70    72    74    76    78    80    85    90    95   100   105   110   115   120   125   130   135   140   145   150   155   160   165   170   175   180   185   190   195   200   205   210   215   220   225   230   235   240   245   250   255   260   265   270   275   280   285   290   295   300   305   310   315   320   325   330   335   340   345   350   355   360   365   370   375   380   385   390   395   400   405   410   410   415   420   425   430   435   440   445   450   455   460   465   470   475   480   485   490   495   500   505   510   515   520   525   530   535   540   545   550   555   560   565   570   575   580   585   590   595   600   605   610   615   620   625   630   635   640   645   650   650   655   660   665   670   675   680   685   690   695   700   705   710   715   720   725   730   735   740   745   750   755   760   765   770   775   780   785   790   795   800   815   830   845   860   875   890   905   920   935   950   965   980   995  1010  1025  1040  1055  1070  1085  1100  1115  1130  1145  1160  1175  1190  1205  1220  1235  1250  1265  1280  1295  1310  1325  1340  1355  1370  1385  1400  1415  1430  1445  1460  1475  1490  1505  1520  1535  1550  1565  1580  1595  1610  1625  1640  1655  1670  1685  1700  1715  1730  1745  1760  1775  1790  1805  1820  1835  1850  1865  1880  1895  1910  1925  1940  1955  1970  1985  2000  2015  2030  2045  2060  2075  2090  2105  2120  2135  2150  2165  2180  2195  2210  2225  2240  2255  2270  2285  2300  2315  2330  2345  2360  2375  2390  2405  2420  2435  2450  2465  2480  2495  2510  2525  2540  2555  2570  2585  2600  2615  2630  2645  2660  2675  2690  2705  2720  2735  2750  2765  2780  2795  2810  2825  2840  2855  2870  2885  2891"
+          ],
+          "expected": {
+            "vDataBytes": 788270,
+            "postscriptBytes": 3938882
+          }
+        }
+      },
+      "provenModes": [
+        "slice",
+        "layer"
+      ],
+      "notes": [],
+      "capabilities": {
+        "slice": {
+          "products": [
+            "data",
+            "Stemp"
+          ],
+          "waves": [
+            "S"
+          ]
+        },
+        "layer": {
+          "products": [
+            "data",
+            "Stemp"
+          ],
+          "waves": [
+            "S"
+          ]
+        }
+      },
+      "scientific": {
+        "wave": "S",
+        "group": "external",
+        "year": 2020,
+        "citation": "Lei et al. (2020)",
+        "referenceUrls": [
+          "https://doi.org/10.1093/gji/ggaa253"
+        ],
+        "scientificStatus": "relevant",
+        "publicReleaseStatus": "published",
+        "runtimeProducts": {
+          "slice": [
+            "data",
+            "Stemp"
+          ],
+          "layer": [
+            "data",
+            "Stemp"
+          ]
+        },
+        "plannedProducts": []
+      }
+    },
+    {
+      "id": "GyPSuM_P",
+      "label": "GyPSuM_P",
+      "tomoType": "P",
+      "metadataPath": "Tomo_plot/F.files_Web/f.GyPSuM_P",
+      "raw": {
+        "DIR": "$TOMO_PLOT/Models_Web/GypSum/GyPSuM",
+        "FILE1": "$DIR/MOD_GyPSuM_P.bin",
+        "MAP": "hi"
+      },
+      "modelFile": {
+        "path": "Tomo_plot/Models_Web/GypSum/GyPSuM/MOD_GyPSuM_P.bin",
+        "exists": true,
+        "sizeBytes": 5782016
+      },
+      "demoManifest": null,
+      "runtimeInputs": {
+        "slice": {
+          "model": {
+            "url": "models/MOD_GyPSuM_P.bin",
+            "virtualPath": "/models/MOD_GyPSuM_P.bin",
+            "file": {
+              "path": "Tomo_plot/Models_Web/GypSum/GyPSuM/MOD_GyPSuM_P.bin",
+              "exists": true,
+              "sizeBytes": 5782016
+            }
+          },
+          "metadata": {
+            "url": "metadata/f.GyPSuM_P",
+            "virtualPath": "/work/Tomo_plot/F.files_Web/f.GyPSuM_P",
+            "file": {
+              "path": "Tomo_plot/F.files_Web/f.GyPSuM_P",
+              "exists": true,
+              "sizeBytes": 277
+            }
+          },
+          "d3intHeader": [
+            "   361   181    22   1.00000   1.00000  -180.000   -90.000     0.000     0.000    90.000  1  1",
+            "    50   138   213   288   363   463   588   700   800   925  1075  1225  1375  1525  1675  1825  1975  2125  2275  2425  2575  2775"
+          ],
+          "topography": {
+            "url": "models/topo4c.bin",
+            "virtualPath": "/models/topo4c.bin",
+            "file": {
+              "path": "P/data/topo4c.bin",
+              "exists": true,
+              "sizeBytes": 58341672
+            }
+          },
+          "expected": {
+            "vDataBytes": 449199,
+            "vBathyBytes": 678040,
+            "postscriptBytes": 779169
+          }
+        },
+        "layer": {
+          "model": {
+            "url": "models/MOD_GyPSuM_P.bin",
+            "virtualPath": "/models/MOD_GyPSuM_P.bin",
+            "file": {
+              "path": "Tomo_plot/Models_Web/GypSum/GyPSuM/MOD_GyPSuM_P.bin",
+              "exists": true,
+              "sizeBytes": 5782016
+            }
+          },
+          "metadata": {
+            "url": "metadata/f.GyPSuM_P",
+            "virtualPath": "/work/Tomo_plot/F.files_Web/f.GyPSuM_P",
+            "file": {
+              "path": "Tomo_plot/F.files_Web/f.GyPSuM_P",
+              "exists": true,
+              "sizeBytes": 277
+            }
+          },
+          "d3intHeader": [
+            "   361   181    22   1.00000   1.00000  -180.000   -90.000     0.000     0.000    90.000  1  1",
+            "    50   138   213   288   363   463   588   700   800   925  1075  1225  1375  1525  1675  1825  1975  2125  2275  2425  2575  2775"
+          ],
+          "expected": {
+            "vDataBytes": 788255,
+            "postscriptBytes": 2324596
+          }
+        }
+      },
+      "provenModes": [
+        "slice",
+        "layer"
+      ],
+      "notes": [],
+      "capabilities": {
+        "slice": {
+          "products": [
+            "data",
+            "Ptemp"
+          ],
+          "waves": [
+            "P"
+          ]
+        },
+        "layer": {
+          "products": [
+            "data",
+            "Ptemp"
+          ],
+          "waves": [
+            "P"
+          ]
+        }
+      },
+      "scientific": {
+        "wave": "P",
+        "group": "external",
+        "year": 2010,
+        "citation": "Simmons et al. (2010)",
+        "referenceUrls": [
+          "https://doi.org/10.1029/2010JB007631"
+        ],
+        "scientificStatus": "relevant",
+        "publicReleaseStatus": "published",
+        "runtimeProducts": {
+          "slice": [
+            "data",
+            "Ptemp"
+          ],
+          "layer": [
+            "data",
+            "Ptemp"
+          ]
+        },
+        "plannedProducts": []
+      }
+    },
+    {
+      "id": "GyPSuM_S",
+      "label": "GyPSuM_S",
+      "tomoType": "S",
+      "metadataPath": "Tomo_plot/F.files_Web/f.GyPSuM_S",
+      "raw": {
+        "DIR": "$TOMO_PLOT/Models_Web/GypSum/GyPSuM",
+        "FILE1": "$DIR/MOD_GyPSuM_S.bin",
+        "MAP": "hi"
+      },
+      "modelFile": {
+        "path": "Tomo_plot/Models_Web/GypSum/GyPSuM/MOD_GyPSuM_S.bin",
+        "exists": true,
+        "sizeBytes": 5782016
+      },
+      "demoManifest": null,
+      "runtimeInputs": {
+        "slice": {
+          "model": {
+            "url": "models/MOD_GyPSuM_S.bin",
+            "virtualPath": "/models/MOD_GyPSuM_S.bin",
+            "file": {
+              "path": "Tomo_plot/Models_Web/GypSum/GyPSuM/MOD_GyPSuM_S.bin",
+              "exists": true,
+              "sizeBytes": 5782016
+            }
+          },
+          "metadata": {
+            "url": "metadata/f.GyPSuM_S",
+            "virtualPath": "/work/Tomo_plot/F.files_Web/f.GyPSuM_S",
+            "file": {
+              "path": "Tomo_plot/F.files_Web/f.GyPSuM_S",
+              "exists": true,
+              "sizeBytes": 275
+            }
+          },
+          "d3intHeader": [
+            "   361   181    22   1.00000   1.00000  -180.000   -90.000     0.000     0.000    90.000  1  1",
+            "    50   138   213   288   363   463   588   700   800   925  1075  1225  1375  1525  1675  1825  1975  2125  2275  2425  2575  2775"
+          ],
+          "topography": {
+            "url": "models/topo4c.bin",
+            "virtualPath": "/models/topo4c.bin",
+            "file": {
+              "path": "P/data/topo4c.bin",
+              "exists": true,
+              "sizeBytes": 58341672
+            }
+          },
+          "expected": {
+            "vDataBytes": 449199,
+            "vBathyBytes": 678040,
+            "postscriptBytes": 804187
+          }
+        },
+        "layer": {
+          "model": {
+            "url": "models/MOD_GyPSuM_S.bin",
+            "virtualPath": "/models/MOD_GyPSuM_S.bin",
+            "file": {
+              "path": "Tomo_plot/Models_Web/GypSum/GyPSuM/MOD_GyPSuM_S.bin",
+              "exists": true,
+              "sizeBytes": 5782016
+            }
+          },
+          "metadata": {
+            "url": "metadata/f.GyPSuM_S",
+            "virtualPath": "/work/Tomo_plot/F.files_Web/f.GyPSuM_S",
+            "file": {
+              "path": "Tomo_plot/F.files_Web/f.GyPSuM_S",
+              "exists": true,
+              "sizeBytes": 275
+            }
+          },
+          "d3intHeader": [
+            "   361   181    22   1.00000   1.00000  -180.000   -90.000     0.000     0.000    90.000  1  1",
+            "    50   138   213   288   363   463   588   700   800   925  1075  1225  1375  1525  1675  1825  1975  2125  2275  2425  2575  2775"
+          ],
+          "expected": {
+            "vDataBytes": 788121,
+            "postscriptBytes": 2618787
+          }
+        }
+      },
+      "provenModes": [
+        "slice",
+        "layer"
+      ],
+      "notes": [],
+      "capabilities": {
+        "slice": {
+          "products": [
+            "data",
+            "Stemp"
+          ],
+          "waves": [
+            "S"
+          ]
+        },
+        "layer": {
+          "products": [
+            "data",
+            "Stemp"
+          ],
+          "waves": [
+            "S"
+          ]
+        }
+      },
+      "scientific": {
+        "wave": "S",
+        "group": "external",
+        "year": 2010,
+        "citation": "Simmons et al. (2010)",
+        "referenceUrls": [
+          "https://doi.org/10.1029/2010JB007631"
+        ],
+        "scientificStatus": "relevant",
+        "publicReleaseStatus": "published",
+        "runtimeProducts": {
+          "slice": [
+            "data",
+            "Stemp"
+          ],
+          "layer": [
+            "data",
+            "Stemp"
+          ]
+        },
+        "plannedProducts": []
+      }
+    },
+    {
+      "id": "LLNL_G3D_JPS",
+      "label": "LLNL_G3D_JPS",
+      "tomoType": "P",
+      "metadataPath": "Tomo_plot/F.files_Web/f.LLNL_G3D_JPS",
+      "raw": {
+        "DIR": "$TOMO_PLOT/Models_Web/LLNL_G3D_JPS",
+        "FILE1": "$DIR/LLNL_G3D_JPS.bin",
+        "MAP": "hi"
+      },
+      "modelFile": {
+        "path": "Tomo_plot/Models_Web/LLNL_G3D_JPS/LLNL_G3D_JPS.bin",
+        "exists": true,
+        "sizeBytes": 11038336
+      },
+      "demoManifest": null,
+      "runtimeInputs": {
+        "slice": {
+          "model": {
+            "url": "models/LLNL_G3D_JPS.bin",
+            "virtualPath": "/models/LLNL_G3D_JPS.bin",
+            "file": {
+              "path": "Tomo_plot/Models_Web/LLNL_G3D_JPS/LLNL_G3D_JPS.bin",
+              "exists": true,
+              "sizeBytes": 11038336
+            }
+          },
+          "metadata": {
+            "url": "metadata/f.LLNL_G3D_JPS",
+            "virtualPath": "/work/Tomo_plot/F.files_Web/f.LLNL_G3D_JPS",
+            "file": {
+              "path": "Tomo_plot/F.files_Web/f.LLNL_G3D_JPS",
+              "exists": true,
+              "sizeBytes": 248
+            }
+          },
+          "d3intHeader": [
+            "   361   181    42   1.00000   1.00000  -180.000   -90.000     0.000     0.000    90.000  1  1",
+            "    68   115   150   185   220   265   310   355   412   412   457   502   547   592   623   655   655   721   771   871   971  1071  1171  1271  1371  1471  1571  1671  1771  1871  1971  2071  2171  2271  2371  2471  2571  2671  2741  2771  2871  2891"
+          ],
+          "topography": {
+            "url": "models/topo4c.bin",
+            "virtualPath": "/models/topo4c.bin",
+            "file": {
+              "path": "P/data/topo4c.bin",
+              "exists": true,
+              "sizeBytes": 58341672
+            }
+          },
+          "expected": {
+            "vDataBytes": 761679,
+            "vBathyBytes": 678040,
+            "postscriptBytes": 1087939
+          }
+        },
+        "layer": {
+          "model": {
+            "url": "models/LLNL_G3D_JPS.bin",
+            "virtualPath": "/models/LLNL_G3D_JPS.bin",
+            "file": {
+              "path": "Tomo_plot/Models_Web/LLNL_G3D_JPS/LLNL_G3D_JPS.bin",
+              "exists": true,
+              "sizeBytes": 11038336
+            }
+          },
+          "metadata": {
+            "url": "metadata/f.LLNL_G3D_JPS",
+            "virtualPath": "/work/Tomo_plot/F.files_Web/f.LLNL_G3D_JPS",
+            "file": {
+              "path": "Tomo_plot/F.files_Web/f.LLNL_G3D_JPS",
+              "exists": true,
+              "sizeBytes": 248
+            }
+          },
+          "d3intHeader": [
+            "   361   181    42   1.00000   1.00000  -180.000   -90.000     0.000     0.000    90.000  1  1",
+            "    68   115   150   185   220   265   310   355   412   412   457   502   547   592   623   655   655   721   771   871   971  1071  1171  1271  1371  1471  1571  1671  1771  1871  1971  2071  2171  2271  2371  2471  2571  2671  2741  2771  2871  2891"
+          ],
+          "expected": {
+            "vDataBytes": 788445,
+            "postscriptBytes": 4512233
+          }
+        }
+      },
+      "provenModes": [
+        "slice",
+        "layer"
+      ],
+      "notes": [],
+      "capabilities": {
+        "slice": {
+          "products": [
+            "data",
+            "Ptemp"
+          ],
+          "waves": [
+            "P"
+          ]
+        },
+        "layer": {
+          "products": [
+            "data",
+            "Ptemp"
+          ],
+          "waves": [
+            "P"
+          ]
+        }
+      },
+      "scientific": {
+        "wave": "P",
+        "group": "external",
+        "year": 2015,
+        "citation": "Simmons et al. (2015, 2019)",
+        "referenceUrls": [
+          "https://doi.org/10.1002/2015GL066237",
+          "https://doi.org/10.1093/gji/ggz102"
+        ],
+        "scientificStatus": "relevant",
+        "publicReleaseStatus": "published",
+        "runtimeProducts": {
+          "slice": [
+            "data",
+            "Ptemp"
+          ],
+          "layer": [
+            "data",
+            "Ptemp"
+          ]
+        },
+        "plannedProducts": []
+      }
+    },
+    {
+      "id": "LLNL_G3Dv3",
+      "label": "LLNL_G3Dv3",
+      "tomoType": "P",
+      "metadataPath": "Tomo_plot/F.files_Web/f.LLNL_G3Dv3",
+      "raw": {
+        "DIR": "$TOMO_PLOT/Models_Web/LLNL_G3DVv3_Vp_Simmons_2012/",
+        "FILE1": "$DIR/MOD_LLNL_G3Dv3.bin",
+        "MAP": "hi"
+      },
+      "modelFile": {
+        "path": "Tomo_plot/Models_Web/LLNL_G3DVv3_Vp_Simmons_2012/MOD_LLNL_G3Dv3.bin",
+        "exists": true,
+        "sizeBytes": 12352416
+      },
+      "demoManifest": null,
+      "runtimeInputs": {
+        "slice": {
+          "model": {
+            "url": "models/MOD_LLNL_G3Dv3.bin",
+            "virtualPath": "/models/MOD_LLNL_G3Dv3.bin",
+            "file": {
+              "path": "Tomo_plot/Models_Web/LLNL_G3DVv3_Vp_Simmons_2012/MOD_LLNL_G3Dv3.bin",
+              "exists": true,
+              "sizeBytes": 12352416
+            }
+          },
+          "metadata": {
+            "url": "metadata/f.LLNL_G3Dv3",
+            "virtualPath": "/work/Tomo_plot/F.files_Web/f.LLNL_G3Dv3",
+            "file": {
+              "path": "Tomo_plot/F.files_Web/f.LLNL_G3Dv3",
+              "exists": true,
+              "sizeBytes": 284
+            }
+          },
+          "d3intHeader": [
+            "   361   181    47   1.00000   1.00000  -180.000   -90.000     0.000     0.000    90.000  1  1",
+            "  9.3  15.7  15.7  21.6  21.6  68.3   115   150   185   220   265   310   355 412.3 412.3 457.1   502 546.9 591.8 623.2 654.6 654.6   721   771   871   971  1071  1171  1271  1371  1471  1571  1671  1771  1871  1971  2071  2171  2271  2371  2471  2571  2671  2741  2771  2871  2891"
+          ],
+          "topography": {
+            "url": "models/topo4c.bin",
+            "virtualPath": "/models/topo4c.bin",
+            "file": {
+              "path": "P/data/topo4c.bin",
+              "exists": true,
+              "sizeBytes": 58341672
+            }
+          },
+          "expected": {
+            "vDataBytes": 820269,
+            "vBathyBytes": 678040,
+            "postscriptBytes": 1071994
+          }
+        },
+        "layer": {
+          "model": {
+            "url": "models/MOD_LLNL_G3Dv3.bin",
+            "virtualPath": "/models/MOD_LLNL_G3Dv3.bin",
+            "file": {
+              "path": "Tomo_plot/Models_Web/LLNL_G3DVv3_Vp_Simmons_2012/MOD_LLNL_G3Dv3.bin",
+              "exists": true,
+              "sizeBytes": 12352416
+            }
+          },
+          "metadata": {
+            "url": "metadata/f.LLNL_G3Dv3",
+            "virtualPath": "/work/Tomo_plot/F.files_Web/f.LLNL_G3Dv3",
+            "file": {
+              "path": "Tomo_plot/F.files_Web/f.LLNL_G3Dv3",
+              "exists": true,
+              "sizeBytes": 284
+            }
+          },
+          "d3intHeader": [
+            "   361   181    47   1.00000   1.00000  -180.000   -90.000     0.000     0.000    90.000  1  1",
+            "  9.3  15.7  15.7  21.6  21.6  68.3   115   150   185   220   265   310   355 412.3 412.3 457.1   502 546.9 591.8 623.2 654.6 654.6   721   771   871   971  1071  1171  1271  1371  1471  1571  1671  1771  1871  1971  2071  2171  2271  2371  2471  2571  2671  2741  2771  2871  2891"
+          ],
+          "expected": {
+            "vDataBytes": 788498,
+            "postscriptBytes": 3616874
+          }
+        }
+      },
+      "provenModes": [
+        "slice",
+        "layer"
+      ],
+      "notes": [],
+      "capabilities": {
+        "slice": {
+          "products": [
+            "data",
+            "Ptemp"
+          ],
+          "waves": [
+            "P"
+          ]
+        },
+        "layer": {
+          "products": [
+            "data",
+            "Ptemp"
+          ],
+          "waves": [
+            "P"
+          ]
+        }
+      },
+      "scientific": {
+        "wave": "P",
+        "group": "external",
+        "year": 2012,
+        "citation": "Simmons et al. (2012)",
+        "referenceUrls": [
+          "https://doi.org/10.1029/2012JB009525"
+        ],
+        "scientificStatus": "relevant",
+        "publicReleaseStatus": "published",
+        "runtimeProducts": {
+          "slice": [
+            "data",
+            "Ptemp"
+          ],
+          "layer": [
+            "data",
+            "Ptemp"
+          ]
+        },
+        "plannedProducts": []
+      }
+    },
+    {
+      "id": "MIT-P08",
+      "label": "MIT-P08",
+      "tomoType": "P",
+      "metadataPath": "Tomo_plot/F.files_Web/f.MIT-P08",
+      "raw": {
+        "DIR": "$TOMO_PLOT/Models_Web/Li_Hilst_2008",
+        "FILE1": "$DIR/MIT-2008.bin",
+        "MAP": "hi"
+      },
+      "modelFile": {
+        "path": "Tomo_plot/Models_Web/Li_Hilst_2008/MIT-2008.bin",
+        "exists": true,
+        "sizeBytes": 33685828
+      },
+      "demoManifest": null,
+      "runtimeInputs": {
+        "slice": {
+          "model": {
+            "url": "models/MIT-2008.bin",
+            "virtualPath": "/models/MIT-2008.bin",
+            "file": {
+              "path": "Tomo_plot/Models_Web/Li_Hilst_2008/MIT-2008.bin",
+              "exists": true,
+              "sizeBytes": 33685828
+            }
+          },
+          "metadata": {
+            "url": "metadata/f.MIT-P08",
+            "virtualPath": "/work/Tomo_plot/F.files_Web/f.MIT-P08",
+            "file": {
+              "path": "Tomo_plot/F.files_Web/f.MIT-P08",
+              "exists": true,
+              "sizeBytes": 269
+            }
+          },
+          "d3intHeader": [
+            "   512   256    64     0.703     0.703  -180.000   -90.000   180.000     0.000    90.000  0  1",
+            "       0.0      45.2      90.4     135.4     180.8     225.8     271.2     316.2     361.4     406.6     451.8     497.0     542.2     587.2     632.6     677.6     723.0     768.0     813.2     858.4     903.6     948.8     994.0    1039.0    1084.4    1129.4    1174.8    1219.8    1265.0    1310.2    1355.4    1400.6    1445.8    1490.8    1536.2    1581.2    1626.6    1671.6    1716.8    1762.0    1807.2    1852.4    1897.6    1942.6    1988.0    2033.0    2078.4    2123.4    2168.6    2213.8    2259.0    2304.2    2349.4    2394.4    2439.8    2484.8    2530.2    2575.2    2620.4    2665.6    2710.8    2756.0    2801.2    2846.2    2891.5"
+          ],
+          "topography": {
+            "url": "models/topo4c.bin",
+            "virtualPath": "/models/topo4c.bin",
+            "file": {
+              "path": "P/data/topo4c.bin",
+              "exists": true,
+              "sizeBytes": 58341672
+            }
+          },
+          "expected": {
+            "vDataBytes": 1230399,
+            "vBathyBytes": 678040,
+            "postscriptBytes": 961749
+          }
+        },
+        "layer": {
+          "model": {
+            "url": "models/MIT-2008.bin",
+            "virtualPath": "/models/MIT-2008.bin",
+            "file": {
+              "path": "Tomo_plot/Models_Web/Li_Hilst_2008/MIT-2008.bin",
+              "exists": true,
+              "sizeBytes": 33685828
+            }
+          },
+          "metadata": {
+            "url": "metadata/f.MIT-P08",
+            "virtualPath": "/work/Tomo_plot/F.files_Web/f.MIT-P08",
+            "file": {
+              "path": "Tomo_plot/F.files_Web/f.MIT-P08",
+              "exists": true,
+              "sizeBytes": 269
+            }
+          },
+          "d3intHeader": [
+            "   512   256    64     0.703     0.703  -180.000   -90.000   180.000     0.000    90.000  0  1",
+            "       0.0      45.2      90.4     135.4     180.8     225.8     271.2     316.2     361.4     406.6     451.8     497.0     542.2     587.2     632.6     677.6     723.0     768.0     813.2     858.4     903.6     948.8     994.0    1039.0    1084.4    1129.4    1174.8    1219.8    1265.0    1310.2    1355.4    1400.6    1445.8    1490.8    1536.2    1581.2    1626.6    1671.6    1716.8    1762.0    1807.2    1852.4    1897.6    1942.6    1988.0    2033.0    2078.4    2123.4    2168.6    2213.8    2259.0    2304.2    2349.4    2394.4    2439.8    2484.8    2530.2    2575.2    2620.4    2665.6    2710.8    2756.0    2801.2    2846.2    2891.5"
+          ],
+          "expected": {
+            "vDataBytes": 790905,
+            "postscriptBytes": 1206383
+          }
+        }
+      },
+      "provenModes": [
+        "slice",
+        "layer"
+      ],
+      "notes": [],
+      "capabilities": {
+        "slice": {
+          "products": [
+            "data",
+            "Ptemp"
+          ],
+          "waves": [
+            "P"
+          ]
+        },
+        "layer": {
+          "products": [
+            "data",
+            "Ptemp"
+          ],
+          "waves": [
+            "P"
+          ]
+        }
+      },
+      "scientific": {
+        "wave": "P",
+        "group": "external",
+        "year": 2008,
+        "citation": "Li et al. (2008)",
+        "referenceUrls": [
+          "https://doi.org/10.1029/2007GC001806"
+        ],
+        "scientificStatus": "relevant",
+        "publicReleaseStatus": "published",
+        "runtimeProducts": {
+          "slice": [
+            "data",
+            "Ptemp"
+          ],
+          "layer": [
+            "data",
+            "Ptemp"
+          ]
+        },
+        "plannedProducts": []
+      }
+    },
+    {
+      "id": "P+S_Votes",
+      "label": "P+S_Votes",
+      "tomoType": null,
+      "metadataPath": "Tomo_plot/F.files_Web/f.P+S_Votes",
+      "raw": {
+        "DIR": "$TOMO_PLOT/Models_Web/VoteMaps",
+        "FILE1": "$DIR/P+S_votes.bin",
+        "MAP": "hi"
+      },
+      "modelFile": {
+        "path": "Tomo_plot/Models_Web/VoteMaps/P+S_votes.bin",
+        "exists": true,
+        "sizeBytes": 59508976
+      },
+      "demoManifest": null,
+      "depthRangeKm": {
+        "min": 50,
+        "max": 2850
+      },
+      "runtimeInputs": {
+        "slice": {
+          "model": {
+            "url": "models/P+S_votes.bin",
+            "virtualPath": "/models/P+S_votes.bin",
+            "file": {
+              "path": "Tomo_plot/Models_Web/VoteMaps/P+S_votes.bin",
+              "exists": true,
+              "sizeBytes": 59508976
+            }
+          },
+          "metadata": {
+            "url": "metadata/f.P+S_Votes",
+            "virtualPath": "/work/Tomo_plot/F.files_Web/f.P+S_Votes",
+            "file": {
+              "path": "Tomo_plot/F.files_Web/f.P+S_Votes",
+              "exists": true,
+              "sizeBytes": 143
+            }
+          },
+          "d3intHeader": [
+            "721   361    57   0.50000   0.50000  -180.000   -90.000     0.000     0.000    90.000  1  1",
+            "    50   100   150   200   250   300   350   400   450   500   550   600   650   700   750   800   850   900   950  1000  1050  1100  1150  1200  1250  1300  1350  1400  1450  1500  1550  1600  1650  1700  1750  1800  1850  1900  1950  2000  2050  2100  2150  2200  2250  2300  2350  2400  2450  2500  2550  2600  2650  2700  2750  2800  2850"
+          ],
+          "topography": {
+            "url": "models/topo4c.bin",
+            "virtualPath": "/models/topo4c.bin",
+            "file": {
+              "path": "P/data/topo4c.bin",
+              "exists": true,
+              "sizeBytes": 58341672
+            }
+          }
+        },
+        "layer": {
+          "model": {
+            "url": "models/P+S_votes.bin",
+            "virtualPath": "/models/P+S_votes.bin",
+            "file": {
+              "path": "Tomo_plot/Models_Web/VoteMaps/P+S_votes.bin",
+              "exists": true,
+              "sizeBytes": 59508976
+            }
+          },
+          "metadata": {
+            "url": "metadata/f.P+S_Votes",
+            "virtualPath": "/work/Tomo_plot/F.files_Web/f.P+S_Votes",
+            "file": {
+              "path": "Tomo_plot/F.files_Web/f.P+S_Votes",
+              "exists": true,
+              "sizeBytes": 143
+            }
+          },
+          "d3intHeader": [
+            "721   361    57   0.50000   0.50000  -180.000   -90.000     0.000     0.000    90.000  1  1",
+            "    50   100   150   200   250   300   350   400   450   500   550   600   650   700   750   800   850   900   950  1000  1050  1100  1150  1200  1250  1300  1350  1400  1450  1500  1550  1600  1650  1700  1750  1800  1850  1900  1950  2000  2050  2100  2150  2200  2250  2300  2350  2400  2450  2500  2550  2600  2650  2700  2750  2800  2850"
+          ]
+        }
+      },
+      "provenModes": [
+        "slice",
+        "layer"
+      ],
+      "notes": [
+        "missing TOMO_TYPE"
+      ],
+      "capabilities": {
+        "slice": {
+          "products": [
+            "votemap"
+          ],
+          "waves": []
+        },
+        "layer": {
+          "products": [
+            "votemap"
+          ],
+          "waves": []
+        }
+      },
+      "scientific": {
+        "wave": "votes",
+        "voteComposition": "P+S",
+        "voteRendering": {
+          "range": {
+            "min": 1,
+            "max": 14
+          },
+          "palette": {
+            "id": "colour14_rainbow",
+            "asset": "Tomo_plot/Models_Web/VoteMaps/colour14_rainbow.cpt",
+            "legacyAsset": "Tomo_plot/Models_Web/VoteMaps/P_votes_14_rainbow"
+          },
+          "bins": [
+            {
+              "value": 1,
+              "label": "1 vote"
+            },
+            {
+              "value": 2,
+              "label": "2 votes"
+            },
+            {
+              "value": 3,
+              "label": "3 votes"
+            },
+            {
+              "value": 4,
+              "label": "4 votes"
+            },
+            {
+              "value": 5,
+              "label": "5 votes"
+            },
+            {
+              "value": 6,
+              "label": "6 votes"
+            },
+            {
+              "value": 7,
+              "label": "7 votes"
+            },
+            {
+              "value": 8,
+              "label": "8 votes"
+            },
+            {
+              "value": 9,
+              "label": "9 votes"
+            },
+            {
+              "value": 10,
+              "label": "10 votes"
+            },
+            {
+              "value": 11,
+              "label": "11 votes"
+            },
+            {
+              "value": 12,
+              "label": "12 votes"
+            },
+            {
+              "value": 13,
+              "label": "13 votes"
+            },
+            {
+              "value": 14,
+              "label": "14 votes"
+            }
+          ]
+        },
+        "group": "external",
+        "year": 2017,
+        "citation": "Shephard et al. (2017)",
+        "referenceUrls": [
+          "https://doi.org/10.1038/s41598-017-11039-w"
+        ],
+        "scientificStatus": "relevant",
+        "publicReleaseStatus": "published",
+        "runtimeProducts": {
+          "slice": [
+            "votemap"
+          ],
+          "layer": [
+            "votemap"
+          ]
+        },
+        "plannedProducts": []
+      },
+      "layerBounds": {
+        "x1": -180,
+        "y1": -90,
+        "x2": 180,
+        "y2": 90
+      }
+    },
+    {
+      "id": "P06_3Dloc",
+      "label": "P06_3Dloc",
+      "tomoType": "P",
+      "metadataPath": "Tomo_plot/F.files_Web/f.P06_3Dloc",
+      "raw": {
+        "DIR": "$TOMO_PLOT/Models_Web/UU-P06",
+        "FILE1": "$DIR/P06_3Dloc.bin",
+        "MAP": "hi"
+      },
+      "modelFile": {
+        "path": "Tomo_plot/Models_Web/UU-P06/P06_3Dloc.bin",
+        "exists": true,
+        "sizeBytes": 32230272
+      },
+      "demoManifest": null,
+      "runtimeInputs": {
+        "slice": {
+          "model": {
+            "url": "models/P06_3Dloc.bin",
+            "virtualPath": "/models/P06_3Dloc.bin",
+            "file": {
+              "path": "Tomo_plot/Models_Web/UU-P06/P06_3Dloc.bin",
+              "exists": true,
+              "sizeBytes": 32230272
+            }
+          },
+          "metadata": {
+            "url": "metadata/f.P06_3Dloc",
+            "virtualPath": "/work/Tomo_plot/F.files_Web/f.P06_3Dloc",
+            "file": {
+              "path": "Tomo_plot/F.files_Web/f.P06_3Dloc",
+              "exists": true,
+              "sizeBytes": 266
+            }
+          },
+          "d3intHeader": [
+            "   720   360    31   0.50000   0.50000  -180.000   -90.000   145.000     0.000    90.000  0  1",
+            "     5    15    28    53    90   135   185   235   285   335   385   440   500   563   628   710   810   920  1040  1175  1325  1500  1700  1900  2100  2300  2480  2650  2816  4022  5762"
+          ],
+          "topography": {
+            "url": "models/topo4c.bin",
+            "virtualPath": "/models/topo4c.bin",
+            "file": {
+              "path": "P/data/topo4c.bin",
+              "exists": true,
+              "sizeBytes": 58341672
+            }
+          },
+          "expected": {
+            "vDataBytes": 546849,
+            "vBathyBytes": 678040,
+            "postscriptBytes": 1101109
+          }
+        },
+        "layer": {
+          "model": {
+            "url": "models/P06_3Dloc.bin",
+            "virtualPath": "/models/P06_3Dloc.bin",
+            "file": {
+              "path": "Tomo_plot/Models_Web/UU-P06/P06_3Dloc.bin",
+              "exists": true,
+              "sizeBytes": 32230272
+            }
+          },
+          "metadata": {
+            "url": "metadata/f.P06_3Dloc",
+            "virtualPath": "/work/Tomo_plot/F.files_Web/f.P06_3Dloc",
+            "file": {
+              "path": "Tomo_plot/F.files_Web/f.P06_3Dloc",
+              "exists": true,
+              "sizeBytes": 266
+            }
+          },
+          "d3intHeader": [
+            "   720   360    31   0.50000   0.50000  -180.000   -90.000   145.000     0.000    90.000  0  1",
+            "     5    15    28    53    90   135   185   235   285   335   385   440   500   563   628   710   810   920  1040  1175  1325  1500  1700  1900  2100  2300  2480  2650  2816  4022  5762"
+          ],
+          "expected": {
+            "vDataBytes": 788454,
+            "postscriptBytes": 5291657
+          }
+        }
+      },
+      "provenModes": [
+        "slice",
+        "layer"
+      ],
+      "notes": [],
+      "capabilities": {
+        "slice": {
+          "products": [
+            "data",
+            "Ptemp"
+          ],
+          "waves": [
+            "P"
+          ]
+        },
+        "layer": {
+          "products": [
+            "data",
+            "Ptemp"
+          ],
+          "waves": [
+            "P"
+          ]
+        }
+      },
+      "scientific": {
+        "wave": "P",
+        "group": "utrecht",
+        "year": 2007,
+        "citation": "Amaru (2007), PhD thesis",
+        "referenceUrls": [
+          "https://dspace.library.uu.nl/items/8b7df9ed-f47f-4af8-8496-83b5c02fb5cd/full"
+        ],
+        "scientificStatus": "relevant-historical",
+        "publicReleaseStatus": "new-public-release",
+        "runtimeProducts": {
+          "slice": [
+            "data",
+            "Ptemp"
+          ],
+          "layer": [
+            "data",
+            "Ptemp"
+          ]
+        },
+        "plannedProducts": []
+      }
+    },
+    {
+      "id": "P06_CSloc",
+      "label": "P06_CSloc",
+      "tomoType": "P",
+      "metadataPath": "Tomo_plot/F.files_Web/f.P06_CSloc",
+      "raw": {
+        "DIR": "$TOMO_PLOT/Models_Web/UU-P06",
+        "FILE1": "$DIR/P06_CSloc.bin",
+        "MAP": "$P/data/world1c_gmt"
+      },
+      "modelFile": {
+        "path": "Tomo_plot/Models_Web/UU-P06/P06_CSloc.bin",
+        "exists": true,
+        "sizeBytes": 32230272
+      },
+      "demoManifest": null,
+      "runtimeInputs": {
+        "slice": {
+          "model": {
+            "url": "models/P06_CSloc.bin",
+            "virtualPath": "/models/P06_CSloc.bin",
+            "file": {
+              "path": "Tomo_plot/Models_Web/UU-P06/P06_CSloc.bin",
+              "exists": true,
+              "sizeBytes": 32230272
+            }
+          },
+          "metadata": {
+            "url": "metadata/f.P06_CSloc",
+            "virtualPath": "/work/Tomo_plot/F.files_Web/f.P06_CSloc",
+            "file": {
+              "path": "Tomo_plot/F.files_Web/f.P06_CSloc",
+              "exists": true,
+              "sizeBytes": 283
+            }
+          },
+          "d3intHeader": [
+            "   720   360    31   0.50000   0.50000  -180.000   -90.000   145.000     0.000    90.000  0  1",
+            "     5    15    28    53    90   135   185   235   285   335   385   440   500   563   628   710   810   920  1040  1175  1325  1500  1700  1900  2100  2300  2480  2650  2816  4022  5762"
+          ],
+          "topography": {
+            "url": "models/topo4c.bin",
+            "virtualPath": "/models/topo4c.bin",
+            "file": {
+              "path": "P/data/topo4c.bin",
+              "exists": true,
+              "sizeBytes": 58341672
+            }
+          },
+          "expected": {
+            "vDataBytes": 546849,
+            "vBathyBytes": 678040,
+            "postscriptBytes": 1024573
+          }
+        },
+        "layer": {
+          "model": {
+            "url": "models/P06_CSloc.bin",
+            "virtualPath": "/models/P06_CSloc.bin",
+            "file": {
+              "path": "Tomo_plot/Models_Web/UU-P06/P06_CSloc.bin",
+              "exists": true,
+              "sizeBytes": 32230272
+            }
+          },
+          "metadata": {
+            "url": "metadata/f.P06_CSloc",
+            "virtualPath": "/work/Tomo_plot/F.files_Web/f.P06_CSloc",
+            "file": {
+              "path": "Tomo_plot/F.files_Web/f.P06_CSloc",
+              "exists": true,
+              "sizeBytes": 283
+            }
+          },
+          "d3intHeader": [
+            "   720   360    31   0.50000   0.50000  -180.000   -90.000   145.000     0.000    90.000  0  1",
+            "     5    15    28    53    90   135   185   235   285   335   385   440   500   563   628   710   810   920  1040  1175  1325  1500  1700  1900  2100  2300  2480  2650  2816  4022  5762"
+          ],
+          "expected": {
+            "vDataBytes": 788277,
+            "postscriptBytes": 4564880
+          }
+        }
+      },
+      "provenModes": [
+        "slice",
+        "layer"
+      ],
+      "notes": [],
+      "capabilities": {
+        "slice": {
+          "products": [
+            "data",
+            "Ptemp"
+          ],
+          "waves": [
+            "P"
+          ]
+        },
+        "layer": {
+          "products": [
+            "data",
+            "Ptemp"
+          ],
+          "waves": [
+            "P"
+          ]
+        }
+      },
+      "scientific": {
+        "wave": "P",
+        "group": "utrecht",
+        "year": 2007,
+        "citation": "Amaru (2007), PhD thesis",
+        "referenceUrls": [
+          "https://dspace.library.uu.nl/items/8b7df9ed-f47f-4af8-8496-83b5c02fb5cd/full"
+        ],
+        "scientificStatus": "relevant-historical",
+        "publicReleaseStatus": "new-public-release",
+        "runtimeProducts": {
+          "slice": [
+            "data",
+            "Ptemp"
+          ],
+          "layer": [
+            "data",
+            "Ptemp"
+          ]
+        },
+        "plannedProducts": []
+      }
+    },
+    {
+      "id": "P_Votes",
+      "label": "P_Votes",
+      "tomoType": "votemap",
+      "metadataPath": "Tomo_plot/F.files_Web/f.P_Votes",
+      "raw": {
+        "DIR": "$TOMO_PLOT/Models_Web/VoteMaps",
+        "FILE1": "$DIR/P_Votes.bin",
+        "MAP": "hi"
+      },
+      "modelFile": {
+        "path": "Tomo_plot/Models_Web/VoteMaps/P_Votes.bin",
+        "exists": true,
+        "sizeBytes": 59508976
+      },
+      "demoManifest": null,
+      "depthRangeKm": {
+        "min": 50,
+        "max": 2850
+      },
+      "runtimeInputs": {
+        "slice": {
+          "model": {
+            "url": "models/P_Votes.bin",
+            "virtualPath": "/models/P_Votes.bin",
+            "file": {
+              "path": "Tomo_plot/Models_Web/VoteMaps/P_Votes.bin",
+              "exists": true,
+              "sizeBytes": 59508976
+            }
+          },
+          "metadata": {
+            "url": "metadata/f.P_Votes",
+            "virtualPath": "/work/Tomo_plot/F.files_Web/f.P_Votes",
+            "file": {
+              "path": "Tomo_plot/F.files_Web/f.P_Votes",
+              "exists": true,
+              "sizeBytes": 159
+            }
+          },
+          "d3intHeader": [
+            "721   361    57   0.50000   0.50000  -180.000   -90.000     0.000     0.000    90.000  1  1",
+            "    50   100   150   200   250   300   350   400   450   500   550   600   650   700   750   800   850   900   950  1000  1050  1100  1150  1200  1250  1300  1350  1400  1450  1500  1550  1600  1650  1700  1750  1800  1850  1900  1950  2000  2050  2100  2150  2200  2250  2300  2350  2400  2450  2500  2550  2600  2650  2700  2750  2800  2850"
+          ],
+          "topography": {
+            "url": "models/topo4c.bin",
+            "virtualPath": "/models/topo4c.bin",
+            "file": {
+              "path": "P/data/topo4c.bin",
+              "exists": true,
+              "sizeBytes": 58341672
+            }
+          }
+        },
+        "layer": {
+          "model": {
+            "url": "models/P_Votes.bin",
+            "virtualPath": "/models/P_Votes.bin",
+            "file": {
+              "path": "Tomo_plot/Models_Web/VoteMaps/P_Votes.bin",
+              "exists": true,
+              "sizeBytes": 59508976
+            }
+          },
+          "metadata": {
+            "url": "metadata/f.P_Votes",
+            "virtualPath": "/work/Tomo_plot/F.files_Web/f.P_Votes",
+            "file": {
+              "path": "Tomo_plot/F.files_Web/f.P_Votes",
+              "exists": true,
+              "sizeBytes": 159
+            }
+          },
+          "d3intHeader": [
+            "721   361    57   0.50000   0.50000  -180.000   -90.000     0.000     0.000    90.000  1  1",
+            "    50   100   150   200   250   300   350   400   450   500   550   600   650   700   750   800   850   900   950  1000  1050  1100  1150  1200  1250  1300  1350  1400  1450  1500  1550  1600  1650  1700  1750  1800  1850  1900  1950  2000  2050  2100  2150  2200  2250  2300  2350  2400  2450  2500  2550  2600  2650  2700  2750  2800  2850"
+          ]
+        }
+      },
+      "provenModes": [
+        "slice",
+        "layer"
+      ],
+      "notes": [],
+      "capabilities": {
+        "slice": {
+          "products": [
+            "votemap"
+          ],
+          "waves": []
+        },
+        "layer": {
+          "products": [
+            "votemap"
+          ],
+          "waves": []
+        }
+      },
+      "scientific": {
+        "wave": "votes",
+        "voteComposition": "P",
+        "voteRendering": {
+          "range": {
+            "min": 1,
+            "max": 7
+          },
+          "palette": {
+            "id": "colour7_rainbow",
+            "asset": "Tomo_plot/Models_Web/VoteMaps/colour7_rainbow.cpt",
+            "legacyAsset": "Tomo_plot/Models_Web/VoteMaps/P_votes_14_rainbow"
+          },
+          "bins": [
+            {
+              "value": 1,
+              "label": "1 vote"
+            },
+            {
+              "value": 2,
+              "label": "2 votes"
+            },
+            {
+              "value": 3,
+              "label": "3 votes"
+            },
+            {
+              "value": 4,
+              "label": "4 votes"
+            },
+            {
+              "value": 5,
+              "label": "5 votes"
+            },
+            {
+              "value": 6,
+              "label": "6 votes"
+            },
+            {
+              "value": 7,
+              "label": "7 votes"
+            }
+          ]
+        },
+        "group": "external",
+        "year": 2017,
+        "citation": "Shephard et al. (2017)",
+        "referenceUrls": [
+          "https://doi.org/10.1038/s41598-017-11039-w"
+        ],
+        "scientificStatus": "relevant",
+        "publicReleaseStatus": "published",
+        "runtimeProducts": {
+          "slice": [
+            "votemap"
+          ],
+          "layer": [
+            "votemap"
+          ]
+        },
+        "plannedProducts": []
+      },
+      "layerBounds": {
+        "x1": -180,
+        "y1": -90,
+        "x2": 180,
+        "y2": 90
+      }
+    },
+    {
+      "id": "REVEAL_p",
+      "label": "REVEAL_p",
+      "tomoType": "P",
+      "metadataPath": "Tomo_plot/F.files_Web/f.REVEAL_p",
+      "raw": {
+        "DIR": "$TOMO_PLOT/Models_Web/REVEAL",
+        "FILE1": "$DIR/REVEAL_p.asc",
+        "MAP": "$P/data/world1c_gmt"
+      },
+      "modelFile": {
+        "path": "Tomo_plot/Models_Web/REVEAL/REVEAL_p.asc",
+        "exists": true,
+        "sizeBytes": 45283177
+      },
+      "demoManifest": null,
+      "runtimeInputs": {
+        "slice": {
+          "model": {
+            "url": "models/REVEAL_p.asc",
+            "virtualPath": "/models/REVEAL_p.asc",
+            "file": {
+              "path": "Tomo_plot/Models_Web/REVEAL/REVEAL_p.asc",
+              "exists": true,
+              "sizeBytes": 45283177
+            }
+          },
+          "metadata": {
+            "url": "metadata/f.REVEAL_p",
+            "virtualPath": "/work/Tomo_plot/F.files_Web/f.REVEAL_p",
+            "file": {
+              "path": "Tomo_plot/F.files_Web/f.REVEAL_p",
+              "exists": true,
+              "sizeBytes": 300
+            }
+          },
+          "d3intHeader": [
+            "   361   181    99   1.00000   1.00000  -180.000   -90.000     0.000     0.000    90.000  1  1",
+            "     0    10    20    30    40    50    60    70    80    90   100   110   120   130   140   150   160   170   180   190   200   210   220   230   240   250   260   270   280   290   300   310   320   330   340   350   360   370   380   390   400   410   420   430   440   450   460   470   480   490   500   550   600   650   700   750   800   850   900   950  1000  1050  1100  1150  1200  1250  1300  1350  1400  1450  1500  1550  1600  1650  1700  1750  1800  1850  1900  1950  2000  2050  2100  2150  2200  2250  2300  2350  2400  2450  2500  2550  2600  2650  2700  2750  2800  2850  2880"
+          ],
+          "topography": {
+            "url": "models/topo4c.bin",
+            "virtualPath": "/models/topo4c.bin",
+            "file": {
+              "path": "P/data/topo4c.bin",
+              "exists": true,
+              "sizeBytes": 58341672
+            }
+          },
+          "expected": {
+            "vDataBytes": 1894419,
+            "vBathyBytes": 678040,
+            "postscriptBytes": 1324760
+          }
+        },
+        "layer": {
+          "model": {
+            "url": "models/REVEAL_p.asc",
+            "virtualPath": "/models/REVEAL_p.asc",
+            "file": {
+              "path": "Tomo_plot/Models_Web/REVEAL/REVEAL_p.asc",
+              "exists": true,
+              "sizeBytes": 45283177
+            }
+          },
+          "metadata": {
+            "url": "metadata/f.REVEAL_p",
+            "virtualPath": "/work/Tomo_plot/F.files_Web/f.REVEAL_p",
+            "file": {
+              "path": "Tomo_plot/F.files_Web/f.REVEAL_p",
+              "exists": true,
+              "sizeBytes": 300
+            }
+          },
+          "d3intHeader": [
+            "   361   181    99   1.00000   1.00000  -180.000   -90.000     0.000     0.000    90.000  1  1",
+            "     0    10    20    30    40    50    60    70    80    90   100   110   120   130   140   150   160   170   180   190   200   210   220   230   240   250   260   270   280   290   300   310   320   330   340   350   360   370   380   390   400   410   420   430   440   450   460   470   480   490   500   550   600   650   700   750   800   850   900   950  1000  1050  1100  1150  1200  1250  1300  1350  1400  1450  1500  1550  1600  1650  1700  1750  1800  1850  1900  1950  2000  2050  2100  2150  2200  2250  2300  2350  2400  2450  2500  2550  2600  2650  2700  2750  2800  2850  2880"
+          ],
+          "expected": {
+            "vDataBytes": 788304,
+            "postscriptBytes": 4557635
+          }
+        }
+      },
+      "provenModes": [
+        "slice",
+        "layer"
+      ],
+      "notes": [
+        "ASCII primary model; validated through the Wasm slice and layer pipelines"
+      ],
+      "capabilities": {
+        "slice": {
+          "products": [
+            "data",
+            "Ptemp"
+          ],
+          "waves": [
+            "P"
+          ]
+        },
+        "layer": {
+          "products": [
+            "data",
+            "Ptemp"
+          ],
+          "waves": [
+            "P"
+          ]
+        }
+      },
+      "scientific": {
+        "wave": "P",
+        "group": "external",
+        "year": 2024,
+        "citation": "Thrastarson et al. (2024)",
+        "referenceUrls": [
+          "https://doi.org/10.1785/0120230273"
+        ],
+        "scientificStatus": "relevant",
+        "publicReleaseStatus": "published",
+        "runtimeProducts": {
+          "slice": [
+            "data",
+            "Ptemp"
+          ],
+          "layer": [
+            "data",
+            "Ptemp"
+          ]
+        },
+        "plannedProducts": []
+      }
+    },
+    {
+      "id": "REVEAL_sv",
+      "label": "REVEAL_sv",
+      "tomoType": "S",
+      "metadataPath": "Tomo_plot/F.files_Web/f.REVEAL_sv",
+      "raw": {
+        "DIR": "$TOMO_PLOT/Models_Web/REVEAL",
+        "FILE1": "$DIR/REVEAL_sv.asc",
+        "MAP": "$P/data/world1c_gmt"
+      },
+      "modelFile": {
+        "path": "Tomo_plot/Models_Web/REVEAL/REVEAL_sv.asc",
+        "exists": true,
+        "sizeBytes": 45283177
+      },
+      "demoManifest": null,
+      "runtimeInputs": {
+        "slice": {
+          "model": {
+            "url": "models/REVEAL_sv.asc",
+            "virtualPath": "/models/REVEAL_sv.asc",
+            "file": {
+              "path": "Tomo_plot/Models_Web/REVEAL/REVEAL_sv.asc",
+              "exists": true,
+              "sizeBytes": 45283177
+            }
+          },
+          "metadata": {
+            "url": "metadata/f.REVEAL_sv",
+            "virtualPath": "/work/Tomo_plot/F.files_Web/f.REVEAL_sv",
+            "file": {
+              "path": "Tomo_plot/F.files_Web/f.REVEAL_sv",
+              "exists": true,
+              "sizeBytes": 300
+            }
+          },
+          "d3intHeader": [
+            "   361   181    99   1.00000   1.00000  -180.000   -90.000     0.000     0.000    90.000  1  1",
+            "     0    10    20    30    40    50    60    70    80    90   100   110   120   130   140   150   160   170   180   190   200   210   220   230   240   250   260   270   280   290   300   310   320   330   340   350   360   370   380   390   400   410   420   430   440   450   460   470   480   490   500   550   600   650   700   750   800   850   900   950  1000  1050  1100  1150  1200  1250  1300  1350  1400  1450  1500  1550  1600  1650  1700  1750  1800  1850  1900  1950  2000  2050  2100  2150  2200  2250  2300  2350  2400  2450  2500  2550  2600  2650  2700  2750  2800  2850  2880"
+          ],
+          "topography": {
+            "url": "models/topo4c.bin",
+            "virtualPath": "/models/topo4c.bin",
+            "file": {
+              "path": "P/data/topo4c.bin",
+              "exists": true,
+              "sizeBytes": 58341672
+            }
+          },
+          "expected": {
+            "vDataBytes": 1894419,
+            "vBathyBytes": 678040,
+            "postscriptBytes": 1753812
+          }
+        },
+        "layer": {
+          "model": {
+            "url": "models/REVEAL_sv.asc",
+            "virtualPath": "/models/REVEAL_sv.asc",
+            "file": {
+              "path": "Tomo_plot/Models_Web/REVEAL/REVEAL_sv.asc",
+              "exists": true,
+              "sizeBytes": 45283177
+            }
+          },
+          "metadata": {
+            "url": "metadata/f.REVEAL_sv",
+            "virtualPath": "/work/Tomo_plot/F.files_Web/f.REVEAL_sv",
+            "file": {
+              "path": "Tomo_plot/F.files_Web/f.REVEAL_sv",
+              "exists": true,
+              "sizeBytes": 300
+            }
+          },
+          "d3intHeader": [
+            "   361   181    99   1.00000   1.00000  -180.000   -90.000     0.000     0.000    90.000  1  1",
+            "     0    10    20    30    40    50    60    70    80    90   100   110   120   130   140   150   160   170   180   190   200   210   220   230   240   250   260   270   280   290   300   310   320   330   340   350   360   370   380   390   400   410   420   430   440   450   460   470   480   490   500   550   600   650   700   750   800   850   900   950  1000  1050  1100  1150  1200  1250  1300  1350  1400  1450  1500  1550  1600  1650  1700  1750  1800  1850  1900  1950  2000  2050  2100  2150  2200  2250  2300  2350  2400  2450  2500  2550  2600  2650  2700  2750  2800  2850  2880"
+          ],
+          "expected": {
+            "vDataBytes": 787923,
+            "postscriptBytes": 8636713
+          }
+        }
+      },
+      "provenModes": [
+        "slice",
+        "layer"
+      ],
+      "notes": [
+        "ASCII primary model; validated through the Wasm slice and layer pipelines"
+      ],
+      "capabilities": {
+        "slice": {
+          "products": [
+            "data",
+            "Stemp"
+          ],
+          "waves": [
+            "S"
+          ]
+        },
+        "layer": {
+          "products": [
+            "data",
+            "Stemp"
+          ],
+          "waves": [
+            "S"
+          ]
+        }
+      },
+      "scientific": {
+        "wave": "S",
+        "group": "external",
+        "year": 2024,
+        "citation": "Thrastarson et al. (2024)",
+        "referenceUrls": [
+          "https://doi.org/10.1785/0120230273"
+        ],
+        "scientificStatus": "relevant",
+        "publicReleaseStatus": "published",
+        "runtimeProducts": {
+          "slice": [
+            "data",
+            "Stemp"
+          ],
+          "layer": [
+            "data",
+            "Stemp"
+          ]
+        },
+        "plannedProducts": []
+      }
+    },
+    {
+      "id": "S40RTS",
+      "label": "S40RTS",
+      "tomoType": "S",
+      "metadataPath": "Tomo_plot/F.files_Web/f.S40RTS",
+      "raw": {
+        "DIR": "$TOMO_PLOT/Models_Web/S40RTS/",
+        "FILE1": "$DIR/S40RTS.d3int.bin",
+        "MAP": "$P/data/world1c_gmt"
+      },
+      "modelFile": {
+        "path": "Tomo_plot/Models_Web/S40RTS/S40RTS.d3int.bin",
+        "exists": true,
+        "sizeBytes": 3368824
+      },
+      "demoManifest": {
+        "id": "S40RTS",
+        "url": "models/S40RTS.d3int.bin",
+        "virtualPath": "/models/S40RTS.d3int.bin",
+        "metadataUrl": "metadata/f.S40RTS",
+        "metadataVirtualPath": "/work/Tomo_plot/F.files_Web/f.S40RTS",
+        "layerModel": null
+      },
+      "runtimeInputs": {
+        "slice": {
+          "model": {
+            "url": "models/S40RTS.d3int.bin",
+            "virtualPath": "/models/S40RTS.d3int.bin",
+            "file": {
+              "path": "Tomo_plot/Models_Web/S40RTS/S40RTS.d3int.bin",
+              "exists": true,
+              "sizeBytes": 3368824
+            }
+          },
+          "metadata": {
+            "url": "metadata/f.S40RTS",
+            "virtualPath": "/work/Tomo_plot/F.files_Web/f.S40RTS",
+            "file": {
+              "path": "Tomo_plot/F.files_Web/f.S40RTS",
+              "exists": true,
+              "sizeBytes": 324
+            }
+          },
+          "d3intHeader": [
+            "   720   360    31   0.50000   0.50000  -180.000   -90.000   145.000     0.000    90.000  0  1",
+            "     5    15    28    53    90   135   185   235   285   335   385   440   500   563   628   710   810   920  1040  1175  1325  1500  1700  1900  2100  2300  2480  2650  2816  4022  5762"
+          ],
+          "topography": {
+            "url": "models/topo4c.bin",
+            "virtualPath": "/models/topo4c.bin",
+            "file": {
+              "path": "P/data/topo4c.bin",
+              "exists": true,
+              "sizeBytes": 58341672
+            }
+          },
+          "expected": {
+            "vDataBytes": 546849,
+            "vBathyBytes": 678040,
+            "postscriptBytes": 818565,
+            "render": {
+              "width": 992,
+              "height": 1403,
+              "minUniqueColors": 40,
+              "minNonWhiteFraction": 0.5,
+              "maxNonWhiteFraction": 0.52
+            }
+          }
+        },
+        "layer": {
+          "model": {
+            "url": "models/S40RTS.d3int.bin",
+            "virtualPath": "/models/S40RTS.d3int.bin",
+            "file": {
+              "path": "Tomo_plot/Models_Web/S40RTS/S40RTS.d3int.bin",
+              "exists": true,
+              "sizeBytes": 3368824
+            }
+          },
+          "metadata": {
+            "url": "metadata/f.S40RTS",
+            "virtualPath": "/work/Tomo_plot/F.files_Web/f.S40RTS",
+            "file": {
+              "path": "Tomo_plot/F.files_Web/f.S40RTS",
+              "exists": true,
+              "sizeBytes": 324
+            }
+          },
+          "d3intHeader": [
+            "   720   360    31   0.50000   0.50000  -180.000   -90.000   145.000     0.000    90.000  0  1",
+            "     5    15    28    53    90   135   185   235   285   335   385   440   500   563   628   710   810   920  1040  1175  1325  1500  1700  1900  2100  2300  2480  2650  2816  4022  5762"
+          ],
+          "expected": {
+            "vDataBytes": 788209,
+            "postscriptBytes": 3367717
+          }
+        }
+      },
+      "provenModes": [
+        "slice",
+        "layer"
+      ],
+      "notes": [],
+      "capabilities": {
+        "slice": {
+          "products": [
+            "data",
+            "Stemp"
+          ],
+          "waves": [
+            "S"
+          ]
+        },
+        "layer": {
+          "products": [
+            "data",
+            "Stemp"
+          ],
+          "waves": [
+            "S"
+          ]
+        }
+      },
+      "scientific": {
+        "wave": "S",
+        "group": "external",
+        "year": 2011,
+        "citation": "Ritsema et al. (2011)",
+        "referenceUrls": [
+          "https://doi.org/10.1111/j.1365-246X.2010.04884.x"
+        ],
+        "scientificStatus": "relevant",
+        "publicReleaseStatus": "published",
+        "runtimeProducts": {
+          "slice": [
+            "data",
+            "Stemp"
+          ],
+          "layer": [
+            "data",
+            "Stemp"
+          ]
+        },
+        "plannedProducts": []
+      }
+    },
+    {
+      "id": "SAVANI",
+      "label": "SAVANI",
+      "tomoType": "S",
+      "metadataPath": "Tomo_plot/F.files_Web/f.SAVANI",
+      "raw": {
+        "DIR": "$TOMO_PLOT/Models_Web/SAVANI/",
+        "FILE1": "$DIR/SAVANI_d3int.bin",
+        "MAP": "hi"
+      },
+      "modelFile": {
+        "path": "Tomo_plot/Models_Web/SAVANI/SAVANI_d3int.bin",
+        "exists": true,
+        "sizeBytes": 7358912
+      },
+      "demoManifest": {
+        "id": "SAVANI",
+        "url": "models/SAVANI_d3int.bin",
+        "virtualPath": "/models/SAVANI_d3int.bin",
+        "metadataUrl": "metadata/f.SAVANI",
+        "metadataVirtualPath": "/work/Tomo_plot/F.files_Web/f.SAVANI",
+        "layerModel": null
+      },
+      "runtimeInputs": {
+        "slice": {
+          "model": {
+            "url": "models/SAVANI_d3int.bin",
+            "virtualPath": "/models/SAVANI_d3int.bin",
+            "file": {
+              "path": "Tomo_plot/Models_Web/SAVANI/SAVANI_d3int.bin",
+              "exists": true,
+              "sizeBytes": 7358912
+            }
+          },
+          "metadata": {
+            "url": "metadata/f.SAVANI",
+            "virtualPath": "/work/Tomo_plot/F.files_Web/f.SAVANI",
+            "file": {
+              "path": "Tomo_plot/F.files_Web/f.SAVANI",
+              "exists": true,
+              "sizeBytes": 320
+            }
+          },
+          "d3intHeader": [
+            "   720   360    31   0.50000   0.50000  -180.000   -90.000   145.000     0.000    90.000  0  1",
+            "     5    15    28    53    90   135   185   235   285   335   385   440   500   563   628   710   810   920  1040  1175  1325  1500  1700  1900  2100  2300  2480  2650  2816  4022  5762"
+          ],
+          "topography": {
+            "url": "models/topo4c.bin",
+            "virtualPath": "/models/topo4c.bin",
+            "file": {
+              "path": "P/data/topo4c.bin",
+              "exists": true,
+              "sizeBytes": 58341672
+            }
+          },
+          "expected": {
+            "vDataBytes": 546849,
+            "vBathyBytes": 678040,
+            "postscriptBytes": 796281
+          }
+        },
+        "layer": {
+          "model": {
+            "url": "models/SAVANI_d3int.bin",
+            "virtualPath": "/models/SAVANI_d3int.bin",
+            "file": {
+              "path": "Tomo_plot/Models_Web/SAVANI/SAVANI_d3int.bin",
+              "exists": true,
+              "sizeBytes": 7358912
+            }
+          },
+          "metadata": {
+            "url": "metadata/f.SAVANI",
+            "virtualPath": "/work/Tomo_plot/F.files_Web/f.SAVANI",
+            "file": {
+              "path": "Tomo_plot/F.files_Web/f.SAVANI",
+              "exists": true,
+              "sizeBytes": 320
+            }
+          },
+          "d3intHeader": [
+            "   720   360    31   0.50000   0.50000  -180.000   -90.000   145.000     0.000    90.000  0  1",
+            "     5    15    28    53    90   135   185   235   285   335   385   440   500   563   628   710   810   920  1040  1175  1325  1500  1700  1900  2100  2300  2480  2650  2816  4022  5762"
+          ],
+          "expected": {
+            "vDataBytes": 787884,
+            "postscriptBytes": 2919057
+          }
+        }
+      },
+      "provenModes": [
+        "slice",
+        "layer"
+      ],
+      "notes": [],
+      "capabilities": {
+        "slice": {
+          "products": [
+            "data",
+            "Stemp"
+          ],
+          "waves": [
+            "S"
+          ]
+        },
+        "layer": {
+          "products": [
+            "data",
+            "Stemp"
+          ],
+          "waves": [
+            "S"
+          ]
+        }
+      },
+      "scientific": {
+        "wave": "S",
+        "group": "external",
+        "year": 2014,
+        "citation": "Auer et al. (2014)",
+        "referenceUrls": [
+          "https://doi.org/10.1002/2013JB010773"
+        ],
+        "scientificStatus": "relevant",
+        "publicReleaseStatus": "published",
+        "runtimeProducts": {
+          "slice": [
+            "data",
+            "Stemp"
+          ],
+          "layer": [
+            "data",
+            "Stemp"
+          ]
+        },
+        "plannedProducts": []
+      }
+    },
+    {
+      "id": "SEMUCB-WM1",
+      "label": "SEMUCB-WM1",
+      "tomoType": "S",
+      "metadataPath": "Tomo_plot/F.files_Web/f.SEMUCB-WM1",
+      "raw": {
+        "DIR": "$TOMO_PLOT/Models_Web/SEMUCB-WM1/UCB",
+        "FILE1": "$DIR/SEMUCB-WM1.bin",
+        "MAP": "hi"
+      },
+      "modelFile": {
+        "path": "Tomo_plot/Models_Web/SEMUCB-WM1/UCB/SEMUCB-WM1.bin",
+        "exists": true,
+        "sizeBytes": 9724256
+      },
+      "demoManifest": null,
+      "runtimeInputs": {
+        "slice": {
+          "model": {
+            "url": "models/SEMUCB-WM1.bin",
+            "virtualPath": "/models/SEMUCB-WM1.bin",
+            "file": {
+              "path": "Tomo_plot/Models_Web/SEMUCB-WM1/UCB/SEMUCB-WM1.bin",
+              "exists": true,
+              "sizeBytes": 9724256
+            }
+          },
+          "metadata": {
+            "url": "metadata/f.SEMUCB-WM1",
+            "virtualPath": "/work/Tomo_plot/F.files_Web/f.SEMUCB-WM1",
+            "file": {
+              "path": "Tomo_plot/F.files_Web/f.SEMUCB-WM1",
+              "exists": true,
+              "sizeBytes": 338
+            }
+          },
+          "d3intHeader": [
+            "   361   181    37   1.00000   1.00000  -180.000   -90.000     0.000     0.000    90.000  1  1",
+            "    60   110   160   210   260   310   360   410   460   510   560   610   660   710   760   810   910  1010  1110  1210  1310  1410  1510  1610  1710  1810  1910  2010  2110  2210  2310  2410  2510  2610  2710  2810  2890"
+          ],
+          "topography": {
+            "url": "models/topo4c.bin",
+            "virtualPath": "/models/topo4c.bin",
+            "file": {
+              "path": "P/data/topo4c.bin",
+              "exists": true,
+              "sizeBytes": 58341672
+            }
+          },
+          "expected": {
+            "vDataBytes": 703089,
+            "vBathyBytes": 678040,
+            "postscriptBytes": 810420
+          }
+        },
+        "layer": {
+          "model": {
+            "url": "models/SEMUCB-WM1.bin",
+            "virtualPath": "/models/SEMUCB-WM1.bin",
+            "file": {
+              "path": "Tomo_plot/Models_Web/SEMUCB-WM1/UCB/SEMUCB-WM1.bin",
+              "exists": true,
+              "sizeBytes": 9724256
+            }
+          },
+          "metadata": {
+            "url": "metadata/f.SEMUCB-WM1",
+            "virtualPath": "/work/Tomo_plot/F.files_Web/f.SEMUCB-WM1",
+            "file": {
+              "path": "Tomo_plot/F.files_Web/f.SEMUCB-WM1",
+              "exists": true,
+              "sizeBytes": 338
+            }
+          },
+          "d3intHeader": [
+            "   361   181    37   1.00000   1.00000  -180.000   -90.000     0.000     0.000    90.000  1  1",
+            "    60   110   160   210   260   310   360   410   460   510   560   610   660   710   760   810   910  1010  1110  1210  1310  1410  1510  1610  1710  1810  1910  2010  2110  2210  2310  2410  2510  2610  2710  2810  2890"
+          ],
+          "expected": {
+            "vDataBytes": 787922,
+            "postscriptBytes": 4138383
+          }
+        }
+      },
+      "provenModes": [
+        "slice",
+        "layer"
+      ],
+      "notes": [],
+      "capabilities": {
+        "slice": {
+          "products": [
+            "data",
+            "Stemp"
+          ],
+          "waves": [
+            "S"
+          ]
+        },
+        "layer": {
+          "products": [
+            "data",
+            "Stemp"
+          ],
+          "waves": [
+            "S"
+          ]
+        }
+      },
+      "scientific": {
+        "wave": "S",
+        "group": "external",
+        "year": 2014,
+        "citation": "French and Romanowicz (2014)",
+        "referenceUrls": [
+          "https://doi.org/10.1093/gji/ggu334"
+        ],
+        "scientificStatus": "relevant",
+        "publicReleaseStatus": "published",
+        "runtimeProducts": {
+          "slice": [
+            "data",
+            "Stemp"
+          ],
+          "layer": [
+            "data",
+            "Stemp"
+          ]
+        },
+        "plannedProducts": []
+      }
+    },
+    {
+      "id": "SIGL-P11",
+      "label": "SIGL-P11",
+      "tomoType": "P",
+      "metadataPath": "Tomo_plot/F.files_Web/f.SIGL-P11",
+      "raw": {
+        "DIR": "$TOMO_PLOT/Models_Web/Sigloch_2011",
+        "FILE1": "$DIR/Sigloch.bin",
+        "MAP": "hi"
+      },
+      "modelFile": {
+        "path": "Tomo_plot/Models_Web/Sigloch_2011/Sigloch.bin",
+        "exists": true,
+        "sizeBytes": 14819680
+      },
+      "demoManifest": null,
+      "runtimeInputs": {
+        "slice": null,
+        "layer": null
+      },
+      "provenModes": [],
+      "notes": [
+        "not yet covered by Wasm smoke/regression manifest"
+      ],
+      "capabilities": {},
+      "scientific": {
+        "wave": "P",
+        "group": "external",
+        "year": 2011,
+        "citation": "Sigloch (2011)",
+        "referenceUrls": [],
+        "scientificStatus": "withdrawn",
+        "publicReleaseStatus": "withdrawn",
+        "runtimeProducts": {
+          "slice": [],
+          "layer": []
+        },
+        "plannedProducts": []
+      }
+    },
+    {
+      "id": "SL2013sv",
+      "label": "SL2013sv",
+      "tomoType": "S",
+      "metadataPath": "Tomo_plot/F.files_Web/f.SL2013sv",
+      "raw": {
+        "DIR": "$TOMO_PLOT/Models_Web/SL2013sv_Schaefer_Lebedev/SL2013sv_0.5d-grd_v0.5m",
+        "FILE1": "$DIR/SL2013sv.bin",
+        "MAP": "hi"
+      },
+      "modelFile": {
+        "path": "Tomo_plot/Models_Web/SL2013sv_Schaefer_Lebedev/SL2013sv_0.5d-grd_v0.5m/SL2013sv.bin",
+        "exists": true,
+        "sizeBytes": 28188496
+      },
+      "demoManifest": null,
+      "runtimeInputs": {
+        "slice": {
+          "model": {
+            "url": "models/SL2013sv.bin",
+            "virtualPath": "/models/SL2013sv.bin",
+            "file": {
+              "path": "Tomo_plot/Models_Web/SL2013sv_Schaefer_Lebedev/SL2013sv_0.5d-grd_v0.5m/SL2013sv.bin",
+              "exists": true,
+              "sizeBytes": 28188496
+            }
+          },
+          "metadata": {
+            "url": "metadata/f.SL2013sv",
+            "virtualPath": "/work/Tomo_plot/F.files_Web/f.SL2013sv",
+            "file": {
+              "path": "Tomo_plot/F.files_Web/f.SL2013sv",
+              "exists": true,
+              "sizeBytes": 281
+            }
+          },
+          "d3intHeader": [
+            "721   361    27   0.50000   0.50000  -180.000   -90.000     0.000     0.000    90.000  1  1",
+            "    50    75   100   125   150   175   200   225   250   275   300   325   350   375   400   425   450   475   500   525   550   575   600   625   650   675   700"
+          ],
+          "expected": {
+            "vDataBytes": 546849,
+            "vBathyBytes": 678040,
+            "postscriptBytes": 789185
+          },
+          "topography": {
+            "url": "models/topo4c.bin",
+            "virtualPath": "/models/topo4c.bin",
+            "file": {
+              "path": "P/data/topo4c.bin",
+              "exists": true,
+              "sizeBytes": 58341672
+            }
+          }
+        },
+        "layer": {
+          "model": {
+            "url": "models/SL2013sv.bin",
+            "virtualPath": "/models/SL2013sv.bin",
+            "file": {
+              "path": "Tomo_plot/Models_Web/SL2013sv_Schaefer_Lebedev/SL2013sv_0.5d-grd_v0.5m/SL2013sv.bin",
+              "exists": true,
+              "sizeBytes": 28188496
+            }
+          },
+          "metadata": {
+            "url": "metadata/f.SL2013sv",
+            "virtualPath": "/work/Tomo_plot/F.files_Web/f.SL2013sv",
+            "file": {
+              "path": "Tomo_plot/F.files_Web/f.SL2013sv",
+              "exists": true,
+              "sizeBytes": 281
+            }
+          },
+          "d3intHeader": [
+            "721   361    27   0.50000   0.50000  -180.000   -90.000     0.000     0.000    90.000  1  1",
+            "    50    75   100   125   150   175   200   225   250   275   300   325   350   375   400   425   450   475   500   525   550   575   600   625   650   675   700"
+          ],
+          "expected": {
+            "vDataBytes": 777515,
+            "postscriptBytes": 4708920
+          }
+        }
+      },
+      "provenModes": [
+        "slice",
+        "layer"
+      ],
+      "notes": [],
+      "capabilities": {
+        "slice": {
+          "products": [
+            "data",
+            "Stemp"
+          ],
+          "waves": [
+            "S"
+          ]
+        },
+        "layer": {
+          "products": [
+            "data",
+            "Stemp"
+          ],
+          "waves": [
+            "S"
+          ]
+        }
+      },
+      "scientific": {
+        "wave": "S",
+        "group": "external",
+        "year": 2013,
+        "citation": "Schaeffer and Lebedev (2013)",
+        "referenceUrls": [
+          "https://doi.org/10.1093/gji/ggt095"
+        ],
+        "scientificStatus": "relevant",
+        "publicReleaseStatus": "published",
+        "runtimeProducts": {
+          "slice": [
+            "data",
+            "Stemp"
+          ],
+          "layer": [
+            "data",
+            "Stemp"
+          ]
+        },
+        "plannedProducts": []
+      }
+    },
+    {
+      "id": "S_Votes",
+      "label": "S_Votes",
+      "tomoType": null,
+      "metadataPath": "Tomo_plot/F.files_Web/f.S_Votes",
+      "raw": {
+        "DIR": "$TOMO_PLOT/Models_Web/VoteMaps",
+        "FILE1": "$DIR/S_votes.bin",
+        "MAP": "hi"
+      },
+      "modelFile": {
+        "path": "Tomo_plot/Models_Web/VoteMaps/S_votes.bin",
+        "exists": true,
+        "sizeBytes": 59508976
+      },
+      "demoManifest": null,
+      "depthRangeKm": {
+        "min": 50,
+        "max": 2850
+      },
+      "runtimeInputs": {
+        "slice": {
+          "model": {
+            "url": "models/S_votes.bin",
+            "virtualPath": "/models/S_votes.bin",
+            "file": {
+              "path": "Tomo_plot/Models_Web/VoteMaps/S_votes.bin",
+              "exists": true,
+              "sizeBytes": 59508976
+            }
+          },
+          "metadata": {
+            "url": "metadata/f.S_Votes",
+            "virtualPath": "/work/Tomo_plot/F.files_Web/f.S_Votes",
+            "file": {
+              "path": "Tomo_plot/F.files_Web/f.S_Votes",
+              "exists": true,
+              "sizeBytes": 141
+            }
+          },
+          "d3intHeader": [
+            "721   361    57   0.50000   0.50000  -180.000   -90.000     0.000     0.000    90.000  1  1",
+            "    50   100   150   200   250   300   350   400   450   500   550   600   650   700   750   800   850   900   950  1000  1050  1100  1150  1200  1250  1300  1350  1400  1450  1500  1550  1600  1650  1700  1750  1800  1850  1900  1950  2000  2050  2100  2150  2200  2250  2300  2350  2400  2450  2500  2550  2600  2650  2700  2750  2800  2850"
+          ],
+          "topography": {
+            "url": "models/topo4c.bin",
+            "virtualPath": "/models/topo4c.bin",
+            "file": {
+              "path": "P/data/topo4c.bin",
+              "exists": true,
+              "sizeBytes": 58341672
+            }
+          }
+        },
+        "layer": {
+          "model": {
+            "url": "models/S_votes.bin",
+            "virtualPath": "/models/S_votes.bin",
+            "file": {
+              "path": "Tomo_plot/Models_Web/VoteMaps/S_votes.bin",
+              "exists": true,
+              "sizeBytes": 59508976
+            }
+          },
+          "metadata": {
+            "url": "metadata/f.S_Votes",
+            "virtualPath": "/work/Tomo_plot/F.files_Web/f.S_Votes",
+            "file": {
+              "path": "Tomo_plot/F.files_Web/f.S_Votes",
+              "exists": true,
+              "sizeBytes": 141
+            }
+          },
+          "d3intHeader": [
+            "721   361    57   0.50000   0.50000  -180.000   -90.000     0.000     0.000    90.000  1  1",
+            "    50   100   150   200   250   300   350   400   450   500   550   600   650   700   750   800   850   900   950  1000  1050  1100  1150  1200  1250  1300  1350  1400  1450  1500  1550  1600  1650  1700  1750  1800  1850  1900  1950  2000  2050  2100  2150  2200  2250  2300  2350  2400  2450  2500  2550  2600  2650  2700  2750  2800  2850"
+          ]
+        }
+      },
+      "provenModes": [
+        "slice",
+        "layer"
+      ],
+      "notes": [
+        "missing TOMO_TYPE"
+      ],
+      "capabilities": {
+        "slice": {
+          "products": [
+            "votemap"
+          ],
+          "waves": []
+        },
+        "layer": {
+          "products": [
+            "votemap"
+          ],
+          "waves": []
+        }
+      },
+      "scientific": {
+        "wave": "votes",
+        "voteComposition": "S",
+        "voteRendering": {
+          "range": {
+            "min": 1,
+            "max": 7
+          },
+          "palette": {
+            "id": "colour7_rainbow",
+            "asset": "Tomo_plot/Models_Web/VoteMaps/colour7_rainbow.cpt",
+            "legacyAsset": "Tomo_plot/Models_Web/VoteMaps/P_votes_14_rainbow"
+          },
+          "bins": [
+            {
+              "value": 1,
+              "label": "1 vote"
+            },
+            {
+              "value": 2,
+              "label": "2 votes"
+            },
+            {
+              "value": 3,
+              "label": "3 votes"
+            },
+            {
+              "value": 4,
+              "label": "4 votes"
+            },
+            {
+              "value": 5,
+              "label": "5 votes"
+            },
+            {
+              "value": 6,
+              "label": "6 votes"
+            },
+            {
+              "value": 7,
+              "label": "7 votes"
+            }
+          ]
+        },
+        "group": "external",
+        "year": 2017,
+        "citation": "Shephard et al. (2017)",
+        "referenceUrls": [
+          "https://doi.org/10.1038/s41598-017-11039-w"
+        ],
+        "scientificStatus": "relevant",
+        "publicReleaseStatus": "published",
+        "runtimeProducts": {
+          "slice": [
+            "votemap"
+          ],
+          "layer": [
+            "votemap"
+          ]
+        },
+        "plannedProducts": []
+      },
+      "layerBounds": {
+        "x1": -180,
+        "y1": -90,
+        "x2": 180,
+        "y2": 90
+      }
+    },
+    {
+      "id": "TX2015",
+      "label": "TX2015",
+      "tomoType": "S",
+      "metadataPath": "Tomo_plot/F.files_Web/f.TX2015",
+      "raw": {
+        "DIR": "$TOMO_PLOT/Models_Web/TX2015/TX2015outgoing",
+        "FILE1": "$DIR/TX2015_d3int.bin",
+        "MAP": "hi"
+      },
+      "modelFile": {
+        "path": "Tomo_plot/Models_Web/TX2015/TX2015outgoing/TX2015_d3int.bin",
+        "exists": true,
+        "sizeBytes": 5782016
+      },
+      "demoManifest": null,
+      "runtimeInputs": {
+        "slice": {
+          "model": {
+            "url": "models/TX2015_d3int.bin",
+            "virtualPath": "/models/TX2015_d3int.bin",
+            "file": {
+              "path": "Tomo_plot/Models_Web/TX2015/TX2015outgoing/TX2015_d3int.bin",
+              "exists": true,
+              "sizeBytes": 5782016
+            }
+          },
+          "metadata": {
+            "url": "metadata/f.TX2015",
+            "virtualPath": "/work/Tomo_plot/F.files_Web/f.TX2015",
+            "file": {
+              "path": "Tomo_plot/F.files_Web/f.TX2015",
+              "exists": true,
+              "sizeBytes": 340
+            }
+          },
+          "d3intHeader": [
+            "   361   181    22   1.00000   1.00000  -180.000   -90.000     0.000     0.000    90.000  1  1",
+            "    60   150   210   280   380   480   590   700   800   930  1100  1220  1370  1530  1680  1820  1980  2120  2280  2420  2580  2800"
+          ],
+          "topography": {
+            "url": "models/topo4c.bin",
+            "virtualPath": "/models/topo4c.bin",
+            "file": {
+              "path": "P/data/topo4c.bin",
+              "exists": true,
+              "sizeBytes": 58341672
+            }
+          },
+          "expected": {
+            "vDataBytes": 429669,
+            "vBathyBytes": 678040,
+            "postscriptBytes": 781727
+          }
+        },
+        "layer": {
+          "model": {
+            "url": "models/TX2015_d3int.bin",
+            "virtualPath": "/models/TX2015_d3int.bin",
+            "file": {
+              "path": "Tomo_plot/Models_Web/TX2015/TX2015outgoing/TX2015_d3int.bin",
+              "exists": true,
+              "sizeBytes": 5782016
+            }
+          },
+          "metadata": {
+            "url": "metadata/f.TX2015",
+            "virtualPath": "/work/Tomo_plot/F.files_Web/f.TX2015",
+            "file": {
+              "path": "Tomo_plot/F.files_Web/f.TX2015",
+              "exists": true,
+              "sizeBytes": 340
+            }
+          },
+          "d3intHeader": [
+            "   361   181    22   1.00000   1.00000  -180.000   -90.000     0.000     0.000    90.000  1  1",
+            "    60   150   210   280   380   480   590   700   800   930  1100  1220  1370  1530  1680  1820  1980  2120  2280  2420  2580  2800"
+          ],
+          "expected": {
+            "vDataBytes": 788169,
+            "postscriptBytes": 2778784
+          }
+        }
+      },
+      "provenModes": [
+        "slice",
+        "layer"
+      ],
+      "notes": [],
+      "capabilities": {
+        "slice": {
+          "products": [
+            "data",
+            "Stemp"
+          ],
+          "waves": [
+            "S"
+          ]
+        },
+        "layer": {
+          "products": [
+            "data",
+            "Stemp"
+          ],
+          "waves": [
+            "S"
+          ]
+        }
+      },
+      "scientific": {
+        "wave": "S",
+        "group": "external",
+        "year": 2016,
+        "citation": "Lu and Grand (2016)",
+        "referenceUrls": [
+          "https://doi.org/10.1093/gji/ggw072"
+        ],
+        "scientificStatus": "relevant",
+        "publicReleaseStatus": "published",
+        "runtimeProducts": {
+          "slice": [
+            "data",
+            "Stemp"
+          ],
+          "layer": [
+            "data",
+            "Stemp"
+          ]
+        },
+        "plannedProducts": []
+      }
+    },
+    {
+      "id": "TX2019slab_P",
+      "label": "TX2019slab_P",
+      "tomoType": "P",
+      "metadataPath": "Tomo_plot/F.files_Web/f.TX2019slab_P",
+      "raw": {
+        "DIR": "$TOMO_PLOT/Models_Web/TX2019slab",
+        "FILE1": "$DIR/TX2019_P.bin",
+        "MAP": "hi"
+      },
+      "modelFile": {
+        "path": "Tomo_plot/Models_Web/TX2019slab/TX2019_P.bin",
+        "exists": true,
+        "sizeBytes": 5782016
+      },
+      "demoManifest": {
+        "id": "TX2019_P",
+        "url": "models/TX2019_P.bin",
+        "virtualPath": "/models/TX2019_P.bin",
+        "metadataUrl": "metadata/f.TX2019slab_P",
+        "metadataVirtualPath": "/work/Tomo_plot/F.files_Web/f.TX2019_P",
+        "layerModel": null
+      },
+      "runtimeInputs": {
+        "slice": {
+          "model": {
+            "url": "models/TX2019_P.bin",
+            "virtualPath": "/models/TX2019_P.bin",
+            "file": {
+              "path": "Tomo_plot/Models_Web/TX2019slab/TX2019_P.bin",
+              "exists": true,
+              "sizeBytes": 5782016
+            }
+          },
+          "metadata": {
+            "url": "metadata/f.TX2019slab_P",
+            "virtualPath": "/work/Tomo_plot/F.files_Web/f.TX2019_P",
+            "file": {
+              "path": "Tomo_plot/F.files_Web/f.TX2019slab_P",
+              "exists": true,
+              "sizeBytes": 320
+            }
+          },
+          "d3intHeader": [
+            "   720   360    31   0.50000   0.50000  -180.000   -90.000   145.000     0.000    90.000  0  1",
+            "     5    15    28    53    90   135   185   235   285   335   385   440   500   563   628   710   810   920  1040  1175  1325  1500  1700  1900  2100  2300  2480  2650  2816  4022  5762"
+          ],
+          "topography": {
+            "url": "models/topo4c.bin",
+            "virtualPath": "/models/topo4c.bin",
+            "file": {
+              "path": "P/data/topo4c.bin",
+              "exists": true,
+              "sizeBytes": 58341672
+            }
+          },
+          "expected": {
+            "vDataBytes": 449199,
+            "vBathyBytes": 678040,
+            "postscriptBytes": 762511,
+            "render": {
+              "width": 992,
+              "height": 1403,
+              "minUniqueColors": 40,
+              "minNonWhiteFraction": 0.5,
+              "maxNonWhiteFraction": 0.52
+            }
+          }
+        },
+        "layer": {
+          "model": {
+            "url": "models/TX2019_P.bin",
+            "virtualPath": "/models/TX2019_P.bin",
+            "file": {
+              "path": "Tomo_plot/Models_Web/TX2019slab/TX2019_P.bin",
+              "exists": true,
+              "sizeBytes": 5782016
+            }
+          },
+          "metadata": {
+            "url": "metadata/f.TX2019slab_P",
+            "virtualPath": "/work/Tomo_plot/F.files_Web/f.TX2019_P",
+            "file": {
+              "path": "Tomo_plot/F.files_Web/f.TX2019slab_P",
+              "exists": true,
+              "sizeBytes": 320
+            }
+          },
+          "d3intHeader": [
+            "   720   360    31   0.50000   0.50000  -180.000   -90.000   145.000     0.000    90.000  0  1",
+            "     5    15    28    53    90   135   185   235   285   335   385   440   500   563   628   710   810   920  1040  1175  1325  1500  1700  1900  2100  2300  2480  2650  2816  4022  5762"
+          ],
+          "expected": {
+            "vDataBytes": 788050,
+            "postscriptBytes": 2695531
+          }
+        }
+      },
+      "provenModes": [
+        "slice",
+        "layer"
+      ],
+      "notes": [],
+      "capabilities": {
+        "slice": {
+          "products": [
+            "data",
+            "Ptemp"
+          ],
+          "waves": [
+            "P"
+          ]
+        },
+        "layer": {
+          "products": [
+            "data",
+            "Ptemp"
+          ],
+          "waves": [
+            "P"
+          ]
+        }
+      },
+      "scientific": {
+        "wave": "P",
+        "group": "external",
+        "year": 2019,
+        "citation": "Lu et al. (2019)",
+        "referenceUrls": [
+          "https://doi.org/10.1029/2019JB017448"
+        ],
+        "scientificStatus": "relevant",
+        "publicReleaseStatus": "published",
+        "runtimeProducts": {
+          "slice": [
+            "data",
+            "Ptemp"
+          ],
+          "layer": [
+            "data",
+            "Ptemp"
+          ]
+        },
+        "plannedProducts": []
+      }
+    },
+    {
+      "id": "TX2019slab_S",
+      "label": "TX2019slab_S",
+      "tomoType": "S",
+      "metadataPath": "Tomo_plot/F.files_Web/f.TX2019slab_S",
+      "raw": {
+        "DIR": "$TOMO_PLOT/Models_Web/TX2019slab",
+        "FILE1": "$DIR/TX2019_S.bin",
+        "MAP": "hi"
+      },
+      "modelFile": {
+        "path": "Tomo_plot/Models_Web/TX2019slab/TX2019_S.bin",
+        "exists": true,
+        "sizeBytes": 5782016
+      },
+      "demoManifest": {
+        "id": "TX2019_S",
+        "url": "models/TX2019_S.bin",
+        "virtualPath": "/models/TX2019_S.bin",
+        "metadataUrl": "metadata/f.TX2019slab_S",
+        "metadataVirtualPath": "/work/Tomo_plot/F.files_Web/f.TX2019_S",
+        "layerModel": null
+      },
+      "runtimeInputs": {
+        "slice": {
+          "model": {
+            "url": "models/TX2019_S.bin",
+            "virtualPath": "/models/TX2019_S.bin",
+            "file": {
+              "path": "Tomo_plot/Models_Web/TX2019slab/TX2019_S.bin",
+              "exists": true,
+              "sizeBytes": 5782016
+            }
+          },
+          "metadata": {
+            "url": "metadata/f.TX2019slab_S",
+            "virtualPath": "/work/Tomo_plot/F.files_Web/f.TX2019_S",
+            "file": {
+              "path": "Tomo_plot/F.files_Web/f.TX2019slab_S",
+              "exists": true,
+              "sizeBytes": 320
+            }
+          },
+          "d3intHeader": [
+            "   361   181    22   1.00000   1.00000  -180.000   -90.000     0.000     0.000    90.000  1  1",
+            "    50   137   212   287   375   475   587   700   800   925  1075  1225  1375  1525  1675  1825  1975  2125  2275  2425  2575  2770"
+          ],
+          "topography": {
+            "url": "models/topo4c.bin",
+            "virtualPath": "/models/topo4c.bin",
+            "file": {
+              "path": "P/data/topo4c.bin",
+              "exists": true,
+              "sizeBytes": 58341672
+            }
+          },
+          "expected": {
+            "vDataBytes": 449199,
+            "vBathyBytes": 678040,
+            "postscriptBytes": 735336
+          }
+        },
+        "layer": {
+          "model": {
+            "url": "models/TX2019_S.bin",
+            "virtualPath": "/models/TX2019_S.bin",
+            "file": {
+              "path": "Tomo_plot/Models_Web/TX2019slab/TX2019_S.bin",
+              "exists": true,
+              "sizeBytes": 5782016
+            }
+          },
+          "metadata": {
+            "url": "metadata/f.TX2019slab_S",
+            "virtualPath": "/work/Tomo_plot/F.files_Web/f.TX2019_S",
+            "file": {
+              "path": "Tomo_plot/F.files_Web/f.TX2019slab_S",
+              "exists": true,
+              "sizeBytes": 320
+            }
+          },
+          "d3intHeader": [
+            "   361   181    22   1.00000   1.00000  -180.000   -90.000     0.000     0.000    90.000  1  1",
+            "    50   137   212   287   375   475   587   700   800   925  1075  1225  1375  1525  1675  1825  1975  2125  2275  2425  2575  2770"
+          ],
+          "expected": {
+            "vDataBytes": 788397,
+            "postscriptBytes": 3060692
+          }
+        }
+      },
+      "provenModes": [
+        "slice",
+        "layer"
+      ],
+      "notes": [],
+      "capabilities": {
+        "slice": {
+          "products": [
+            "data",
+            "Stemp"
+          ],
+          "waves": [
+            "S"
+          ]
+        },
+        "layer": {
+          "products": [
+            "data",
+            "Stemp"
+          ],
+          "waves": [
+            "S"
+          ]
+        }
+      },
+      "scientific": {
+        "wave": "S",
+        "group": "external",
+        "year": 2019,
+        "citation": "Lu et al. (2019)",
+        "referenceUrls": [
+          "https://doi.org/10.1029/2019JB017448"
+        ],
+        "scientificStatus": "relevant",
+        "publicReleaseStatus": "published",
+        "runtimeProducts": {
+          "slice": [
+            "data",
+            "Stemp"
+          ],
+          "layer": [
+            "data",
+            "Stemp"
+          ]
+        },
+        "plannedProducts": []
+      }
+    },
+    {
+      "id": "UU-P07",
+      "label": "UU-P07",
+      "tomoType": "P",
+      "metadataPath": "Tomo_plot/F.files_Web/f.UU-P07",
+      "raw": {
+        "DIR": "$TOMO_PLOT/Models_Web/UU-P07",
+        "FILE1": "$DIR/P07.bin",
+        "MAP": "$P/data/world1c_gmt"
+      },
+      "modelFile": {
+        "path": "Tomo_plot/Models_Web/UU-P07/P07.bin",
+        "exists": true,
+        "sizeBytes": 32230272
+      },
+      "demoManifest": {
+        "id": "UU-P07",
+        "url": "models/P07.bin",
+        "virtualPath": "/models/P07.bin",
+        "metadataUrl": "metadata/f.UU-P07",
+        "metadataVirtualPath": "/work/Tomo_plot/F.files_Web/f.UU-P07"
+      },
+      "runtimeInputs": {
+        "slice": {
+          "model": {
+            "url": "models/P07.bin",
+            "virtualPath": "/models/P07.bin",
+            "file": {
+              "path": "Tomo_plot/Models_Web/UU-P07/P07.bin",
+              "exists": true,
+              "sizeBytes": 32230272
+            }
+          },
+          "metadata": {
+            "url": "metadata/f.UU-P07",
+            "virtualPath": "/work/Tomo_plot/F.files_Web/f.UU-P07",
+            "file": {
+              "path": "Tomo_plot/F.files_Web/f.UU-P07",
+              "exists": true,
+              "sizeBytes": 430
+            }
+          },
+          "d3intHeader": [
+            "   720   360    31   0.50000   0.50000  -180.000   -90.000   145.000     0.000    90.000  0  1",
+            "     5    15    28    53    90   135   185   235   285   335   385   440   500   563   628   710   810   920  1040  1175  1325  1500  1700  1900  2100  2300  2480  2650  2816  4022  5762"
+          ],
+          "topography": {
+            "url": "models/topo4c.bin",
+            "virtualPath": "/models/topo4c.bin",
+            "file": {
+              "path": "P/data/topo4c.bin",
+              "exists": true,
+              "sizeBytes": 58341672
+            }
+          },
+          "expected": {
+            "vDataBytes": 546849,
+            "vBathyBytes": 678040,
+            "postscriptBytes": 913599,
+            "render": {
+              "width": 992,
+              "height": 1403,
+              "minUniqueColors": 40,
+              "minNonWhiteFraction": 0.5,
+              "maxNonWhiteFraction": 0.52
+            }
+          }
+        },
+        "layer": {
+          "model": {
+            "url": "models/P07.bin",
+            "virtualPath": "/models/P07.bin",
+            "file": {
+              "path": "Tomo_plot/Models_Web/UU-P07/P07.bin",
+              "exists": true,
+              "sizeBytes": 32230272
+            }
+          },
+          "metadata": {
+            "url": "metadata/f.UU-P07",
+            "virtualPath": "/work/Tomo_plot/F.files_Web/f.UU-P07",
+            "file": {
+              "path": "Tomo_plot/F.files_Web/f.UU-P07",
+              "exists": true,
+              "sizeBytes": 430
+            }
+          },
+          "d3intHeader": [
+            "   720   360    31   0.50000   0.50000  -180.000   -90.000   145.000     0.000    90.000  0  1",
+            "     5    15    28    53    90   135   185   235   285   335   385   440   500   563   628   710   810   920  1040  1175  1325  1500  1700  1900  2100  2300  2480  2650  2816  4022  5762"
+          ]
+        }
+      },
+      "provenModes": [
+        "slice",
+        "layer"
+      ],
+      "notes": [],
+      "capabilities": {
+        "slice": {
+          "products": [
+            "data",
+            "Ptemp"
+          ],
+          "waves": [
+            "P"
+          ]
+        },
+        "layer": {
+          "products": [
+            "data",
+            "Ptemp"
+          ],
+          "waves": [
+            "P"
+          ]
+        }
+      },
+      "scientific": {
+        "wave": "P",
+        "group": "utrecht",
+        "year": 2007,
+        "citation": "Amaru (2007), PhD thesis",
+        "referenceUrls": [
+          "https://dspace.library.uu.nl/items/8b7df9ed-f47f-4af8-8496-83b5c02fb5cd/full"
+        ],
+        "scientificStatus": "recommended",
+        "publicReleaseStatus": "previously-public",
+        "runtimeProducts": {
+          "slice": [
+            "data",
+            "Ptemp"
+          ],
+          "layer": [
+            "data",
+            "Ptemp"
+          ]
+        },
+        "plannedProducts": []
+      }
+    },
+    {
+      "id": "UU-P07_NL",
+      "label": "UU-P07_NL",
+      "tomoType": "P",
+      "metadataPath": "Tomo_plot/F.files_Web/f.UU-P07_NL",
+      "raw": {
+        "DIR": "$TOMO_PLOT/Models_Web/UU-P07_NL",
+        "FILE1": "$DIR/P07_NL.bin",
+        "MAP": "$P/data/world1c_gmt"
+      },
+      "modelFile": {
+        "path": "Tomo_plot/Models_Web/UU-P07_NL/P07_NL.bin",
+        "exists": true,
+        "sizeBytes": 32230272
+      },
+      "demoManifest": null,
+      "runtimeInputs": {
+        "slice": {
+          "model": {
+            "url": "models/P07_NL.bin",
+            "virtualPath": "/models/P07_NL.bin",
+            "file": {
+              "path": "Tomo_plot/Models_Web/UU-P07_NL/P07_NL.bin",
+              "exists": true,
+              "sizeBytes": 32230272
+            }
+          },
+          "metadata": {
+            "url": "metadata/f.UU-P07_NL",
+            "virtualPath": "/work/Tomo_plot/F.files_Web/f.UU-P07_NL",
+            "file": {
+              "path": "Tomo_plot/F.files_Web/f.UU-P07_NL",
+              "exists": true,
+              "sizeBytes": 279
+            }
+          },
+          "d3intHeader": [
+            "   720   360    31   0.50000   0.50000  -180.000   -90.000   145.000     0.000    90.000  0  1",
+            "     5    15    28    53    90   135   185   235   285   335   385   440   500   563   628   710   810   920  1040  1175  1325  1500  1700  1900  2100  2300  2480  2650  2816  4022  5762"
+          ],
+          "topography": {
+            "url": "models/topo4c.bin",
+            "virtualPath": "/models/topo4c.bin",
+            "file": {
+              "path": "P/data/topo4c.bin",
+              "exists": true,
+              "sizeBytes": 58341672
+            }
+          },
+          "expected": {
+            "vDataBytes": 546849,
+            "vBathyBytes": 678040,
+            "postscriptBytes": 915224
+          }
+        },
+        "layer": {
+          "model": {
+            "url": "models/P07_NL.bin",
+            "virtualPath": "/models/P07_NL.bin",
+            "file": {
+              "path": "Tomo_plot/Models_Web/UU-P07_NL/P07_NL.bin",
+              "exists": true,
+              "sizeBytes": 32230272
+            }
+          },
+          "metadata": {
+            "url": "metadata/f.UU-P07_NL",
+            "virtualPath": "/work/Tomo_plot/F.files_Web/f.UU-P07_NL",
+            "file": {
+              "path": "Tomo_plot/F.files_Web/f.UU-P07_NL",
+              "exists": true,
+              "sizeBytes": 279
+            }
+          },
+          "d3intHeader": [
+            "   720   360    31   0.50000   0.50000  -180.000   -90.000   145.000     0.000    90.000  0  1",
+            "     5    15    28    53    90   135   185   235   285   335   385   440   500   563   628   710   810   920  1040  1175  1325  1500  1700  1900  2100  2300  2480  2650  2816  4022  5762"
+          ],
+          "expected": {
+            "vDataBytes": 803164,
+            "postscriptBytes": 3698539
+          }
+        }
+      },
+      "provenModes": [
+        "slice",
+        "layer"
+      ],
+      "notes": [],
+      "capabilities": {
+        "slice": {
+          "products": [
+            "data",
+            "Ptemp"
+          ],
+          "waves": [
+            "P"
+          ]
+        },
+        "layer": {
+          "products": [
+            "data",
+            "Ptemp"
+          ],
+          "waves": [
+            "P"
+          ]
+        }
+      },
+      "scientific": {
+        "wave": "P",
+        "group": "utrecht",
+        "year": 2007,
+        "citation": "Amaru (2007), PhD thesis; called P06_NL in the thesis",
+        "referenceUrls": [
+          "https://dspace.library.uu.nl/items/8b7df9ed-f47f-4af8-8496-83b5c02fb5cd/full"
+        ],
+        "scientificStatus": "relevant-historical",
+        "publicReleaseStatus": "new-public-release",
+        "runtimeProducts": {
+          "slice": [
+            "data",
+            "Ptemp"
+          ],
+          "layer": [
+            "data",
+            "Ptemp"
+          ]
+        },
+        "plannedProducts": []
+      }
+    },
+    {
+      "id": "UU-P26_Beta",
+      "label": "UU-P26_Beta",
+      "tomoType": "P",
+      "metadataPath": "Tomo_plot/F.files_Web/f.UU-P26_Beta",
+      "raw": {
+        "DIR": "$TOMO_PLOT/Models_Web/UU-P26_Beta",
+        "FILE1": "$DIR/UU_0.4_H2.5_CS2_Y2_Z1_SD3_2.0.bin",
+        "MAP": "$P/data/world1c_gmt"
+      },
+      "modelFile": {
+        "path": "Tomo_plot/Models_Web/UU-P26_Beta/UU_0.4_H2.5_CS2_Y2_Z1_SD3_2.0.bin",
+        "exists": true,
+        "sizeBytes": 90921892
+      },
+      "demoManifest": null,
+      "runtimeInputs": {
+        "slice": {
+          "model": {
+            "url": "models/UU_0.4_H2.5_CS2_Y2_Z1_SD3_2.0.bin",
+            "virtualPath": "/models/UU_0.4_H2.5_CS2_Y2_Z1_SD3_2.0.bin",
+            "file": {
+              "path": "Tomo_plot/Models_Web/UU-P26_Beta/UU_0.4_H2.5_CS2_Y2_Z1_SD3_2.0.bin",
+              "exists": true,
+              "sizeBytes": 90921892
+            }
+          },
+          "metadata": {
+            "url": "metadata/f.UU-P26_Beta",
+            "virtualPath": "/work/Tomo_plot/F.files_Web/f.UU-P26_Beta",
+            "file": {
+              "path": "Tomo_plot/F.files_Web/f.UU-P26_Beta",
+              "exists": true,
+              "sizeBytes": 625
+            }
+          },
+          "d3intHeader": [
+            "900   450    56   0.40000   0.40000  -180.000   -90.000   145.000     0.000    90.000  0  1",
+            "     0    10    20    35    70   110   150   190   230   275   320   365   410   460   510   560   610   660   720   780   840   900   980  1060  1140  1220  1310  1400  1500  1600  1700  1800  1900  2000  2100  2200  2300  2400  2500  2625  2750  2891  3120  3345  3560  3785  4010  4235  4460  4685  4910  5153  5396  5639  5882  6125  6371"
+          ],
+          "expected": {
+            "vDataBytes": 781209,
+            "vBathyBytes": 678040,
+            "postscriptBytes": 957655
+          },
+          "topography": {
+            "url": "models/topo4c.bin",
+            "virtualPath": "/models/topo4c.bin",
+            "file": {
+              "path": "P/data/topo4c.bin",
+              "exists": true,
+              "sizeBytes": 58341672
+            }
+          }
+        },
+        "layer": {
+          "model": {
+            "url": "models/UU_0.4_H2.5_CS2_Y2_Z1_SD3_2.0.bin",
+            "virtualPath": "/models/UU_0.4_H2.5_CS2_Y2_Z1_SD3_2.0.bin",
+            "file": {
+              "path": "Tomo_plot/Models_Web/UU-P26_Beta/UU_0.4_H2.5_CS2_Y2_Z1_SD3_2.0.bin",
+              "exists": true,
+              "sizeBytes": 90921892
+            }
+          },
+          "metadata": {
+            "url": "metadata/f.UU-P26_Beta",
+            "virtualPath": "/work/Tomo_plot/F.files_Web/f.UU-P26_Beta",
+            "file": {
+              "path": "Tomo_plot/F.files_Web/f.UU-P26_Beta",
+              "exists": true,
+              "sizeBytes": 625
+            }
+          },
+          "d3intHeader": [
+            "900   450    56   0.40000   0.40000  -180.000   -90.000   145.000     0.000    90.000  0  1",
+            "     0    10    20    35    70   110   150   190   230   275   320   365   410   460   510   560   610   660   720   780   840   900   980  1060  1140  1220  1310  1400  1500  1600  1700  1800  1900  2000  2100  2200  2300  2400  2500  2625  2750  2891  3120  3345  3560  3785  4010  4235  4460  4685  4910  5153  5396  5639  5882  6125  6371"
+          ],
+          "expected": {
+            "vDataBytes": 799162,
+            "postscriptBytes": 3344832
+          }
+        }
+      },
+      "provenModes": [
+        "slice",
+        "layer"
+      ],
+      "notes": [],
+      "capabilities": {
+        "slice": {
+          "products": [
+            "data",
+            "Ptemp"
+          ],
+          "waves": [
+            "P"
+          ]
+        },
+        "layer": {
+          "products": [
+            "data",
+            "Ptemp"
+          ],
+          "waves": [
+            "P"
+          ]
+        }
+      },
+      "scientific": {
+        "wave": "P",
+        "group": "utrecht",
+        "year": 2026,
+        "citation": "Spakman (2026), new global P-wave anomaly model",
+        "referenceUrls": [],
+        "scientificStatus": "work-in-progress",
+        "publicReleaseStatus": "new-public-release",
+        "runtimeProducts": {
+          "slice": [
+            "data",
+            "Ptemp"
+          ],
+          "layer": [
+            "data",
+            "Ptemp"
+          ]
+        },
+        "plannedProducts": []
+      }
+    }
+  ],
+  "contractVersion": 2
+}

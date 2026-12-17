@@ -1,0 +1,47 @@
+@import '../../../shared/styling/variables.css';
+
+.page.footer {
+    margin-top: 4rem;
+    background: var(--elm_background_active);
+
+    & .content {
+        display: grid;
+        grid-template-columns: 1fr 2fr 1fr;
+        gap: 2rem;
+        padding: 1.5rem 0;
+
+        & h4 {
+            color: var(--txt_primary);
+            line-height: 1.6;
+        }
+
+        & ul {
+            padding-left: 1.2rem;
+            list-style: disc;
+        }
+
+        & small {
+            line-height: 1.5;
+        }
+
+        & .logo img {
+            height: 44px;
+        }
+
+        @media only screen and (max-width: 900px) {
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+    }
+
+    & .siteinfo {
+        background: var(--elm_primary);
+        color: var(--elm_background);
+        text-align: center;
+        padding: 0.4rem 0;
+
+        & a {
+            color: inherit;
+        }
+    }
+}

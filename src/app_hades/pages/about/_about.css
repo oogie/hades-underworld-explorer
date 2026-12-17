@@ -1,0 +1,147 @@
+@import '../../../shared/styling/variables.css';
+
+.page.about {
+    & .columns {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 18rem;
+        gap: 3rem;
+        margin-bottom: 3rem;
+    }
+
+    & .text {
+        max-width: 42em;
+
+        & h2 {
+            margin-top: 1.5rem;
+        }
+
+        & p {
+            margin-bottom: 0.75rem;
+            line-height: 1.7;
+        }
+
+        & .intro {
+            font-size: 1.1em;
+        }
+
+        & ul {
+            padding-left: 1.2em;
+            line-height: 1.7;
+        }
+
+        /* versie en datum op één regel */
+        & .versionheader {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            margin-top: 1.5rem;
+
+            & h4 {
+                margin: 0;
+            }
+        }
+    }
+
+    /* het vinkje om delen (foutrapporten, statistiek) uit te zetten */
+    & .sharing {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.5rem;
+        margin-bottom: 0.75rem;
+        line-height: 1.7;
+        cursor: pointer;
+
+        & input {
+            margin-top: 0.45em;
+            flex: none;
+        }
+    }
+
+    /* het blok met wat er lokaal staat en de wisknop */
+    & .localdata {
+        padding: 0.75rem 1.25rem;
+        border: 1px solid var(--elm_background_active);
+        margin-bottom: 0.75rem;
+
+        & table {
+            width: 100%;
+            margin-bottom: 0.5rem;
+            border-collapse: collapse;
+
+            & td {
+                padding: 0.3rem 0;
+                vertical-align: middle;
+                line-height: 1.5;
+            }
+
+            & td.size {
+                text-align: right;
+                padding-left: 1rem;
+                white-space: nowrap;
+                font-size: 0.9em;
+            }
+
+            /* de knoppen in één kolom, allemaal even breed */
+            & td:last-child {
+                width: 15rem;
+                padding-left: 1rem;
+                white-space: nowrap;
+            }
+        }
+
+        & p {
+            margin-bottom: 0.5rem;
+        }
+
+        & button {
+            display: block;
+            width: 100%;
+            box-shadow: none;
+            font-size: 0.85em;
+        }
+
+        @media only screen and (max-width: 600px) {
+            & table, & tr, & td {
+                display: block;
+            }
+            & td.size {
+                text-align: left;
+                padding: 0;
+            }
+            & td:last-child {
+                width: auto;
+                padding: 0.2rem 0 0.6rem;
+            }
+        }
+    }
+
+    & .nowrap {
+        white-space: nowrap;
+    }
+
+    & .contact {
+        padding: 1rem 1.25rem;
+        background: var(--elm_background_active);
+        align-self: start;
+        line-height: 1.6;
+
+        & h4 {
+            margin: 0;
+        }
+
+        & h4 + h4, & p + h4, & ul + h4 {
+            margin-top: 1rem;
+        }
+
+        & ul {
+            padding-left: 1.2em;
+        }
+    }
+
+    @media only screen and (max-width: 900px) {
+        & .columns {
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+    }
+}

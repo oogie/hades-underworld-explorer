@@ -1,0 +1,14 @@
+
+    TOMO_TYPE=S
+    \ GyPSum P Simmons 2010
+     DIR=$TOMO_PLOT/Models_Web/Gypsum/GyPSuM
+    \ tomo-model
+    FILE1=$DIR/MOD_GyPSuM_S.bin
+    FILE2=$DIR
+    FILE3=$DIR
+    FILE4=$DIR
+    FILE5=$DIR  
+    FILE6=$DIR
+    MAP=hi
+    EVENTS=$P/data/events_AK135_geocentric_2000
+

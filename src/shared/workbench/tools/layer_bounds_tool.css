@@ -1,0 +1,52 @@
+/* De vormen en greepvarianten van layer_bounds_tool.js; de grepen zelf, het label en het draailijntje
+   staan in handles.css. Leaflet hangt deze elementen buiten de container van de kaart, dus dit staat
+   bewust niet genest onder .comp.map_canvas. */
+
+
+/* De vulling van het gebied. Alleen vullen: de rand komt uit .bounds_border, zodat
+   de sluitnaad rond een omsloten pool niet als lijn zichtbaar wordt. */
+.bounds_shape {
+    stroke: none;
+    fill: var(--elm_primary);
+    fill-opacity: .12;
+}
+
+/* De werkelijke, gebogen rand van het gebied. */
+.bounds_border {
+    stroke: var(--elm_primary);
+    fill: none;
+}
+
+/* De rand die in het geplotte beeld de bovenkant wordt. */
+.bounds_top {
+    stroke: var(--elm_primary);
+    fill: none;
+    stroke-linecap: round;
+}
+
+
+.bounds_handle {
+    /* hoek- en zijgrepen krijgen hun cursor in JS toegewezen: die hangt af van de
+       richting waarin de greep op het scherm staat en draait dus mee */
+    &.handle_corner {
+        border-radius: 2px;
+    }
+
+    /* rond en een maatje kleiner: dat onderscheidt ze van de hoekgrepen, de kleur
+       hoeft dat niet ook nog te doen */
+    &.handle_edge {
+        border-radius: 50%;
+        transform: scale(.8);
+    }
+
+    /* twee keer zo groot als de andere grepen: dit is de greep die je het meest pakt; de dunne witte
+       rand maakt hem net als bij de slice-kaart van elke ondergrond los zonder dikker te worden */
+    &.handle_center {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        border-color: var(--elm_background);
+        background: var(--elm_primary);
+        cursor: move;
+    }
+}

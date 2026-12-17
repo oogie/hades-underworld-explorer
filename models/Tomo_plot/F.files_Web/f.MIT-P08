@@ -1,0 +1,16 @@
+
+
+    TOMO_TYPE=P
+
+    \ MIT-2008 model  
+     DIR=$TOMO_PLOT/Models_Web/Li_Hilst_2008
+    \ tomo-model
+    FILE1=$DIR/MIT-2008.bin
+    FILE2=$DIR
+    FILE3=$DIR
+    FILE4=$DIR
+    FILE5=$DIR  
+    FILE6=$DIR
+    MAP=hi
+    EVENTS=$P/data/events_AK135_geocentric_2000
+

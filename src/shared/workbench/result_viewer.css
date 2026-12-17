@@ -1,0 +1,275 @@
+@import '../styling/variables.css';
+
+/* vult het tabblad: het plaatje krimpt mee tot de balk eronder nog past; op een smal scherm volgt de
+   breedte van de video uit de hoogte van het vak, zodat hij nooit hoger wordt dan het vak */
+.comp.result_viewer {
+    position: relative;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+
+    /* de instellingen passen niet meer bij dit resultaat: een grijs kader over het plaatje met de weg
+       terug; de rest (bladeren, downloaden) blijft bereikbaar */
+    & .stale {
+        position: absolute;
+        left: 50%;
+        top: 45%;
+        transform: translate(-50%, -50%);
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.75rem;
+        width: max-content;   /* zo breed als de tekst op één regel, tot de rand van de viewer */
+        max-width: calc(100% - 2rem);
+        padding: 1rem 1.25rem;
+        background: rgba(120, 120, 120, 0.75);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        color: white;
+        text-align: center;
+        animation: stale_in 0.2s ease-out both;
+
+        &.leave {
+            animation: stale_out 0.2s ease-in both;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            &, &.leave {
+                animation: none;
+            }
+        }
+
+        & p {
+            margin: 0;
+            font-size: 0.9em;
+        }
+
+        & .reset {
+            background-color: white;
+            color: var(--txt_default);
+            border-color: white;
+            box-shadow: none;
+            font-size: 0.85em;
+        }
+    }
+
+    & .placeholder {
+        margin: auto;
+        text-align: center;
+        padding: 1.5rem;
+        border: 1px dashed var(--elm_background_active);
+    }
+
+    & .stopped {
+        & p {
+            margin: 0 0 1rem;
+        }
+
+        & .actions {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+
+            & button {
+                background-color: white;
+                color: var(--txt_default);
+                box-shadow: none;
+                font-size: 0.85em;
+            }
+        }
+    }
+
+    /* meldingen bij het resultaat (de terugval op losse beelden, een mislukte creatie): rood kader, icoon links */
+    & .alert {
+        display: flex;
+        gap: 0.75rem;
+        align-items: center;
+        padding: 0.75rem 1rem;
+        border: 3px solid var(--txt_error);
+        font-size: 0.85em;
+        line-height: 1.4;
+
+        & .icon {
+            flex: 0 0 auto;
+            color: var(--txt_error);
+            font-size: 1.3em;
+            line-height: 1.1;
+        }
+
+        & .text {
+            flex: 1 1 auto;
+            min-width: 0;
+        }
+
+        & p {
+            margin: 0;
+        }
+    }
+
+    & .notice {
+        margin: 0.5rem 0;
+    }
+
+    /* één balk in drie vakken (generating frames, create, save); de breedte is het gewicht
+       uit creation_progress.js, het label van het lopende vak krijgt de teller; rechtsboven de verstreken tijd */
+    & .progress {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 0.5rem;
+        padding: 1rem;
+        border: 1px solid var(--elm_background_active);
+
+        & .elapsed {
+            font-variant-numeric: tabular-nums;
+            color: var(--txt_default_lesser);
+            line-height: 1.2;
+        }
+
+        & .steps {
+            align-self: stretch;
+            display: flex;
+            gap: 4px;
+        }
+
+        /* het gewicht verdeelt de ruimte, maar een label wordt niet afgekapt */
+        & .step {
+            flex-basis: 0;
+            min-width: max-content;
+        }
+
+        & .label {
+            margin-top: 0.3rem;
+            font-size: 0.7em;
+            line-height: 1.4;
+            text-transform: uppercase;
+            color: var(--txt_default_lesser);
+            white-space: nowrap;
+        }
+
+        & .step.active .label {
+            color: var(--txt_default);
+            font-weight: 700;
+        }
+
+        & .counter {
+            font-weight: 400;
+            text-transform: none;
+        }
+
+        & .cancel {
+            margin-top: 0.5rem;
+        }
+    }
+
+    /* mislukte creatie: één zin, de techniek uitklapbaar eronder */
+    & .failure {
+        color: var(--txt_error);
+
+        & details {
+            color: var(--txt_default);
+            margin-top: 0.3rem;
+        }
+    }
+
+    & details {
+        font-size: 0.85em;
+
+        & summary {
+            cursor: pointer;
+        }
+
+        & pre {
+            margin: 0.3rem 0 0;
+            padding: 0.5rem;
+            background: var(--elm_background_active);
+            color: var(--txt_default);
+            font-size: 0.9em;
+            line-height: 1.4;
+            white-space: pre-wrap;
+            word-break: break-word;
+            text-align: left;
+        }
+    }
+
+    & .frame {
+        flex: 1 1 auto;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        border: 1px solid var(--elm_lesser);
+        padding: 0.5rem;
+
+        & .image {
+            flex: 1 1 auto;
+            min-height: 8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            & img, & video {
+                max-width: 100%;
+                max-height: 100%;
+                object-fit: contain;
+            }
+        }
+
+        /* de balk onder het plaatje: bladeren, onderschrift, downloaden */
+        & .bar {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+            padding-top: 0.5rem;
+            border-top: 1px solid var(--elm_background_active);
+        }
+
+        & .caption {
+            flex: 1 1 10rem;
+            min-width: 0;
+            text-align: center;
+            line-height: 1.5;
+        }
+
+        & button {
+            box-shadow: none;
+        }
+    }
+
+    @media only screen and (max-width: 1000px) {
+        /* een video met alleen max-height groeit op mobiel toch met de breedte mee; met een vaste hoogte (die van het
+           vak) volgt de breedte uit de verhouding, en object-fit houdt het beeld in het vak als dat breder uitkomt */
+        & .frame .image video {
+            height: 100%;
+            width: auto;
+            max-width: 100%;
+        }
+    }
+
+    /* smal: alleen het lopende vak houdt zijn label, de andere vakken alleen hun balk */
+    @media only screen and (max-width: 600px) {
+        & .progress .step {
+            min-width: 0;
+
+            &:not(.active) .label {
+                visibility: hidden;
+            }
+
+            &.active {
+                min-width: max-content;
+            }
+        }
+    }
+}
+
+/* aparte keyframes voor in en uit: bij dezelfde naam start de browser geen nieuwe animatie */
+@keyframes stale_in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes stale_out {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}

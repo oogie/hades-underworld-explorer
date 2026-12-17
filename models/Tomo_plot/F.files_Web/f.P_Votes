@@ -1,0 +1,5 @@
+TOMO_TYPE=votemap
+DIR=$TOMO_PLOT/Models_Web/VoteMaps                          
+FILE1=$DIR/P_Votes.bin      
+MAP=hi
+EVENTS=$P/data/events_AK135_geocentric_2000

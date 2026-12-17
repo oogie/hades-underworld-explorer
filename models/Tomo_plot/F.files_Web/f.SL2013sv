@@ -1,0 +1,14 @@
+
+
+    TOMO_TYPE=S
+     DIR=$TOMO_PLOT/Models_Web/SL2013sv_Schaefer_Lebedev/SL2013sv_0.5d-grd_v0.5m
+    \ tomo-model
+    FILE1=$DIR/SL2013sv.bin
+    FILE2=$DIR
+    FILE3=$DIR
+    FILE4=$DIR
+    FILE5=$DIR  
+    FILE6=$DIR
+    MAP=hi
+    EVENTS=$P/data/events_AK135_geocentric_2000
+

@@ -1,0 +1,23 @@
+@import '../styling/variables.css';
+
+/* boven de header (1100) en de menu's, onder de bevestigingsdialoog (1200) */
+.comp.reload_notice {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1150;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+    background: var(--elm_background);
+    color: var(--txt_default);
+    border-top: 4px solid var(--elm_primary);
+    box-shadow: 0 -4px 16px rgb(0 0 0 / .2);
+
+    & button {
+        box-shadow: none;
+    }
+}

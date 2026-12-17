@@ -1,0 +1,15 @@
+    iter=30
+
+    TOMO_TYPE=P
+     DIR=$TOMO_PLOT/Models_Web/EUR89A+B/
+echo f.EUR89B: #####  d3int version of EUR89B ######
+    FILE1=$DIR/EUR89B
+    FILE2=$DIR
+    FILE3=$DIR
+    FILE4=$DIR
+    FILE5=$DIR
+    FILE6=$DIR
+    FILE7=$DIR
+    MAP=hi                    
+    EVENTS=$P/data/events_AK135
+

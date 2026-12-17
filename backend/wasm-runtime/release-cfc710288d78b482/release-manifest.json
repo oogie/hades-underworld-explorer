@@ -1,0 +1,448 @@
+{
+  "schemaVersion": 1,
+  "releaseId": "release-cfc710288d78b482",
+  "profile": "release",
+  "protocolVersion": 1,
+  "contractVersion": 2,
+  "sourceRevision": "a468e9e06e7f0481d00e9851194328024df64f06",
+  "datasetReleaseId": "data-6d6d33d1a653002a",
+  "build": {
+    "schemaVersion": 1,
+    "verified": true,
+    "profile": "release",
+    "flags": {
+      "optimization": "-O3",
+      "debugInfo": "-g0",
+      "assertions": 0
+    },
+    "toolchain": {
+      "emscripten": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 6.0.3 (283e2d130132859fde6a4e4c87fd254b38127651)",
+      "f2c": "/usr/bin/f2c",
+      "node": "v22.16.0"
+    }
+  },
+  "promotedModels": [
+    {
+      "id": "BS2000",
+      "modes": [
+        "layer",
+        "slice"
+      ]
+    },
+    {
+      "id": "BSE",
+      "modes": [
+        "layer",
+        "slice"
+      ]
+    },
+    {
+      "id": "DETOX-P2",
+      "modes": [
+        "layer",
+        "slice"
+      ]
+    },
+    {
+      "id": "EUR85A",
+      "modes": [
+        "layer",
+        "slice"
+      ]
+    },
+    {
+      "id": "EUR89A",
+      "modes": [
+        "layer",
+        "slice"
+      ]
+    },
+    {
+      "id": "EUR89B",
+      "modes": [
+        "layer",
+        "slice"
+      ]
+    },
+    {
+      "id": "GAP_P4",
+      "modes": [
+        "layer",
+        "slice"
+      ]
+    },
+    {
+      "id": "GLAD-M25",
+      "modes": [
+        "layer",
+        "slice"
+      ]
+    },
+    {
+      "id": "GyPSuM_P",
+      "modes": [
+        "layer",
+        "slice"
+      ]
+    },
+    {
+      "id": "GyPSuM_S",
+      "modes": [
+        "layer",
+        "slice"
+      ]
+    },
+    {
+      "id": "LLNL_G3D_JPS",
+      "modes": [
+        "layer",
+        "slice"
+      ]
+    },
+    {
+      "id": "LLNL_G3Dv3",
+      "modes": [
+        "layer",
+        "slice"
+      ]
+    },
+    {
+      "id": "MIT-P08",
+      "modes": [
+        "layer",
+        "slice"
+      ]
+    },
+    {
+      "id": "P+S_Votes",
+      "modes": [
+        "layer",
+        "slice"
+      ]
+    },
+    {
+      "id": "P06_3Dloc",
+      "modes": [
+        "layer",
+        "slice"
+      ]
+    },
+    {
+      "id": "P06_CSloc",
+      "modes": [
+        "layer",
+        "slice"
+      ]
+    },
+    {
+      "id": "P_Votes",
+      "modes": [
+        "layer",
+        "slice"
+      ]
+    },
+    {
+      "id": "REVEAL_p",
+      "modes": [
+        "layer",
+        "slice"
+      ]
+    },
+    {
+      "id": "REVEAL_sv",
+      "modes": [
+        "layer",
+        "slice"
+      ]
+    },
+    {
+      "id": "S40RTS",
+      "modes": [
+        "layer",
+        "slice"
+      ]
+    },
+    {
+      "id": "SAVANI",
+      "modes": [
+        "layer",
+        "slice"
+      ]
+    },
+    {
+      "id": "SEMUCB-WM1",
+      "modes": [
+        "layer",
+        "slice"
+      ]
+    },
+    {
+      "id": "SL2013sv",
+      "modes": [
+        "layer",
+        "slice"
+      ]
+    },
+    {
+      "id": "S_Votes",
+      "modes": [
+        "layer",
+        "slice"
+      ]
+    },
+    {
+      "id": "TX2015",
+      "modes": [
+        "layer",
+        "slice"
+      ]
+    },
+    {
+      "id": "TX2019slab_P",
+      "modes": [
+        "layer",
+        "slice"
+      ]
+    },
+    {
+      "id": "TX2019slab_S",
+      "modes": [
+        "layer",
+        "slice"
+      ]
+    },
+    {
+      "id": "UU-P07",
+      "modes": [
+        "layer",
+        "slice"
+      ]
+    },
+    {
+      "id": "UU-P07_NL",
+      "modes": [
+        "layer",
+        "slice"
+      ]
+    },
+    {
+      "id": "UU-P26_Beta",
+      "modes": [
+        "layer",
+        "slice"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "arc_helpers/arc_profile_browser.js",
+      "authoritativeSource": "build/current/arc_helpers/arc_profile_browser.js",
+      "sha256": "8ac56c979c7506206dd136fd9452076c55dc04348f6e4f98045468842677190e",
+      "sizeBytes": 63394
+    },
+    {
+      "path": "arc_helpers/arc_profile_browser.wasm",
+      "authoritativeSource": "build/current/arc_helpers/arc_profile_browser.wasm",
+      "sha256": "fb1bb62a67943055258af015eb380ce6fb1f93b8dfbf7b1fe61bebad0e365a15",
+      "sizeBytes": 90998
+    },
+    {
+      "path": "arc_helpers/intpol_lon_lat_browser.js",
+      "authoritativeSource": "build/current/arc_helpers/intpol_lon_lat_browser.js",
+      "sha256": "34ad478bbacef946cc09b8ac041fff90d210860eb26bcb86a8e4fb1848e0e1ef",
+      "sizeBytes": 63397
+    },
+    {
+      "path": "arc_helpers/intpol_lon_lat_browser.wasm",
+      "authoritativeSource": "build/current/arc_helpers/intpol_lon_lat_browser.wasm",
+      "sha256": "9211d136d15b19579209b01f107bb35d84f75e9625bf1c386ba723d1cffc8334",
+      "sizeBytes": 95622
+    },
+    {
+      "path": "artifacts/d3int_browser.js",
+      "authoritativeSource": "build/current/d3int_browser.js",
+      "sha256": "e36c15be9d728d745d4088e037b3bc05af109e58b6f3e1a787eae2c16a5f41fb",
+      "sizeBytes": 63999
+    },
+    {
+      "path": "artifacts/d3int_browser.wasm",
+      "authoritativeSource": "build/current/d3int_browser.wasm",
+      "sha256": "1ce7f8958fc63bffe2ca53cfdada29b7de1c420c6d3e51bbe387f16908a0887e",
+      "sizeBytes": 139253
+    },
+    {
+      "path": "artifacts/p_runtime_module.data",
+      "authoritativeSource": "build/current/p_runtime_module.data",
+      "sha256": "d3780bf512da2ce7cb5618179f035ffe69a05355240d873925477f90f530f22b",
+      "sizeBytes": 5326414
+    },
+    {
+      "path": "artifacts/p_runtime_module.js",
+      "authoritativeSource": "build/current/p_runtime_module.js",
+      "sha256": "389a449979b8a4a24532751582e9f75c24220d27694648f4584452677a565a50",
+      "sizeBytes": 96548
+    },
+    {
+      "path": "artifacts/p_runtime_module.wasm",
+      "authoritativeSource": "build/current/p_runtime_module.wasm",
+      "sha256": "728f017b251d4cd384221a2c57192b193f7248e6b746ec460393d6fdb946ddae",
+      "sizeBytes": 682207
+    },
+    {
+      "path": "artifacts/temperature_converter.js",
+      "authoritativeSource": "build/current/temperature_converter.js",
+      "sha256": "ff706b11ba3a5929cac01f331c40820b201b3f4eaed5fd2ff678977fae05224d",
+      "sizeBytes": 63440
+    },
+    {
+      "path": "artifacts/temperature_converter.wasm",
+      "authoritativeSource": "build/current/temperature_converter.wasm",
+      "sha256": "5fdb3d48307380a14234a4f999f123f9a00fcdd1cf101cedc66b9f03ee421e79",
+      "sizeBytes": 77519
+    },
+    {
+      "path": "artifacts/temperature_scaling_table.txt",
+      "authoritativeSource": "build/current/temperature_scaling_table.txt",
+      "sha256": "054cfdd0afc183a23ac44ceea0be9f8ae037cdbc2b76802a54643393cc1cf5cb",
+      "sizeBytes": 624
+    },
+    {
+      "path": "backend_model_manifest.json",
+      "authoritativeSource": "runtime/shared/backend_model_manifest.json",
+      "sha256": "01f647b963a1edabfd63e4777efb0665f197477b29a8c025908b522dbbaaeea0",
+      "sizeBytes": 136010
+    },
+    {
+      "path": "tomo_browser_pipeline_worker.js",
+      "authoritativeSource": "runtime/browser_backend/tomo_browser_pipeline_worker.js",
+      "sha256": "9153392ab560682443dfe3e6dad0d6fa72ed6999d461bbd06be02c1abd0c410c",
+      "sizeBytes": 16682
+    },
+    {
+      "path": "tomo_browser/job_limits.js",
+      "authoritativeSource": "runtime/browser_backend/job_limits.js",
+      "sha256": "0c42b08fa144434bf83ba790095144e26e4499389efb1c9778aa6e14c232867a",
+      "sizeBytes": 2517
+    },
+    {
+      "path": "tomo_browser/model_resolver.js",
+      "authoritativeSource": "runtime/browser_backend/model_resolver.js",
+      "sha256": "71304fda2bbfa0ed1d6369d7af50909ed6bcf9395f6189bd8496e8f645a44825",
+      "sizeBytes": 6522
+    },
+    {
+      "path": "tomo_browser/worker/arc_pipeline.js",
+      "authoritativeSource": "runtime/browser_backend/worker/arc_pipeline.js",
+      "sha256": "fb39a7ad686e79229353478c530bfa8dbfcf8e4254220ac7d30678806b5a8ed7",
+      "sizeBytes": 5252
+    },
+    {
+      "path": "tomo_browser/worker/geometry.js",
+      "authoritativeSource": "runtime/browser_backend/worker/geometry.js",
+      "sha256": "1af454bbbb819195e090b4fb2b2a4819962af49fab1f675025aa4ced9d0cbebe",
+      "sizeBytes": 9091
+    },
+    {
+      "path": "tomo_browser/worker/inputs.js",
+      "authoritativeSource": "runtime/browser_backend/worker/inputs.js",
+      "sha256": "4252cf526dcc042139db01b746134b85fcb304206a1c4ecff374bdbcae175210",
+      "sizeBytes": 12146
+    },
+    {
+      "path": "tomo_browser/worker/panels.js",
+      "authoritativeSource": "runtime/browser_backend/worker/panels.js",
+      "sha256": "af8efef342e5dd079e815c76e8b5830427d808bcbfe58d5880040b80f4002854",
+      "sizeBytes": 11948
+    },
+    {
+      "path": "tomo_browser/worker/rendering.js",
+      "authoritativeSource": "runtime/browser_backend/worker/rendering.js",
+      "sha256": "f651095c4a6a717497916281be5742d1677c31d459ad64cb1ef1378b2d75d9c4",
+      "sizeBytes": 17300
+    },
+    {
+      "path": "tomo_browser/worker/utilities.js",
+      "authoritativeSource": "runtime/browser_backend/worker/utilities.js",
+      "sha256": "4febf8ccfa9027423b308838270e42e88febe8b707f1384a1692cddbc9780709",
+      "sizeBytes": 4501
+    },
+    {
+      "path": "tomo_model_capabilities.js",
+      "authoritativeSource": "runtime/shared/tomo_model_capabilities.js",
+      "sha256": "a5e32639970a9dd7bc3069c5a0167c65f7415443ad67b8259c0989b86308e7d9",
+      "sizeBytes": 3061
+    },
+    {
+      "path": "tomo_panel_runtime_compatibility.js",
+      "authoritativeSource": "runtime/shared/tomo_panel_runtime_compatibility.js",
+      "sha256": "0410c2ca94e1b1333c6cd553238d69505a65c17179a35a5ef5a8dd0b4d132656",
+      "sizeBytes": 4971
+    },
+    {
+      "path": "tomo_pipeline/contract.js",
+      "authoritativeSource": "runtime/shared/tomo_pipeline/contract.js",
+      "sha256": "5b00275a531a710d53a48d4e2f90cf6dd13a82fd92d89da802604644b1475d53",
+      "sizeBytes": 19974
+    },
+    {
+      "path": "tomo_pipeline/defaults.js",
+      "authoritativeSource": "runtime/shared/tomo_pipeline/defaults.js",
+      "sha256": "5b494f9e3e2a94ecb87e10738eb74f4f63f3a8e95f71d771daa3c10731d691bf",
+      "sizeBytes": 4185
+    },
+    {
+      "path": "tomo_pipeline/normalizer.js",
+      "authoritativeSource": "runtime/shared/tomo_pipeline/normalizer.js",
+      "sha256": "b7ed5519f32902269d8f296cd414e5f6958396065e71a51ee96d9f3eda0ca6d1",
+      "sizeBytes": 12703
+    },
+    {
+      "path": "tomo_pipeline/presentation.js",
+      "authoritativeSource": "runtime/shared/tomo_pipeline/presentation.js",
+      "sha256": "8eebc74d90dc29cca212dffa2cb8f4e4a95097a34b23638d07a159d10ea5482b",
+      "sizeBytes": 5916
+    },
+    {
+      "path": "tomo_postscript_validation.js",
+      "authoritativeSource": "runtime/shared/tomo_postscript_validation.js",
+      "sha256": "c31f1cfb3eb13a45c6ffcb229c49ee08b8673083222bb3d35a16ae099069e504",
+      "sizeBytes": 1256
+    },
+    {
+      "path": "tomo_slice_geometry.js",
+      "authoritativeSource": "runtime/shared/tomo_slice_geometry.js",
+      "sha256": "414377f8a319e5c711a71f2848128f1f06a079a3b6ade65bbd9a206e6bb87e0a",
+      "sizeBytes": 7290
+    },
+    {
+      "path": "tomo_temperature_converter.js",
+      "authoritativeSource": "runtime/shared/tomo_temperature_converter.js",
+      "sha256": "a1c09cc533f0aef6fdff2bc6b85ce3ae98926cae5af8e4684dfa3aa077e25e00",
+      "sizeBytes": 1250
+    },
+    {
+      "path": "tomo_virtual_paths.js",
+      "authoritativeSource": "runtime/shared/tomo_virtual_paths.js",
+      "sha256": "8d5ec6c156b0483374fcc551028e2b72b4bf07b89de966f44aed907350762fc4",
+      "sizeBytes": 1296
+    },
+    {
+      "path": "tomo_vote_map_metadata.js",
+      "authoritativeSource": "runtime/shared/tomo_vote_map_metadata.js",
+      "sha256": "aa88694681bc9fcad28b1cbb8f1c4625ae28a10c5802e6e453795b9b8655900c",
+      "sizeBytes": 1883
+    },
+    {
+      "path": "tomo_wasm_backend_protocol.js",
+      "authoritativeSource": "runtime/browser_backend/protocol.js",
+      "sha256": "ead2089f539e0e91d1c79a83a17c4986bd192b1a744465f729fa6a9eed524743",
+      "sizeBytes": 2032
+    }
+  ],
+  "cachePolicy": {
+    "cacheControl": "public, max-age=31536000, immutable",
+    "paths": [
+      "wasm-runtime/release-cfc710288d78b482/"
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+body {
+    background: var(--elm_background);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* de voettekst blijft onderaan, ook bij korte pagina's */
+#app {
+    flex-grow: 1;
+}
+
+.page > .content_width_standard > h1:first-child {
+    margin: 2.5rem 0 1rem;
+}

@@ -1,0 +1,187 @@
+@import '../styling/variables.css';
+
+.comp.depth_slider {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.75rem 0 0; /* zelfde bovenruimte als het parameterpaneel: de koppen staan gelijk */
+    user-select: none;
+
+    & h4 {
+        margin: 0;
+        line-height: 1.6;
+    }
+
+    & .track {
+        position: relative;
+        cursor: pointer;
+        touch-action: none;
+    }
+
+    /* de balk ligt over de merktekens heen, de handvatten daar weer boven */
+    & .rail {
+        position: absolute;
+        background: var(--txt_default);
+        border-radius: 2px;
+        z-index: 1;
+    }
+
+    & .fill {
+        position: absolute;
+        background: var(--elm_primary);
+        z-index: 1;
+    }
+
+    & .marker {
+        position: absolute;
+        font-size: 0.7em;
+        line-height: 1.1;
+        color: var(--txt_default_lesser);
+        opacity: 0.7;
+        pointer-events: none;
+
+        & .label {
+            position: absolute;
+            font-style: italic;
+        }
+
+        & .km {
+            position: absolute;
+        }
+    }
+
+    & .handle {
+        position: absolute;
+        transform: translate(-50%, -50%);
+        padding: 0 0.6rem;
+        border: 1px solid var(--elm_primary);
+        border-radius: 1rem;
+        background: var(--elm_background_active);
+        color: var(--txt_primary);
+        font-weight: 700;
+        font-size: 0.85em;
+        line-height: 1.6rem;
+        white-space: nowrap;
+        cursor: grab;
+        z-index: 2;
+
+        &:focus-visible {
+            outline: 2px solid var(--elm_secondary);
+        }
+
+        /* met Shift tijdens het slepen (vijftigtallen): rood, net als het label bij de kaartgrepen */
+        &.snapped {
+            background: var(--elm_primary);
+            color: var(--elm_background);
+        }
+    }
+
+    /* verticaal naast de kaart: de balk vult de hoogte van het werkblad */
+    &.vertical {
+        & .track {
+            flex-grow: 1;
+            width: 5.5rem;
+            margin: 1.4rem 0;
+        }
+
+        & .rail {
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 3px;
+            margin-left: -1.5px;
+        }
+
+        & .fill {
+            left: 50%;
+            width: 5px;
+            margin-left: -2.5px;
+        }
+
+        & .marker {
+            left: 0;
+            right: 0;
+            height: 0;
+            border-top: 1px solid var(--txt_default_lesser);
+
+            &.dashed {
+                border-top-style: dashed;
+            }
+
+            & .label {
+                right: calc(52% + 2px);
+                top: -1.2em;
+                width: 3rem;
+                line-height: 0.8rem;
+                text-align: right;
+            }
+
+            /* op de regel van het tweede woord van het label (mantle, core), dus onder de streep */
+            & .km {
+                left: 55%;
+                top: 0;
+            }
+        }
+
+        & .handle {
+            left: 50%;
+        }
+    }
+
+    /* horizontaal onder de kaart op het gestapelde werkblad; alleen de kilometers als merkteken,
+       de laagnamen passen niet naast elkaar */
+    &.horizontal {
+        align-items: stretch;
+        padding: 0.5rem 0 0.5rem;
+
+        /* het kopje links, net als "Parameters" op het gestapelde werkblad */
+        & h4 {
+            text-align: left;
+        }
+
+        & .track {
+            height: 4.5rem;
+            margin: 0 2rem;
+        }
+
+        & .rail {
+            left: 0;
+            right: 0;
+            top: 50%;
+            height: 3px;
+            margin-top: -1.5px;
+        }
+
+        & .fill {
+            top: 50%;
+            height: 5px;
+            margin-top: -2.5px;
+        }
+
+        & .marker {
+            top: 30%;
+            bottom: 30%;
+            width: 0;
+            border-left: 1px solid var(--txt_default_lesser);
+
+            &.dashed {
+                border-left-style: dashed;
+            }
+
+            & .label {
+                display: none;
+            }
+
+            & .km {
+                bottom: -1.4em;
+                left: 0;
+                transform: translateX(-50%);
+                white-space: nowrap;
+            }
+        }
+
+        & .handle {
+            top: 50%;
+        }
+    }
+}

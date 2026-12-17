@@ -1,0 +1,185 @@
+@import '../../styling/variables.css';
+
+.comp.history {
+    margin: 2rem 0;
+
+    & h4 {
+        line-height: 1.6;
+    }
+
+    & .head {
+        display: flex;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 0.2rem 1rem;
+
+        & .storage {
+            font-size: 0.85em;
+        }
+    }
+
+    /* opslag bijna vol: melding met de knop om ruimte te maken */
+    & .warning {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.5rem 1rem;
+        margin: 0.5rem 0 1rem;
+        padding: 0.6rem 0.8rem;
+        border: 1px solid var(--txt_error);
+        line-height: 1.5;
+
+        & span {
+            flex: 1 1 20rem;
+        }
+
+        & button {
+            box-shadow: none;
+            font-size: 0.85em;
+        }
+    }
+
+    & .day {
+        margin-bottom: 1.5rem;
+
+        & .titlebar {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            border-bottom: 1px solid var(--elm_primary);
+            padding-bottom: 0.2rem;
+
+            /* de browsermarge van h5 is boven en onder gelijk; hier hoort de kop dicht op zijn lijn */
+            & h5 {
+                margin: 1.2rem 0 0.15rem;
+                font-weight: 700;
+                flex-grow: 1;
+            }
+
+            & button {
+                box-shadow: none;
+                font-size: 0.85em;
+            }
+        }
+    }
+
+    & .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 1rem;
+        margin-top: 0.5rem;
+    }
+
+    & .card {
+        position: relative; /* voor de teller rechtsboven en de knoppen rechtsonder */
+        border: 1px solid var(--elm_background_active);
+        cursor: pointer;
+        background-color: white;
+        transition: background-color .2s;
+
+        &:hover, &.selected {
+            border-color: var(--elm_primary);
+        }
+
+        /* dezelfde waas als op knoppen (hades.css) */
+        &:hover, &:focus-visible {
+            background-color: var(--elm_hover);
+        }
+
+        &:active {
+            background-color: var(--elm_active);
+        }
+
+        /* 3px rood zonder dat de kaart verspringt: 1px rand + 2px schaduw erbuiten */
+        &.selected {
+            box-shadow: 0 0 0 2px var(--elm_primary);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--elm_secondary);
+            outline-offset: 2px;
+        }
+
+        & .thumb {
+            position: relative;
+            height: 110px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--elm_background_active);
+            color: var(--txt_default_lesser);
+            font-size: 1.5em;
+            overflow: hidden;
+
+            & img {
+                max-width: 100%;
+                max-height: 100%;
+            }
+
+            /* even langzaam als de spinner in de menubalk (_header.css: 3 s per omwenteling) */
+            & .fa-spin {
+                --fa-animation-duration: 3s;
+            }
+        }
+
+        &.error .thumb {
+            color: var(--txt_error);
+        }
+
+        /* hoog genoeg voor de knoppen rechtsonder, en de tijd blijft er links van */
+        & .meta {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            min-height: 2.3rem;
+            padding: 0.3rem 4.8rem 0.3rem 0.5rem;
+        }
+
+        & .time {
+            flex-grow: 1;
+            font-weight: 700;
+            font-size: 0.9em;
+        }
+
+        /* het aantal frames rechtsboven op de thumbnail; geen z-index: de teller en de knoppen komen na
+           .thumb en liggen er zo al op, en een z-index zou een stapelcontext per kaart maken waarin de
+           sluier van een open menu (positional_dialog.css) niet boven de rest van de pagina komt */
+        & .badge {
+            position: absolute;
+            top: 0.3rem;
+            right: 0.3rem;
+            font-weight: 700;
+            font-size: 0.8em;
+            padding: 0 0.4rem;
+            border: 1px solid var(--txt_default);
+            background: var(--elm_background);
+        }
+
+        /* downloaden en verwijderen rechtsonder, naast de tijd */
+        & .actions {
+            position: absolute;
+            bottom: 0.2rem;
+            right: 0.3rem;
+            display: flex;
+            gap: 0.3rem;
+        }
+
+        & .menu_anchor {
+            & .download_menu {
+                text-align: left;
+                font-size: 1em;
+            }
+        }
+
+        & button {
+            box-shadow: none;
+        }
+    }
+
+    @media only screen and (max-width: 600px) {
+        & .cards {
+            grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+        }
+    }
+}

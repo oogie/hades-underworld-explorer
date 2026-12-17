@@ -1,0 +1,53 @@
+{
+    "name": "hades",
+    "version": "1.0.0",
+    "description": "HADES – underworld explorer: layers and slices through tomographic models, computed in the browser",
+    "private": true,
+    "license": "GPL-3.0-or-later",
+    "author": "Utrecht University",
+    "contributors": [
+        "Joren Paridaens (9de online)",
+        "Ymke Wegereef (9de online)"
+    ],
+    "scripts": {
+        "backend:import": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/backend-import.mjs",
+        "models": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/models-build.mjs",
+        "fontawesome:subset": "node scripts/build-fontawesome-subset.js",
+        "plates:geojson": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/plate-boundaries-geojson.mjs",
+        "start": "npm run models && npm run fontawesome:subset && webpack serve --config webpack/cfg.dev.js --no-live-reload",
+        "start:root": "npm run models && npm run fontawesome:subset && webpack serve --config webpack/cfg.dev.js --no-live-reload --env root",
+        "watch": "npm run models && npm run fontawesome:subset && webpack --watch --config webpack/cfg.app.js",
+        "build": "npm run models && npm run fontawesome:subset && webpack --config webpack/cfg.app.js",
+        "docs:build": "bash docs/model_import/build.sh",
+        "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test"
+    },
+    "devDependencies": {
+        "@babel/core": "^7.25.2",
+        "@babel/plugin-transform-react-jsx": "^7.28.6",
+        "@babel/preset-env": "^7.25.4",
+        "@fortawesome/fontawesome-free": "6.7.2",
+        "autoprefixer": "^10.4.20",
+        "babel-loader": "^10.0.0",
+        "babel-plugin-jsx-control-statements": "^4.1.2",
+        "css-loader": "^7.1.4",
+        "cssnano": "^7.0.6",
+        "html-webpack-plugin": "^5.6.0",
+        "license-webpack-plugin": "4.0.2",
+        "postcss-loader": "^8.1.1",
+        "postcss-nesting": "14.0.3",
+        "style-loader": "^4.0.0",
+        "terser-webpack-plugin": "^5.1.4",
+        "webpack": "^5.101.3",
+        "webpack-cli": "7.3.1",
+        "webpack-dev-server": "6.1.0",
+        "webpack-merge": "^6.0.1"
+    },
+    "dependencies": {
+        "@sentry/browser": "10.75.0",
+        "leaflet": "1.9.4",
+        "mithril": "^2.3.8"
+    },
+    "overrides": {
+        "uuid": "14.0.0"
+    }
+}

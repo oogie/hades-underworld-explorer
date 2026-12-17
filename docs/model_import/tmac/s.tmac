@@ -1,0 +1,208 @@
+.\" Minimal stand-in for the groff ms macros (only groff-base is installed on the server).
+.\" build.sh loads it with -M only when "groff -ms" fails. It covers what model_import_spec.ms
+.\" uses: TL AU AI SH NH LP IP DS/LD/DE ND TS/TE/TH (tbl, incl. TS H) and the CH/CF strings.
+.if !r PS .nr PS 10
+.if !r VS .nr VS 12
+.if !r LL .nr LL 6i
+.if !r PO .nr PO 1i
+.if !r HM .nr HM 1i
+.if !r FM .nr FM 1i
+.if !r PD .nr PD 0.3v
+.if !r PI .nr PI 5n
+.if !r DI .nr DI 0.5i
+.if !r DD .nr DD 0.5v
+.nr T. 0
+.nr H1 0
+.nr H2 0
+.nr @init 0
+.nr tbl*in 0
+.nr tbl*hdr 0
+.if !d CH .ds CH %
+.if !d CF .ds CF
+.if !d LH .ds LH
+.if !d RH .ds RH
+.if !d LF .ds LF
+.if !d RF .ds RF
+.\" ---- page layout, done at the first macro so the document can set PO/LL/PS first
+.de @init
+.if !\\n[@init] \{\
+.  nr @init 1
+.  ps \\n[PS]
+.  vs \\n[VS]p
+.  po \\n[PO]u
+.  ll \\n[LL]u
+.  lt \\n[LL]u
+.  hy 4
+.  wh 0 @hd
+.  wh -\\n[FM]u @ft
+.\}
+..
+.de @hd
+.ev 1
+.if d FAM .fam \\*[FAM]
+.ps 9
+.vs 11p
+.ll \\n[LL]u
+.lt \\n[LL]u
+.ft I
+'sp |\\n[HM]u/2u
+.tl '\\*[LH]'\\*[CH]'\\*[RH]'
+.ev
+'sp |\\n[HM]u
+.ns
+.\" a .TS H table that continues: repeat its header, mark the top for the box rules
+.if \\n[tbl*hdr] \{\
+.  nr T. 0
+.  tbl*hd
+.  mk #T
+.\}
+..
+.de @ft
+.if \\n[tbl*hdr] \{\
+.  nr T. 1
+.  T#
+.\}
+.ev 1
+.if d FAM .fam \\*[FAM]
+.ps 9
+.vs 11p
+.ll \\n[LL]u
+.lt \\n[LL]u
+.ft I
+'sp |\\n[.p]u-(\\n[FM]u/2u)
+.tl '\\*[LF]'\\*[CF]'\\*[RF]'
+.ev
+'bp
+..
+.\" ---- paragraph state reset
+.de @reset
+.br
+.ce 0
+.fi
+.ft R
+.ps \\n[PS]
+.vs \\n[VS]p
+.in 0
+..
+.\" ---- title block
+.de TL
+.@init
+.@reset
+.sp 0.3i
+.ft B
+.ps +5
+.vs +5p
+.ce 100
+..
+.de AU
+.@reset
+.sp 0.6v
+.ft I
+.ce 100
+..
+.de AI
+.@reset
+.sp 0.3v
+.ce 100
+..
+.de ND
+.ds DY \\$1
+..
+.\" ---- paragraphs
+.de LP
+.@init
+.@reset
+.sp \\n[PD]u
+.ne 2v
+..
+.de IP
+.@init
+.@reset
+.sp \\n[PD]u
+.ne 2v
+.nr @ipi \\n[PI]
+.if \\n[.$]>1 .nr @ipi (n;\\$2)
+.in \\n[@ipi]u
+.ti -\\n[@ipi]u
+\&\\$1\h'|\\n[@ipi]u'\c
+..
+.\" ---- headings
+.de SH
+.@init
+.@reset
+.sp 1v
+.ne 4v
+.ft B
+.ps +1
+..
+.de NH
+.@init
+.@reset
+.nr @lvl 1
+.if \\n[.$] .nr @lvl \\$1
+.ie \\n[@lvl]=1 \{\
+.  nr H1 +1
+.  nr H2 0
+.  ds SN \\n[H1].
+.  sp 1.4v
+.  ne 5v
+.  ft B
+.  ps +2
+.  vs +2p
+.\}
+.el \{\
+.  nr H2 +1
+.  ds SN \\n[H1].\\n[H2]
+.  sp 0.9v
+.  ne 4v
+.  ft B
+.  ps +1
+.\}
+\\*[SN]\h'0.6m'\c
+..
+.\" ---- displays: DS [L] keeps the current indent, LD is DS L without a keep
+.de DS
+.br
+.sp \\n[DD]u
+.ne 3v
+.nf
+.if !'\\$1'L' .in +\\n[DI]u
+.nr @dsin \\n[.i]
+..
+.de LD
+.br
+.sp \\n[DD]u
+.nf
+.nr @dsin \\n[.i]
+..
+.de DE
+.br
+.fi
+.ft R
+.ps \\n[PS]
+.vs \\n[VS]p
+.in 0
+.sp \\n[DD]u
+..
+.\" ---- tables (tbl): a .TS H header is diverted at .TS and printed at .TH and at page tops
+.de TS
+.br
+.sp \\n[DD]u
+.nr tbl*in 1
+.nr tbl*hdr 0
+.if '\\$1'H' .di tbl*hd
+..
+.de TH
+.if '\\n(.z'tbl*hd' \{\
+.  di
+.  nr tbl*hdr 1
+.  tbl*hd
+.  mk #T
+.\}
+..
+.de TE
+.nr tbl*in 0
+.nr tbl*hdr 0
+.if d tbl*hd .rm tbl*hd
+.sp \\n[DD]u
+..

@@ -1,0 +1,15 @@
+
+
+    TOMO_TYPE=P
+    \ P06 model  
+     DIR=$TOMO_PLOT/Models_Web/LLNL_G3DVv3_Vp_Simmons_2012/
+    \ tomo-model
+    FILE1=$DIR/MOD_LLNL_G3Dv3.bin
+    FILE2=$DIR
+    FILE3=$DIR
+    FILE4=$DIR
+    FILE5=$DIR  
+    FILE6=$DIR
+    MAP=hi
+    EVENTS=$P/data/events_AK135_geocentric_2000
+

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+
+        <!-- De policy zelf staat in webpack/cfgpart.csp.js, zie daar voor de toelichting -->
+        <meta http-equiv="Content-Security-Policy" content="<%= csp %>">
+
+        <title>HADES – underworld explorer</title>
+        <meta name="viewport" content="initial-scale=1.0, width=device-width" />
+        <meta charset="utf-8">
+        <meta name="description" content="Layers and slices through tomographic models of the Earth's mantle, computed in your browser.">
+
+        <!-- Open Graph: de kaart die sociale media en WhatsApp bij een link naar de site tonen. Die
+             lezen alleen deze statische HTML (geen JavaScript) en willen absolute URL's; de
+             oorsprong komt uit webpack/cfgpart.common.js (siteOrigin). De require laat webpack
+             het plaatje naar assets/images/ kopiëren. -->
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="HADES">
+        <meta property="og:title" content="HADES – underworld explorer">
+        <meta property="og:description" content="Layers and slices through tomographic models of the Earth's mantle, computed in your browser.">
+        <meta property="og:url" content="<%= ogUrl %>">
+        <meta property="og:image" content="<%= siteOrigin %><%= require('./assets/og-image.jpg') %>">
+        <meta property="og:image:type" content="image/jpeg">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:image:alt" content="A map with a great-circle line across Mexico and, below it, the tomographic slice through the mantle along that line.">
+        <meta name="twitter:card" content="summary_large_image">
+
+        <!-- fontawesome zit in de bundel, zie de imports in index.js -->
+
+        <!-- Plausible (bezoekersstatistiek zonder cookies) laadt de bundel zelf, zie src/shared/monitoring/analytics.js -->
+
+        <%= htmlWebpackPlugin.tags.headTags %>
+
+    </head>
+    <body>
+        <!-- Header en footer hangen niet aan een route en staan daarom buiten #app; zie index.js -->
+        <header id="pageheader"></header>
+        <div id="app"></div>
+        <footer id="pagefooter"></footer>
+        <div id="pagedialogs"></div>
+    </body>
+</html>

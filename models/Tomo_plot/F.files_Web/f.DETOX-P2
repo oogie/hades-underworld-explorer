@@ -1,0 +1,15 @@
+
+
+    TOMO_TYPE=P
+    \ Hosseini 2020 DETOX-P2
+     DIR=$TOMO_PLOT/Models_Web/DETOX_MODELS/DETOX-P2_from_submachine
+    \ tomo-model
+    FILE1=$DIR/DETOX-P2.bin
+    FILE2=$DIR
+    FILE3=$DIR
+    FILE4=$DIR
+    FILE5=$DIR  
+    FILE6=$DIR
+    MAP=$P/data/world1c_gmt
+    EVENTS=$P/data/events_AK135_geocentric_2000
+

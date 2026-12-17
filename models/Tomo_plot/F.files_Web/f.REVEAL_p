@@ -1,0 +1,16 @@
+
+
+    TOMO_TYPE=P
+    \ REVEAL Vsv model 
+     DIR=$TOMO_PLOT/Models_Web/REVEAL 
+    \ tomo-model
+    FILE1=$DIR/REVEAL_p.bin
+    FILE2=$DIR
+    FILE3=$DIR
+    FILE4=$DIR
+    FILE5=$DIR  
+    FILE6=$DIR
+    FILE13=$DIR
+    MAP=$P/data/world1c_gmt
+    EVENTS= -d $P/data/events_AK135_geocentric_2000
+

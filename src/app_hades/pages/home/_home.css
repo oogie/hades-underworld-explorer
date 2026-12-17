@@ -1,0 +1,128 @@
+@import '../../../shared/styling/variables.css';
+
+.page.home {
+    & .intro {
+        max-width: 700px;
+        font-size: 1.1em;
+        margin-bottom: 2rem;
+    }
+
+    & .entries {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+
+        @media only screen and (max-width: 900px) {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    & .entry {
+        display: block;
+        padding: 1.5rem;
+        border: 2px solid var(--elm_primary);
+        border-radius: var(--radius);
+        transition: background-color .2s;
+
+        & h2 {
+            margin: 0 0 0.5rem;
+            display: flex;
+            align-items: center;
+
+            & .icon {
+                color: var(--txt_primary);
+                font-size: 1.3em;
+            }
+        }
+
+        /* dezelfde waas als op knoppen (hades.css) */
+        &:hover, &:focus-visible {
+            background-color: var(--elm_hover);
+        }
+
+        &:active {
+            background-color: var(--elm_active);
+        }
+    }
+
+    /* uitleg van tomografie en P- en S-golven voor wie er niets van weet */
+    & .explainer {
+        max-width: 700px;
+        margin-top: 3rem;
+    }
+
+    /* de laatste creaties uit deze browser, als kleine kaarten zoals in de history */
+    & .recent {
+        margin-top: 2.5rem;
+
+        & .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 1rem;
+        }
+
+        & .card {
+            position: relative; /* voor de teller rechtsboven */
+            border: 1px solid var(--elm_background_active);
+            background-color: white;
+            cursor: pointer;
+            transition: background-color .2s;
+
+            &:hover, &:focus-visible {
+                border-color: var(--elm_primary);
+                background-color: var(--elm_hover);
+                outline: none;
+            }
+
+            /* na :hover, want bij indrukken gelden beide en wint de laatste */
+            &:active {
+                background-color: var(--elm_active);
+            }
+
+            & .thumb {
+                height: 100px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background: var(--elm_background_active);
+                overflow: hidden;
+
+                & img {
+                    max-width: 100%;
+                    max-height: 100%;
+                }
+            }
+
+            & .meta {
+                display: flex;
+                align-items: center;
+                gap: 0.4rem;
+                padding: 0.3rem 0.5rem;
+                font-size: 0.85em;
+
+                & .icon {
+                    color: var(--txt_primary);
+                }
+
+                /* de datum kleiner, zodat "23 September 2026" op één regel past */
+                & span {
+                    flex-grow: 1;
+                    font-size: 0.8em;
+                    white-space: nowrap;
+                }
+            }
+
+            /* het aantal frames rechtsboven op de thumbnail */
+            & .badge {
+                position: absolute;
+                top: 0.3rem;
+                right: 0.3rem;
+                font-size: 0.85em;
+                font-weight: 700;
+                padding: 0 0.4rem;
+                border: 1px solid var(--txt_default);
+                background: var(--elm_background);
+            }
+        }
+    }
+}

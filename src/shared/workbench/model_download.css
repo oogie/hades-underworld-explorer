@@ -1,0 +1,45 @@
+@import '../styling/variables.css';
+
+.comp.model_download {
+    flex: 0 0 auto;
+    padding: 0.75rem 0 0;
+    font-size: 0.85em;
+
+    & .message {
+        line-height: 1.4;
+        margin-bottom: 0.5rem;
+    }
+
+    & .offer > button {
+        width: 100%;
+        font-size: 1.05em;
+    }
+
+    & .name {
+        line-height: 1.6;
+        color: var(--txt_default_lesser);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    & .progress {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        white-space: nowrap;
+
+        & .comp.progress_bar {
+            flex-grow: 1;
+        }
+
+        & .text {
+            font-variant-numeric: tabular-nums;
+            color: var(--txt_default_lesser);
+        }
+
+        & button {
+            box-shadow: none;
+        }
+    }
+}

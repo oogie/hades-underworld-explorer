@@ -1,0 +1,51 @@
+@import '../styling/variables.css';
+
+.help_tip {
+    display: inline-flex;
+
+    /* kaal grijs vraagteken, rood bij aanwijzen; geen knopstijl van hades.css */
+    & .help_icon {
+        display: inline-flex;
+        align-items: center;
+        height: auto;
+        min-width: 0;
+        padding: 0 0.2em;
+        border: none;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+        color: var(--txt_default_lesser);
+        font-size: 0.85em;
+        line-height: 1;
+        cursor: help;
+
+        &:hover, &:focus-visible {
+            color: var(--elm_primary);
+        }
+    }
+
+    /* het kader: net onder de regel, zo breed als die regel (de regel staat relative) */
+    & .help_box {
+        display: none;
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 100%;
+        z-index: 5;
+        padding: 0.5rem 0.6rem;
+        background: var(--elm_background);
+        border: 1px solid var(--elm_lesser);
+        border-radius: var(--radius);
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+        color: var(--txt_default);
+        font-size: 0.8em;
+        font-weight: 400;
+        line-height: 1.4;
+        text-align: left;
+        white-space: pre-line; /* regeleinden in de tekst zijn alinea's */
+    }
+
+    &:hover .help_box, &.open .help_box {
+        display: block;
+    }
+}

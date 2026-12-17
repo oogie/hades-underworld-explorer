@@ -1,0 +1,50 @@
+@import '../styling/variables.css';
+
+.comp.map_canvas {
+    height: 100%;
+    min-height: 420px;
+    border: 1px solid var(--elm_background_active);
+
+    /* Leaflet zet zelf een serif-stack neer voor de attributie */
+    font-family: 'Poppins', sans-serif;
+}
+
+/* plaatgrenzen (plate_boundaries.js); de tools zijn rood, dus de grenzen in het blauw van de site */
+.plate_boundary {
+    stroke: var(--elm_secondary);
+    stroke-opacity: .55;
+    fill: none;
+    stroke-linejoin: round;
+}
+
+/* onder SYMBOLS_FROM_ZOOM (plate_boundaries.js) alleen lijnen: geen symbolen, geen streepjes; daarboven wijkt
+   de ruglijn voor de dubbele lijn van de symboollaag. stroke-dasharray in CSS gaat vóór het attribuut
+   dat Leaflet zet */
+.plate_symbol {
+    pointer-events: none;
+    display: none;
+}
+
+.plate_boundary_transform {
+    stroke-dasharray: none;
+}
+
+.plate_symbols_on {
+    .plate_symbol { display: block; }
+    .plate_boundary_transform { stroke-dasharray: 5 3; }
+    .plate_boundary_ridge { display: none; }
+}
+
+.plate_symbol_teeth {
+    fill: var(--elm_secondary);
+    fill-opacity: .7;
+    stroke: none;
+}
+
+.plate_symbol_ridge {
+    stroke: var(--elm_secondary);
+    stroke-opacity: .55;
+    stroke-width: 1.2px;
+    fill: none;
+    stroke-linejoin: round;
+}

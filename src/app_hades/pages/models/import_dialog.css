@@ -1,0 +1,228 @@
+@import '../../../shared/styling/variables.css';
+
+/* de importdialoog: sluier over alles (z-index als confirm_dialog), het venster scrolt als het te hoog is */
+.comp.import_dialog {
+
+    & .veil {
+        position: fixed;
+        inset: 0;
+        z-index: 1200;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem;
+        background: rgb(0 0 0 / .3);
+        animation: import_dialog_fade .15s ease-out;
+    }
+
+    & .box {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        max-width: 34rem;
+        max-height: 100%;
+        padding: 1.25rem 1.5rem;
+        border-radius: var(--radius);
+        border-top: 4px solid var(--elm_primary);
+        background: var(--elm_background);
+        color: var(--txt_default);
+        box-shadow: 0 4px 16px rgb(0 0 0 / .3);
+        animation: import_dialog_rise .15s ease-out;
+
+        & h4 {
+            margin: 0 0 0.25rem;
+        }
+
+        & p {
+            margin: 0 0 0.75rem;
+            line-height: 1.5;
+        }
+    }
+
+    /* de velden scrollen samen; de knoppen blijven onderaan staan */
+    & .fields {
+        overflow-y: auto;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.9rem;
+        margin-bottom: 1rem;
+    }
+
+    & .field_title {
+        font-weight: 700;
+        margin-bottom: 0.3rem;
+    }
+
+    & .hint {
+        margin: 0.3rem 0 0;
+        font-size: 0.85em;
+        line-height: 1.4;
+
+        &.ok {
+            color: var(--elm_secondary);
+        }
+    }
+
+    & .txt_warning {
+        color: var(--txt_primary);
+    }
+
+    /* de knop met daarnaast de naam en de grootte; de echte file-input is verborgen */
+    & .file_row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.4rem 0.75rem;
+
+        & input[type='file'] {
+            display: none;
+        }
+
+        & .file_name {
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            max-width: 100%;
+        }
+
+        & .file_size {
+            font-size: 0.85em;
+            white-space: nowrap;
+        }
+    }
+
+    & .checking {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-top: 0.5rem;
+        font-size: 0.85em;
+
+        & .comp.progress_bar {
+            flex: 1 1 auto;
+            height: 4px;
+        }
+    }
+
+    /* de fout: uitleg in gewone taal, de technische melding klein eronder */
+    & .error {
+        margin-top: 0.5rem;
+
+        & p {
+            margin: 0 0 0.3rem;
+        }
+
+        & .technical {
+            font-size: 0.8em;
+            font-family: monospace;
+            color: var(--txt_default_lesser);
+            overflow-wrap: anywhere;
+        }
+    }
+
+    & .checkbox {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.5rem;
+        line-height: 1.4;
+        cursor: pointer;
+
+        & input {
+            margin-top: 0.25em;
+            flex: none;
+        }
+    }
+
+    /* "Advanced" als kop met draaiende chevron (span, want fontawesome vervangt de <i>) */
+    & .advanced {
+        & .group_toggle {
+            padding-left: 0;
+            border: none;
+            box-shadow: none;
+            background: transparent;
+            color: inherit;
+            font-weight: 700;
+
+            & .chevron {
+                display: inline-block;
+                font-size: 0.7em;
+                color: var(--txt_primary);
+                transition: transform 0.2s ease;
+            }
+            &[aria-expanded='true'] .chevron {
+                transform: rotate(90deg);
+            }
+        }
+
+        & .advanced_fields {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-top: 0.5rem;
+        }
+    }
+
+    & .vote {
+        padding: 0.6rem 0.75rem;
+        border: 1px solid var(--elm_background_active);
+        border-radius: var(--radius);
+        background: color-mix(in srgb, var(--elm_secondary) 5%, white);
+
+        & p {
+            margin: 0;
+        }
+    }
+
+    /* de samenvatting als twee kolommen; op een smal scherm onder elkaar */
+    & .summary {
+        display: grid;
+        grid-template-columns: max-content 1fr;
+        gap: 0.2rem 1rem;
+        margin: 0;
+        padding: 0.6rem 0.75rem;
+        border: 1px solid var(--elm_background_active);
+        border-radius: var(--radius);
+        font-size: 0.9em;
+
+        & dt {
+            color: var(--txt_default_lesser);
+        }
+
+        & dd {
+            margin: 0;
+            font-variant-numeric: tabular-nums;
+            overflow-wrap: anywhere;
+        }
+
+        @media (max-width: 30rem) {
+            grid-template-columns: 1fr;
+            gap: 0;
+
+            & dd {
+                margin-bottom: 0.3rem;
+            }
+        }
+    }
+
+    /* alleen de knoppenrij van het venster: de keuzeknopjes heten ook .buttons (input_choice.css) */
+    & .box > .buttons {
+        display: flex;
+        justify-content: flex-end;
+        gap: 0.6rem;
+
+        & button {
+            box-shadow: none;
+            min-width: 6rem;
+        }
+    }
+}
+
+@keyframes import_dialog_fade {
+    from { opacity: 0; }
+}
+
+@keyframes import_dialog_rise {
+    from { transform: translateY(0.75rem); opacity: 0; }
+}

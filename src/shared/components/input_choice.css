@@ -1,0 +1,61 @@
+@import '../styling/variables.css';
+
+.input_choice {
+
+    & .buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.3rem;
+    }
+
+    & .choice {
+        height: 1.5rem;
+        padding: 0 0.7em;
+        font-size: 0.85em;
+        box-shadow: none;
+        white-space: nowrap;
+
+        /* gekozen: lichtrood vlak met rode rand en gewone donkere tekst; de aanwijs-waas van hades.css blijft */
+        &.on {
+            --choice_on: color-mix(in srgb, var(--elm_primary) 20%, white);
+            background-color: var(--choice_on);
+            border-color: var(--elm_primary);
+            color: var(--txt_default);
+        }
+    }
+
+    /* het other-veld schuift van boven in en naar boven weg; aparte keyframes, want bij dezelfde naam start
+       de browser geen nieuwe animatie */
+    & .other {
+        margin-top: 0.3rem;
+
+        &.enter {
+            animation: other_in 0.2s ease-out both;
+        }
+
+        &.leave {
+            animation: other_out 0.2s ease-in both;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            &.enter, &.leave {
+                animation: none;
+            }
+        }
+    }
+
+    &.disabled {
+        pointer-events: none;
+        opacity: 0.6;
+    }
+}
+
+@keyframes other_in {
+    from { opacity: 0; transform: translateY(-0.5rem); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes other_out {
+    from { opacity: 1; transform: translateY(0); }
+    to { opacity: 0; transform: translateY(-0.5rem); }
+}

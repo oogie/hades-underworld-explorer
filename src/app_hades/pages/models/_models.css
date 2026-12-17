@@ -1,0 +1,237 @@
+@import '../../../shared/styling/variables.css';
+
+.page.models {
+    & .intro {
+        max-width: 60em;
+    }
+
+    & h2 {
+        margin-top: 2rem;
+    }
+
+    /* de groepskop als knop: zelfde letter als een h2, chevron draait mee (span, want fontawesome vervangt de <i>) */
+    & .group_toggle {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0;
+        border: none;
+        box-shadow: none;
+        background: transparent;
+        font: inherit;
+        color: inherit;
+        text-align: left;
+
+        & .chevron {
+            display: inline-block;
+            font-size: 0.7em;
+            color: var(--txt_primary);
+            transition: transform 0.2s ease;
+        }
+        &[aria-expanded='true'] .chevron {
+            transform: rotate(90deg);
+        }
+
+        & .count {
+            font-size: 0.7em;
+            font-weight: 400;
+        }
+    }
+
+    /* onder de intro van de geïmporteerde modellen: de twee links en de importknop op één regel, smal onder elkaar */
+    /* de importknop groot en voorop, de twee links eronder onder elkaar */
+    & .import_tools {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+        margin: 0.75rem 0 1.25rem;
+        font-size: 0.9em;
+
+        & .import {
+            font-size: 1rem;
+            padding: 0.6em 1.2em;
+            margin-bottom: 0.25rem;
+        }
+    }
+
+    /* hoogstens drie kaarten naast elkaar (elke kolom minstens een derde van de breedte); smaller valt het grid terug */
+    & .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(max(18rem, calc((100% - 2rem) / 3)), 1fr));
+        gap: 1rem;
+        margin: 0.75rem 0 1.5rem;
+    }
+
+    & .model {
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
+        padding: 0.75rem 1rem;
+        border: 1px solid var(--elm_background_active);
+        background: white;
+
+        /* geïmporteerd: de tegenkleur, gedempt; de badge zonder opslag is grijs */
+        &.imported {
+            border-color: color-mix(in srgb, var(--elm_secondary) 40%, white);
+
+            & .badge.imported {
+                border-color: var(--elm_secondary);
+                color: var(--elm_secondary);
+            }
+
+            & .badge.session {
+                border-color: var(--elm_lesser);
+                color: var(--txt_default_lesser);
+                cursor: help;
+            }
+        }
+
+        & .title {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+        }
+
+        & .name {
+            font-size: 1.1em;
+        }
+
+        & .badge {
+            font-size: 0.7em;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 0 0.4rem;
+            border: 1px solid var(--elm_primary);
+            color: var(--txt_primary);
+            line-height: 1.6;
+        }
+
+        & .kind {
+            font-size: 0.9em;
+        }
+
+        & .reference {
+            font-size: 0.85em;
+            line-height: 1.5;
+            color: var(--txt_default_lesser);
+            overflow-wrap: anywhere;
+        }
+
+        /* doi-links links en "use model" rechts op de onderste regel, ook als de kaart ernaast hoger is */
+        & .footer {
+            display: flex;
+            align-items: flex-end;
+            gap: 0.6rem;
+            margin-top: auto;
+            padding-top: 0.4rem;
+        }
+
+        & .links {
+            flex: 1 1 auto;
+            min-width: 0;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.3rem 0.6rem;
+            font-size: 0.85em;
+        }
+
+        /* nagebouwde zenodo-badge: grijs label, blauw vlak */
+        & .doi_badge {
+            display: inline-flex;
+            max-width: 100%;
+            border-radius: 3px;
+            overflow: hidden;
+            font-family: Verdana, Geneva, sans-serif;
+            font-size: 11px;
+            line-height: 20px;
+            color: white;
+            text-decoration: none;
+
+            & .label {
+                flex: none;
+                padding: 0 6px;
+                background: #555;
+            }
+
+            & .value {
+                padding: 0 6px;
+                background: #007ec6;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            &:hover .value {
+                background: #006cab;
+            }
+        }
+
+        /* grootte en downloadstatus rechts op de naamregel */
+        & .storage {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-left: auto;
+            font-size: 0.8em;
+            white-space: nowrap;
+
+            & .btn_icon {
+                padding: 0.4em 0.5em;
+                border-color: var(--elm_ink);
+            }
+
+            & .ready {
+                color: var(--elm_secondary);
+            }
+
+            & .comp.progress_bar {
+                width: 6rem;
+                height: 4px;
+            }
+        }
+
+        & .use {
+            flex: none;
+            margin-left: auto;
+
+            & .menu_anchor > button {
+                border-color: var(--elm_ink);
+            }
+
+            & .fa-chevron-down {
+                font-size: 0.75em;
+                margin-left: 0.3em;
+            }
+
+            & .use_menu {
+                display: flex;
+                flex-direction: column;
+                padding: 0.3rem;
+                font-size: 1rem;   /* rem: niet de kleine letter van de kaart erven */
+
+                & button {
+                    border: none;
+                    background-color: transparent;
+                    text-align: left;
+                    padding: 0.4em 0.7em;
+                    /* geen eigen grijze hover: de waas uit hades.css doet het werk */
+                }
+            }
+
+            & .icon {
+                width: 1em;
+                height: 1em;
+                margin-right: 0.4em;
+                vertical-align: -0.15em;
+            }
+        }
+
+        & button {
+            box-shadow: none;
+            font-size: 0.85em;
+        }
+    }
+}

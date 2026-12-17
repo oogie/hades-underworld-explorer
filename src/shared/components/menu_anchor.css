@@ -1,0 +1,30 @@
+@import '../styling/variables.css';
+
+/* Het anker is het referentiepunt; de dialog erin valt rechts uitgelijnd onder de knop open, of met .up
+   erboven. De breedte volgt de inhoud (de dialog is 0×0, zie positional_dialog.css). */
+.comp.menu_anchor {
+    position: relative;
+
+    & > .comp.positionaldialog {
+        position: absolute;
+        top: calc(100% + 0.3rem);
+        right: 0;
+
+        &, &.fill {
+            width: max-content;
+        }
+
+        /* boven de knop: de inhoud staat dan absoluut (positional_dialog.css) en telt niet mee in de
+           breedte van de dialog, dus hij krijgt hier zelf zijn breedte en de rechteruitlijning */
+        &.up {
+            top: auto;
+            bottom: calc(100% + 0.3rem);
+
+            & .content {
+                left: auto;   /* positional_dialog.css zet left: 0, en bij beide wint left */
+                right: 0;
+                width: max-content;
+            }
+        }
+    }
+}

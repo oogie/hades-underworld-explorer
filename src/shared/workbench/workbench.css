@@ -1,0 +1,359 @@
+@import '../styling/variables.css';
+
+.comp.workbench {
+    max-width: 1100px;
+    width: 95vw;
+    margin: 0 auto;
+
+    & > h1 {
+        margin: 2.5rem 0 1rem;
+        display: flex;
+        align-items: center;
+
+        & .icon {
+            color: var(--txt_primary);
+        }
+    }
+
+    /* de openingsvraag (model downloaden?) alleen, in het midden van waar het werkblad komt */
+    & .intro {
+        min-height: 70vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1.5rem;
+        text-align: center;
+        padding: 0 1rem;
+        animation: hint_in 0.5s ease both;
+
+        & h1 {
+            margin: 0 0 -0.5rem;
+        }
+
+        & p {
+            margin: 0;
+            max-width: 36rem;
+            font-size: 1.15em;
+            line-height: 1.5;
+        }
+
+        & .actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        & .model_download {
+            width: min(100%, 24rem);
+            text-align: left;
+            font-size: 1em;
+        }
+
+        /* smal: de knoppen onder elkaar, de download bovenaan */
+        @media only screen and (max-width: 600px) {
+            & .actions {
+                flex-direction: column-reverse;
+                align-items: stretch;
+            }
+        }
+    }
+
+    & > .history {
+        margin-top: 3.5rem;
+    }
+
+    /* het grid met daaronder de strook wit; de pijlenlaag (SketchArrows) ligt over beide */
+    & .desk {
+        position: relative;
+    }
+
+    & .bench {
+        display: grid;
+        grid-template-columns: 1fr auto 260px;
+        height: 60vh;
+        gap: 1rem;
+
+        /* gridkinderen krimpen anders niet onder hun inhoud, en dan scrolt het paneel niet */
+        & > * {
+            min-height: 0;
+        }
+
+        /* het paneel staat in de DOM voorop (tabvolgorde), op het scherm rechts */
+        & > .stage { order: 1; }
+        & > .depth_slider { order: 2; }
+        & > .side { order: 3; }
+    }
+
+    /* links: het podium. Beide panelen staan erop; het actieve vult het, het andere is een vierkante
+       uitsnede net onder het podium (positie links, resultaat rechts). De maten komen als
+       variabelen uit observeStage in workbench.js; de wissel is één overgang van vak en schaal samen. */
+    & .stage {
+        position: relative;
+        min-height: 0;
+        --stage-w: 100%;
+        --stage-h: 100%;
+        --thumb-w: 120px;
+        --thumb-h: 90px;
+        --thumb-scale: 1;
+        --thumb-shift-x: 0px;
+        --thumb-shift-y: 0px;
+        --gap: 12px;   /* THUMB_GAP in workbench.js */
+
+        & > .panel {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: var(--stage-w);
+            height: var(--stage-h);
+            overflow: hidden;
+            z-index: 1;
+            background: var(--elm_background);
+            box-shadow: 0 0 0 0 transparent;
+            transition: left 0.3s ease, top 0.3s ease, width 0.3s ease, height 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease;
+
+            /* de inhoud houdt de maat van het podium; het vierkant schaalt hem (transform, dus Leaflet merkt niets) */
+            & > .content {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: var(--stage-w);
+                height: var(--stage-h);
+                transform-origin: 0 0;
+                transition: transform 0.3s ease;
+            }
+
+            /* de vierkanten hangen net onder het podium, in de strook wit */
+            &.thumb {
+                top: calc(var(--stage-h) + 0.5rem);
+                width: var(--thumb-w);
+                height: var(--thumb-h);
+                z-index: 2;
+                box-shadow: 0 0 0 1px var(--elm_lesser), 0 2px 6px rgba(0, 0, 0, 0.25);
+
+                & > .content {
+                    transform: translate(var(--thumb-shift-x), var(--thumb-shift-y)) scale(var(--thumb-scale));
+                    pointer-events: none;
+                }
+            }
+
+            &.hidden {
+                visibility: hidden;
+                pointer-events: none;
+                z-index: 0;
+            }
+
+            /* een open downloadmenu: de sluier (positional_dialog.css) zit in dit paneel en moet ook de
+               vierkanten (z 2) en de header (1100) afdekken, anders blijven die aanklikbaar */
+            &:has(.comp.positionaldialog.open) {
+                z-index: 1110;
+            }
+        }
+
+        & > .map_area.thumb {
+            left: var(--gap);
+        }
+
+        & > .result_area.thumb {
+            left: calc(var(--stage-w) - var(--thumb-w) - var(--gap));
+        }
+
+        /* smal: het parameterpaneel als derde vak (met de dieptebalk bovenin), zijn vierkant in het midden; actief
+           vult het paneel het vak en scrolt het zelf */
+        & > .param_area.thumb {
+            left: calc((var(--stage-w) - var(--thumb-w)) / 2);
+        }
+
+        & > .param_area .parameter_panel {
+            height: 100%;
+        }
+
+        /* de knop over het vierkant: naam onderin, rood bij hover */
+        & .switch {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding: 0.3rem;
+            border: none;
+            border-radius: 0;
+            background: transparent;
+            box-shadow: none;
+            color: var(--txt_default);
+
+            & span {
+                font-size: 0.7em;
+                font-weight: 700;
+                line-height: 1.6;
+                padding: 0 0.4em;
+                white-space: nowrap;
+                background: rgba(255, 255, 255, 0.9);
+            }
+
+            &:hover, &:focus-visible {
+                & span {
+                    background: var(--elm_primary);
+                    color: var(--elm_background);
+                }
+            }
+        }
+    }
+
+    & .result_area > .content {
+        overflow-y: auto;
+    }
+
+
+    /* smal: de create-knop (met het downloadblok) los onder het werkblad */
+    & .create_bar {
+        margin-top: 0.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+
+        & .create {
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+        }
+    }
+
+    /* de strook wit tussen het grid en de history, drie regels hoog; de hints links met wat inspringing
+       en rechts links van de create-knop (de pijl overbrugt de rest), pas na een tijdje en zachtjes
+       opkomend, net als hun pijlen */
+    & .hints {
+        height: 7rem; /* ruimte voor de vierkanten onder het podium */
+        display: flex;
+        align-items: flex-end; /* onderin: zo heeft de pijl hoogte om in te stijgen */
+        justify-content: space-between;
+        gap: 1rem;
+
+        & .hint {
+            margin: 0;
+            font-size: 0.95em;
+            font-style: italic;
+            animation: hint_in 0.8s ease both;
+        }
+
+        & .shape {
+            padding-left: 11rem;
+        }
+
+        /* drieëneenhalve seconde na de eerste; is er na 11 seconden (3 wachten + 8 hier) nog niet gemaakt, dan
+           wipt de tekst elke 2 seconden even op. De wip zit op de span: de p zelf blijft stil, daar meet de pijl aan */
+        & .create {
+            margin-right: 13rem;
+            animation: hint_in 0.8s ease 3.5s both;
+
+            & > span {
+                display: inline-block;
+                animation: hint_bounce 2s ease-in-out 8s infinite;
+            }
+        }
+    }
+
+    & .sketch_arrows .arrow.hint {
+        animation: hint_in 0.8s ease both;
+
+        &.late {
+            animation-delay: 3.5s;
+        }
+    }
+
+    /* rechts: het paneel krimpt (en scrolt) als het downloadblok eronder ruimte nodig heeft */
+    & .side {
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+
+        & > .parameter_panel {
+            flex: 1 1 auto;
+            min-height: 0;
+        }
+    }
+
+    & .map_area > .content {
+        display: flex;
+        flex-direction: column;
+
+        & > .map_canvas {
+            flex-grow: 1;
+        }
+
+        /* de knoppen op de kaart (recenter, flip): klein, linksonder; smal rechtsboven onder elkaar, weg van
+           de vierkanten onderin */
+        & .map_button {
+            position: absolute;
+            left: 0.75rem;
+            bottom: 0.75rem;
+            z-index: 500; /* boven de Leaflet-panes */
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            pointer-events: none;   /* alleen de knoppen zelf vangen aanraking; de kaart eromheen blijft bereikbaar */
+
+            & button {
+                font-size: 0.8em;
+                padding: 0.65em 0.9em;
+                pointer-events: auto;
+            }
+        }
+    }
+
+    @media only screen and (max-width: 1000px) {
+        & .bench {
+            grid-template-columns: 1fr;
+            height: auto;
+        }
+
+        /* de panelen staan absoluut, dus het podium heeft zelf een hoogte nodig */
+        & .stage {
+            height: 70vh;
+            min-height: 420px;
+        }
+
+        /* gestapeld staan de vierkanten binnen het podium, in de rij onder het actieve vak (observeStage houdt
+           die rij vrij: --stage-h is de hoogte van het vak) */
+        & .stage > .panel.thumb {
+            top: calc(var(--stage-h) + var(--gap));
+        }
+
+        /* gestapeld staat de create-knop ver onder het podium: dan geen pijlen, en ook geen hints */
+        & .sketch_arrows, & .hints .hint {
+            display: none;
+        }
+
+        & .hints {
+            height: 2rem;
+        }
+
+        & .map_area .map_button {
+            left: auto;
+            bottom: auto;
+            top: 1.75rem;   /* onder de Leaflet-bronvermelding rechtsboven */
+            right: 0.75rem;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+    }
+
+    @media only screen and (max-width: 600px) {
+        & > h1 {
+            margin: 1.5rem 0 0.75rem;
+        }
+    }
+}
+
+@keyframes hint_in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* een snelle wip met een kleine nawip, daarna stil tot de volgende ronde */
+@keyframes hint_bounce {
+    0%, 26%, 100% { transform: translateY(0); }
+    8% { transform: translateY(-9px); }
+    16% { transform: translateY(0); }
+    21% { transform: translateY(-3px); }
+}

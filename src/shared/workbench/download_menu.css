@@ -1,0 +1,118 @@
+@import '../styling/variables.css';
+
+/* de download- en verwijderknop bij een creatie, in de history en onder de grote preview */
+.btn_icon.creation_action {
+    background-color: var(--elm_background);
+    padding: 0.35em 0.6em;
+
+    & svg, & i {
+        font-size: 0.8em;
+    }
+
+    /* verwijderen vraagt deze sessie niets meer: rood als waarschuwing */
+    &.danger {
+        --btn_hover: var(--elm_shade);
+        --btn_active: var(--elm_shade_active);
+        background-color: var(--elm_primary);
+        border-color: var(--elm_primary);
+        color: var(--elm_background);
+    }
+}
+
+/* hangt in een MenuAnchor (components/menu_anchor.js), die de plaats onder of boven de knop bepaalt */
+.comp.download_menu {
+    width: 25rem;
+    padding: 0.75rem;
+    text-align: left;
+    font-size: 1rem;   /* rem: niet de kleine letter van de kaart of de balk onder de preview erven */
+    line-height: 1.5;
+
+    /* eigen klasse, niet .section: die heeft in hades.css marges van 5 en 10 rem */
+    & .group + .group {
+        margin-top: 0.75rem;
+        padding-top: 0.75rem;
+        border-top: 1px solid var(--elm_background_active);
+    }
+
+    & h5 {
+        font-size: 0.8em;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: var(--txt_primary);
+        margin-top: 0;
+        margin-bottom: 0.4rem;
+
+        /* waarmee de creatie al gerenderd is: grijs en in gewone letters naast de kop */
+        & .rendered {
+            font-weight: 400;
+            text-transform: none;
+            color: var(--txt_default_lesser);
+        }
+    }
+
+    /* label boven de keuzeknopjes */
+    & .row {
+        display: flex;
+        flex-direction: column;
+        gap: 0.15rem;
+        margin-bottom: 0.5rem;
+
+        & > span {
+            font-size: 0.85em;
+            color: var(--txt_default_lesser);
+        }
+    }
+
+    /* de getalvelden (van..tot, en de eigen dpi onder "other"): als in het parameterpaneel */
+    & input[type=number] {
+        width: 100%;
+        height: 1.7rem;
+        padding: 0 0.5rem;
+        background: white;
+        color: var(--txt_default);
+        border: 1px solid var(--txt_default);
+        border-radius: var(--radius);
+    }
+
+    & .row.invalid input {
+        border-color: var(--txt_error);
+    }
+
+    /* van..tot onder "select range" */
+    & .range {
+        display: flex;
+        gap: 0.75rem;
+
+        & label {
+            flex: 1 1 0;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.85em;
+            color: var(--txt_default_lesser);
+
+            & input {
+                flex: 1 1 0;
+                min-width: 0;
+            }
+        }
+    }
+
+    & .action {
+        width: 100%;
+        margin-top: 1rem;
+        box-shadow: none;
+        font-size: 1em;
+        padding: 0.4em 0.6em;
+    }
+
+    & .error {
+        margin-top: 0.4rem;
+        line-height: 1.4;
+    }
+
+    & .hint {
+        font-size: 0.85em;
+        color: var(--txt_default_lesser);
+    }
+}

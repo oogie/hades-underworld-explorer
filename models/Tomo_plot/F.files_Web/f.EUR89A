@@ -1,0 +1,15 @@
+    DIR=$TOMO_PLOT/Models_Web/EUR89A+B/
+
+    TOMO_TYPE=P
+    iter=30
+    echo f.EUR89A: #####  d3int version of EUR89A ######
+    FILE1=$DIR/EUR89A
+    FILE2=$DIR/shm.rel.er=0.9/d3it$iter
+    FILE3=$DIR/spk.rel.er=0.6/d3it$iter
+    FILE4=$DIR/hitcount/hitclog
+    FILE5=$DIR/shm.rel.er=0.9/d3exa     
+    FILE6=$DIR/spk.rel.er=0.6/d3exa     
+    EVENTS=$P/data/events_AK135
+
+    MAP=$P/data/world1c_gmt
+    EVENTS=$P/data/events_AK135_geocentric_2000

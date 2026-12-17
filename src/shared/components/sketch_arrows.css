@@ -1,0 +1,39 @@
+@import '../styling/variables.css';
+
+/* een laag over de ouder; klikken gaan erdoorheen */
+.comp.sketch_arrows {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+    z-index: 3;
+
+    & .line {
+        fill: none;
+        stroke: #C6C6C6; /* lichter dan --elm_lesser, dekkend */
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    /* van dik naar dun: de dikke lagen dekken alleen het eerste deel (dasharray in procenten) */
+    & .thin, & .head {
+        stroke-width: 2.5;
+    }
+
+    & .mid {
+        stroke-width: 3.2;
+        stroke-dasharray: 72 100;
+    }
+
+    & .thick {
+        stroke-width: 4;
+        stroke-dasharray: 40 100;
+    }
+
+    & .ghost {
+        stroke: #E8E8E8;
+        stroke-width: 1.5;
+    }
+}

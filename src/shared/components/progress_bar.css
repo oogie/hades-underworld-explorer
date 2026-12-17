@@ -1,0 +1,17 @@
+@import '../styling/variables.css';
+
+.comp.progress_bar {
+    display: block;
+    height: 6px;
+    background: var(--elm_background_active);
+
+    & .fill {
+        display: block;
+        height: 100%;
+        background: var(--elm_primary);
+    }
+
+    &.smooth .fill {
+        transition: width 0.2s linear;
+    }
+}

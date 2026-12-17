@@ -1,0 +1,144 @@
+@import '../../../shared/styling/variables.css';
+
+.page.header {
+    /* eigen stapelcontext boven de Leaflet-panes (tot 1000), zodat het uitgeklapte menu over de kaart valt */
+    position: relative;
+    z-index: 1100;
+    border-bottom: 10px solid var(--elm_primary);
+    background: var(--elm_background);
+
+    & .menu {
+        position: relative;
+        display: flex;
+        align-items: stretch;
+        gap: 0.5rem;
+        height: 4rem;
+    }
+
+    & .logo {
+        display: flex;
+        align-items: baseline; /* naam en ondertitel op dezelfde basislijn */
+        align-self: center;
+        flex-grow: 1;
+        gap: 0;
+        font-family: 'Orelega One', serif;
+        font-size: 36px;
+        line-height: 1;
+        color: var(--txt_default);
+
+        & .subtitle {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 20px;
+            color: var(--txt_primary);
+        }
+    }
+
+    /* de tabs vullen de volle hoogte van de balk, zodat het actieve blok van boven tot onder loopt */
+    & nav {
+        display: flex;
+        align-items: stretch;
+
+        & a {
+            display: flex;
+            align-items: center;
+            padding: 0 2rem;
+            color: var(--txt_primary);
+            text-decoration: underline;
+            /* dezelfde waas als op knoppen (hades.css): lichtrood, op het rode blok van de actieve tab donker */
+            --btn_hover: var(--elm_hover);
+            --btn_active: var(--elm_active);
+            --btn_tint: transparent;
+            background-image: linear-gradient(var(--btn_tint), var(--btn_tint));
+            transition: --btn_tint .2s;
+
+            &:hover, &:focus-visible {
+                --btn_tint: var(--btn_hover);
+            }
+
+            &:active {
+                --btn_tint: var(--btn_active);
+            }
+
+            &.active {
+                --btn_hover: var(--elm_shade);
+                --btn_active: var(--elm_shade_active);
+                background-color: var(--elm_primary);
+                color: var(--elm_background);
+                text-decoration: none;
+            }
+
+            /* er loopt een creatie op dit werkblad: het icoon draait langzaam rond */
+            & .busy {
+                display: inline-block;
+                width: 1em;
+                margin-right: 0.35em;
+                text-align: center;
+                animation: header_busy_spin 3s linear infinite;
+            }
+        }
+    }
+
+    & .hamburger {
+        display: none;
+        align-self: center;
+        box-shadow: none;
+    }
+
+    /* het mobiele menu bestaat alleen onder de hamburgergrens */
+    & .positionaldialog {
+        display: none;
+    }
+
+    @media only screen and (max-width: 900px) {
+        & .menu {
+            height: 3.5rem;
+        }
+
+        & .logo {
+            font-size: 27px;
+
+            & .subtitle {
+                font-size: 15px;
+            }
+        }
+
+        & .hamburger {
+            display: block;
+        }
+
+        & #mainmenu {
+            display: none;
+        }
+
+        /* het menu als paneel onder de knop, buiten de flow: de pagina blijft staan waar hij staat */
+        & .comp.positionaldialog {
+            display: block;
+            position: absolute;
+            top: calc(100% + 0.5rem);
+            right: 0;
+            width: 15rem;
+
+            & nav {
+                flex-direction: column;
+                padding: 0.5rem 0;
+
+                & a {
+                    padding: 0.6rem 1.25rem;
+                }
+            }
+        }
+    }
+
+    @media only screen and (max-width: 600px) {
+        & .comp.positionaldialog {
+            left: 0;
+            width: auto;
+            font-size: 1.2em;
+        }
+    }
+}
+
+@keyframes header_busy_spin {
+    to { transform: rotate(360deg); }
+}

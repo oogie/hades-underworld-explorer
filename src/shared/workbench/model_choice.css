@@ -1,0 +1,159 @@
+@import '../styling/variables.css';
+
+.comp.model_choice {
+
+    /* fontawesome vervangt de <i> door een <svg> en houdt de klassen */
+    & .choice .icon_gap {
+        margin-right: 0.35em;
+    }
+
+    & .dropdown {
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
+        align-items: flex-start;
+
+        & .input_select {
+            width: 100%;
+        }
+
+        & > button {
+            box-shadow: none;
+            font-size: 0.85em;
+        }
+    }
+
+    /* het venster: sluier over alles (z-index als confirm_dialog), de lijst scrolt als hij te lang is */
+    & .veil {
+        position: fixed;
+        inset: 0;
+        z-index: 1200;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem;
+        background: rgb(0 0 0 / .3);
+        animation: model_choice_fade .15s ease-out;
+    }
+
+    & .box {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        max-width: 32rem;
+        max-height: 100%;
+        padding: 1.25rem 1.5rem;
+        border-radius: var(--radius);
+        border-top: 4px solid var(--elm_primary);
+        background: var(--elm_background);
+        color: var(--txt_default);
+        box-shadow: 0 4px 16px rgb(0 0 0 / .3);
+        animation: model_choice_rise .15s ease-out;
+
+        & h4 {
+            margin: 0 0 0.25rem;
+        }
+
+        & p {
+            margin: 0 0 0.75rem;
+            line-height: 1.5;
+        }
+    }
+
+    /* de groepen scrollen samen; de kop als knop met een draaiende chevron, zoals op de Models-pagina */
+    & .groups {
+        overflow-y: auto;
+        min-height: 0;
+        margin-bottom: 1rem;
+    }
+
+    & .group_toggle {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        width: 100%;
+        padding: 0.4rem 0;
+        border: none;
+        box-shadow: none;
+        background: transparent;
+        font-weight: 700;
+        color: inherit;
+        text-align: left;
+
+        & .chevron {
+            display: inline-block;
+            font-size: 0.7em;
+            color: var(--txt_primary);
+            transition: transform 0.2s ease;
+        }
+        &[aria-expanded='true'] .chevron {
+            transform: rotate(90deg);
+        }
+
+        & .count {
+            font-size: 0.8em;
+            font-weight: 400;
+        }
+    }
+
+    & .list {
+        list-style: none;
+        margin: 0 0 0.5rem;
+        padding: 0 0 0 1.2rem;
+
+        & li {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.5rem 0;
+            border-top: 1px solid var(--elm_background_active);
+
+            &:first-child {
+                border-top: none;
+            }
+        }
+
+        & .text {
+            flex: 1 1 auto;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            line-height: 1.4;
+
+            & .about, & .txt_error {
+                font-size: 0.85em;
+            }
+        }
+
+        & .size {
+            flex: 0 0 auto;
+            font-size: 0.85em;
+            font-variant-numeric: tabular-nums;
+        }
+
+        & button {
+            flex: 0 0 auto;
+            box-shadow: none;
+            white-space: nowrap;
+        }
+    }
+
+    /* alleen de sluitknop van het venster: de knopjesrij van de keuze heet ook .buttons (input_choice.css) */
+    & .box > .buttons {
+        display: flex;
+        justify-content: flex-end;
+
+        & button {
+            box-shadow: none;
+            min-width: 6rem;
+        }
+    }
+}
+
+@keyframes model_choice_fade {
+    from { opacity: 0; }
+}
+
+@keyframes model_choice_rise {
+    from { transform: translateY(0.75rem); opacity: 0; }
+}

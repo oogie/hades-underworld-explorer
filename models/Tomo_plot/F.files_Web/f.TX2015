@@ -1,0 +1,24 @@
+    \ TX2015: Lu & Grand 2016 
+    
+     TOMO_TYPE=S
+
+
+     DIR=$TOMO_PLOT/Models_Web/TX2015/TX2015outgoing
+    \ tomo-model
+    FILE1=$DIR/TX2015_d3int.bin
+    FILE2=$DIR
+    FILE3=$DIR
+    FILE4=$DIR                                      
+    FILE5=$DIR  
+    FILE6=$DIR
+    MAP=hi
+    EVENTS=$P/data/events_AK135_geocentric_2000
+
+
+
+
+
+
+
+
+

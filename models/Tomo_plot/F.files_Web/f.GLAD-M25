@@ -1,0 +1,17 @@
+
+
+    TOMO_TYPE=S
+    \ GLAD-M25 Vsv model 
+     DIR=$TOMO_PLOT/Models_Web/GLAD-M25 
+    \ tomo-model
+    \ note from 10 km to CMB
+    FILE1=$DIR/GLAD-M25_10km-CMB.bin
+    FILE2=$DIR
+    FILE3=$DIR
+    FILE4=$DIR
+    FILE5=$DIR  
+    FILE6=$DIR
+    FILE13=$DIR
+    MAP=$P/data/world1c_gmt
+    EVENTS= -d $P/data/events_AK135_geocentric_2000
+

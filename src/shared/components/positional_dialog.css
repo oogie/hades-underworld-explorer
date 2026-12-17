@@ -1,0 +1,82 @@
+@import '../styling/variables.css';
+
+/* Het anker is 0×0; de aanroeper positioneert .positionaldialog (absolute naast de knop) en geeft
+   hem met .fill een breedte, waar de inhoud dan de volle breedte van neemt. Met .up hangt de inhoud
+   boven het anker; zet het anker dan boven de knop (bottom in plaats van top). */
+.comp.positionaldialog {
+    position: relative;
+    width: 0;
+    height: 0;
+    flex-basis: 0;
+    align-self: flex-start;
+
+    &.fill {
+        width: auto;
+
+        & .content {
+            width: 100%;
+        }
+    }
+
+    & .content {
+        position: relative;
+        top: 0;
+        left: 0;
+        width: auto;
+        border-radius: var(--radius);
+        border: 1px solid var(--txt_default_lesser);
+        background: var(--elm_background);
+        color: var(--txt_default);
+        box-shadow: 1px 1px 2px rgb(0 0 0 / .4);
+        z-index: 1120;   /* boven de sluier (1110) en de header (1100), onder de meldingen (1140+) */
+        transition: .1s transform, .1s opacity;
+
+        & button {
+            white-space: nowrap;
+        }
+    }
+
+    &.up .content {
+        position: absolute;
+        top: auto;
+        bottom: 0;
+    }
+
+    /* de sluier: klik erop sluit (het klikdoel is het anker zelf, zie positional_dialog.js). Open op 1110:
+       boven de header (1100), anders blijft het topmenu aanklikbaar. Zit de dialog in een eigen
+       stapelcontext (het stage-paneel van het werkblad), dan moet die context zelf ook boven de header */
+    &::after {
+        content: '';
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: black;
+        z-index: -1;
+        opacity: 0;
+        transition: .2s opacity;
+    }
+
+    &.closed {
+        visibility: hidden;
+
+        & .content {
+            transform: translateY(-1rem);
+            opacity: 0;
+        }
+
+        &.up .content {
+            transform: translateY(1rem);
+        }
+    }
+
+    &.open {
+        &::after {
+            z-index: 1110;
+            opacity: 0.15;
+        }
+
+        & .content {
+            opacity: 1;
+        }
+    }
+}

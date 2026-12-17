@@ -1,0 +1,18 @@
+
+
+    TOMO_TYPE=P
+
+
+
+    \ P06_3Dloc model  
+     DIR=$TOMO_PLOT/Models_Web/UU-P06
+    \ tomo-model
+    FILE1=$DIR/P06_3Dloc.bin
+    FILE2=$DIR
+    FILE3=$DIR
+    FILE4=$DIR
+    FILE5=$DIR  
+    FILE6=$DIR
+    MAP=hi
+    EVENTS=$P/data/events_AK135_geocentric_2000
+

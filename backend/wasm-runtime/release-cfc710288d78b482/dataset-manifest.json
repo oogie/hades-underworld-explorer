@@ -1,0 +1,312 @@
+{
+  "schemaVersion": 1,
+  "datasetReleaseId": "data-6d6d33d1a653002a",
+  "files": [
+    {
+      "path": "P/data/topo4c.bin",
+      "sha256": "b2c3be824e50b6fe507c2fd7ee787801f2dc9f6282604dbb2ba8a1533b6f88c5",
+      "sizeBytes": 58341672
+    },
+    {
+      "path": "Tomo_plot/F.files_Web/f.BS2000",
+      "sha256": "b4fa7cabf3d2dd76db45617ef5623b8e07cc618eb14ab669fccbebef2bbe2f09",
+      "sizeBytes": 299
+    },
+    {
+      "path": "Tomo_plot/F.files_Web/f.BSE",
+      "sha256": "44d6d115c3a016a6161fd0125826ed66fe85209bb21c9110e5c13208d69a251c",
+      "sizeBytes": 312
+    },
+    {
+      "path": "Tomo_plot/F.files_Web/f.DETOX-P2",
+      "sha256": "4b9a7e5483e7f98f09372a9f8dcb0910062d9d8bcc7a57f38a1f3da9083f48a7",
+      "sizeBytes": 315
+    },
+    {
+      "path": "Tomo_plot/F.files_Web/f.EUR85A",
+      "sha256": "581028ee48686dc72651d77936403c89ebcfc4525b0cf133f4d295fe197748d7",
+      "sizeBytes": 340
+    },
+    {
+      "path": "Tomo_plot/F.files_Web/f.EUR89A",
+      "sha256": "d158f5a2a096aecd48ead9ee1aece26f10bd3b472aa908e7ad0ad646ada1c7eb",
+      "sizeBytes": 451
+    },
+    {
+      "path": "Tomo_plot/F.files_Web/f.EUR89B",
+      "sha256": "5c6f97c460bf6604192851f5972426a6a79248dc099175aedec79b902b56dabe",
+      "sizeBytes": 299
+    },
+    {
+      "path": "Tomo_plot/F.files_Web/f.GAP_P4",
+      "sha256": "0f9cc4bc404747de9a24e9675ec4fc489aef06c2b36990d1d831238034a3f29b",
+      "sizeBytes": 296
+    },
+    {
+      "path": "Tomo_plot/F.files_Web/f.GLAD-M25",
+      "sha256": "4d76f38128ecad00abfd0049a00c3d3c893e545d88f169c7118f265e96a3acf9",
+      "sizeBytes": 342
+    },
+    {
+      "path": "Tomo_plot/F.files_Web/f.GyPSuM_P",
+      "sha256": "775f40b99790385fff2cffabade779fa54dab17963d3e1444d41f6b8990e00ff",
+      "sizeBytes": 277
+    },
+    {
+      "path": "Tomo_plot/F.files_Web/f.GyPSuM_S",
+      "sha256": "7d152452f6056d69aa00ca18efabddd93b78a6a212bf3a9852fe7ae465fd9ddb",
+      "sizeBytes": 276
+    },
+    {
+      "path": "Tomo_plot/F.files_Web/f.LLNL_G3D_JPS",
+      "sha256": "8d5c64b418c062a89dcb01dedd2f2954fbe34f043f0f3a88416c0b6ffad69cbe",
+      "sizeBytes": 248
+    },
+    {
+      "path": "Tomo_plot/F.files_Web/f.LLNL_G3Dv3",
+      "sha256": "29486e4dc5d4eaa08bed4353c8291379b0c67290190a1beb98cc8ac7f8e0879f",
+      "sizeBytes": 284
+    },
+    {
+      "path": "Tomo_plot/F.files_Web/f.MIT-P08",
+      "sha256": "fbe780dc49b80054bdb77d398e1b577698f139c49acc1150ced66963c67b62d1",
+      "sizeBytes": 269
+    },
+    {
+      "path": "Tomo_plot/F.files_Web/f.P+S_Votes",
+      "sha256": "74fd917caa13a963c7689e77b16ed48ce72ebb49200a2ce7039f87d427a4c996",
+      "sizeBytes": 143
+    },
+    {
+      "path": "Tomo_plot/F.files_Web/f.P06_3Dloc",
+      "sha256": "7bb4e319b237ab96557f201d2917f24c98c3c4714ac06c64ea4f9f376d6492a9",
+      "sizeBytes": 266
+    },
+    {
+      "path": "Tomo_plot/F.files_Web/f.P06_CSloc",
+      "sha256": "fa7ed2cde4e790229eea28eebbf062d25a820aa8d9ff9261bb77979a11c58a80",
+      "sizeBytes": 283
+    },
+    {
+      "path": "Tomo_plot/F.files_Web/f.P_Votes",
+      "sha256": "003da08eafe63f8d3a463191e97b3ea24e0bd6f293b9aa515a82738be50c1198",
+      "sizeBytes": 159
+    },
+    {
+      "path": "Tomo_plot/F.files_Web/f.REVEAL_p",
+      "sha256": "8b54f10548c5191bf183288d96e5f3c2765b51e029a188567e8ec6e405524308",
+      "sizeBytes": 300
+    },
+    {
+      "path": "Tomo_plot/F.files_Web/f.REVEAL_sv",
+      "sha256": "8e294982e5aab71bbe4fb13e27151ff3c635ac61e501e8b5dbce838493fbada9",
+      "sizeBytes": 300
+    },
+    {
+      "path": "Tomo_plot/F.files_Web/f.S40RTS",
+      "sha256": "d49b12f481765ce93d50b0aa5d1be32598dc71b7c6322385ca9e019475b1f837",
+      "sizeBytes": 324
+    },
+    {
+      "path": "Tomo_plot/F.files_Web/f.SAVANI",
+      "sha256": "1ecca723b4e481da39c22321727bbe895c69d54fd2cacfb929b9feb8c58510e5",
+      "sizeBytes": 320
+    },
+    {
+      "path": "Tomo_plot/F.files_Web/f.SEMUCB-WM1",
+      "sha256": "a7ccee0d5b14a68e234ddf6d4b9bf312fbc12b36c207130de4c858f86f32d268",
+      "sizeBytes": 338
+    },
+    {
+      "path": "Tomo_plot/F.files_Web/f.SL2013sv",
+      "sha256": "a61f1019eada3f6b93cbe3f032990552d05eefdaa91ad4f776467b92663c87cf",
+      "sizeBytes": 281
+    },
+    {
+      "path": "Tomo_plot/F.files_Web/f.S_Votes",
+      "sha256": "3bc16c45ca848e1d2203c24206b5d9d50011fe1a3c3ff76dc80e0a818dd57aa1",
+      "sizeBytes": 141
+    },
+    {
+      "path": "Tomo_plot/F.files_Web/f.TX2015",
+      "sha256": "9328887289180b8352bf4909167e8f4fe624e82413a08190896ac93fd69d34a1",
+      "sizeBytes": 340
+    },
+    {
+      "path": "Tomo_plot/F.files_Web/f.TX2019slab_P",
+      "sha256": "ca1d58ec79859d0103bd3c52b335fd6f32d81d6abacc1040a20a3a336044f852",
+      "sizeBytes": 320
+    },
+    {
+      "path": "Tomo_plot/F.files_Web/f.TX2019slab_S",
+      "sha256": "047708a9e0a626e815f5de3882b49cd44fd013ae737deb4300b98e8a5c0bd436",
+      "sizeBytes": 320
+    },
+    {
+      "path": "Tomo_plot/F.files_Web/f.UU-P07",
+      "sha256": "b509fb395c4323dab75dfa833e5d26710e00b818d2d8dba88a34137355c1181c",
+      "sizeBytes": 430
+    },
+    {
+      "path": "Tomo_plot/F.files_Web/f.UU-P07_NL",
+      "sha256": "b0319a5e799c661f95e12392a3a0d0acdb60fba4f7673c5b42364cfa5b72aa95",
+      "sizeBytes": 279
+    },
+    {
+      "path": "Tomo_plot/F.files_Web/f.UU-P26_Beta",
+      "sha256": "da5d92e8671f7ce4db4622cb7ffd55456019b41b1391f7ea5baf33d65c08edc0",
+      "sizeBytes": 625
+    },
+    {
+      "path": "Tomo_plot/Models_Web/BS2000/BS2000.bin",
+      "sha256": "7fef2cb5a853a36e4a11462aada3f6f7216281a9a683ffbf9f16aad3e3776717",
+      "sizeBytes": 18782572
+    },
+    {
+      "path": "Tomo_plot/Models_Web/BSE/BSE.bin",
+      "sha256": "d47d27b4862ead69c8ad6fe8bf44fa8777638f728c84d1b8c5973f4e7a83631e",
+      "sizeBytes": 18782572
+    },
+    {
+      "path": "Tomo_plot/Models_Web/DETOX_MODELS/DETOX-P2_from_submachine/DETOX-P2.asc",
+      "sha256": "c9e877713738892537188da6e3173cddcbf558dff498b6d4eaa333958eac5cc1",
+      "sizeBytes": 85649670
+    },
+    {
+      "path": "Tomo_plot/Models_Web/EUR85A/EUR85A",
+      "sha256": "e606e5cd8ae0712205cc01d3141284ee68e7a049f2f9a8b3add8247cac5875c6",
+      "sizeBytes": 37701
+    },
+    {
+      "path": "Tomo_plot/Models_Web/EUR89A+B/EUR89A",
+      "sha256": "39d6eaafa125ffec7148e31387271555f94765c50dc429c822a58d13f56e6e00",
+      "sizeBytes": 201759
+    },
+    {
+      "path": "Tomo_plot/Models_Web/EUR89A+B/EUR89B",
+      "sha256": "be3c61cc033f37575d9a45e01febca639672489cd9ef561710ae8421fefade7b",
+      "sizeBytes": 201747
+    },
+    {
+      "path": "Tomo_plot/Models_Web/GAP_P4/GAP_P4.bin",
+      "sha256": "c87973600991545ec50c37592e3297e87bdd308316ffb782bc1e908b9ccf3b03",
+      "sizeBytes": 19310008
+    },
+    {
+      "path": "Tomo_plot/Models_Web/GLAD-M25/GLAD-M25_10km-CMB.bin",
+      "sha256": "5f5117ff9dc79c11bd7ed9c9cf883353b651f269e5c6c22394d1da2502d7b281",
+      "sizeBytes": 341393296
+    },
+    {
+      "path": "Tomo_plot/Models_Web/GypSum/GyPSuM/MOD_GyPSuM_P.bin",
+      "sha256": "70a951d1f31313896c3c0faf24ad538bbef74dc3e4b0348b9890f01c215edd19",
+      "sizeBytes": 5782016
+    },
+    {
+      "path": "Tomo_plot/Models_Web/GypSum/GyPSuM/MOD_GyPSuM_S.bin",
+      "sha256": "b15faf6f2d77e9fc8ee99a223a52ce04652ec0decb25121678634424d39f25e9",
+      "sizeBytes": 5782016
+    },
+    {
+      "path": "Tomo_plot/Models_Web/LLNL_G3DVv3_Vp_Simmons_2012/MOD_LLNL_G3Dv3.bin",
+      "sha256": "dd370b1c052bd2e8557838a91ab512a6d5b861b8ee170fe36acb2437d7abfe59",
+      "sizeBytes": 12352416
+    },
+    {
+      "path": "Tomo_plot/Models_Web/LLNL_G3D_JPS/LLNL_G3D_JPS.bin",
+      "sha256": "e9b737349624a515a6ae8667264b8f01a4335b6fcb601b8e07365c65cb896b0c",
+      "sizeBytes": 11038336
+    },
+    {
+      "path": "Tomo_plot/Models_Web/Li_Hilst_2008/MIT-2008.bin",
+      "sha256": "c554495db00a578b0b200739a62f18b7079023e905ef99c041dc383eb18471f9",
+      "sizeBytes": 33685828
+    },
+    {
+      "path": "Tomo_plot/Models_Web/REVEAL/REVEAL_p.asc",
+      "sha256": "7f4b849b187d676b75d1194191bb561dbd0c617257edc40088609b01a63b008f",
+      "sizeBytes": 45283177
+    },
+    {
+      "path": "Tomo_plot/Models_Web/REVEAL/REVEAL_sv.asc",
+      "sha256": "5a2cff9e6c26e384b5e1e621ff3af6e9cabf20aafe7542bfceda6b3d53d34590",
+      "sizeBytes": 45283177
+    },
+    {
+      "path": "Tomo_plot/Models_Web/S40RTS/S40RTS.d3int.bin",
+      "sha256": "6af1b80f81fbebae754a9aba7950fc6dfd422a6234e5a56747999ad5fe3a18da",
+      "sizeBytes": 3368824
+    },
+    {
+      "path": "Tomo_plot/Models_Web/SAVANI/SAVANI_d3int.bin",
+      "sha256": "782b38c18c1c8bc4a36af919cf1cc8ac66c9fa760dc7712fb1fb4408f397ff5e",
+      "sizeBytes": 7358912
+    },
+    {
+      "path": "Tomo_plot/Models_Web/SEMUCB-WM1/UCB/SEMUCB-WM1.bin",
+      "sha256": "3f9ce76c15dda5ec20cbda228fbe7a96afecc4814944ec1322dd883bc3c3ddc7",
+      "sizeBytes": 9724256
+    },
+    {
+      "path": "Tomo_plot/Models_Web/SL2013sv_Schaefer_Lebedev/SL2013sv_0.5d-grd_v0.5m/SL2013sv.bin",
+      "sha256": "3ec5babb213e381c0c9178a2951329dd78c5aac569eff3c40ded06dd13e37c2f",
+      "sizeBytes": 28188496
+    },
+    {
+      "path": "Tomo_plot/Models_Web/TX2015/TX2015outgoing/TX2015_d3int.bin",
+      "sha256": "762f8ce83ed7bfc55cf0a0e0153068eeff8923d0a50367891859099e2e0d5f59",
+      "sizeBytes": 5782016
+    },
+    {
+      "path": "Tomo_plot/Models_Web/TX2019slab/TX2019_P.bin",
+      "sha256": "e721f45340c2ac245f3c5ac540e473276eebbbdc287ae767d2d87d7a6101097f",
+      "sizeBytes": 5782016
+    },
+    {
+      "path": "Tomo_plot/Models_Web/TX2019slab/TX2019_S.bin",
+      "sha256": "a2af2ed7ca455bddac4de5f4de527073550c6d0d009e5a9130b20a86289f6ce2",
+      "sizeBytes": 5782016
+    },
+    {
+      "path": "Tomo_plot/Models_Web/UU-P06/P06_3Dloc.bin",
+      "sha256": "e2ae51c783e63cabd6a6519c106ddf51fed775aa16fbb54c9e53b215023be7ca",
+      "sizeBytes": 32230272
+    },
+    {
+      "path": "Tomo_plot/Models_Web/UU-P06/P06_CSloc.bin",
+      "sha256": "303bdcdc92668d4ac0fdeca6a1830500441e6a0370cf3a6d30f827bcd9120d46",
+      "sizeBytes": 32230272
+    },
+    {
+      "path": "Tomo_plot/Models_Web/UU-P07/P07.bin",
+      "sha256": "307673a42dbc2199b076f5aa2948023f8cc570ce4030d9e4a831e3234147fc26",
+      "sizeBytes": 32230272
+    },
+    {
+      "path": "Tomo_plot/Models_Web/UU-P07_NL/P07_NL.bin",
+      "sha256": "fe2a4151808f1b1d58b5db86a9afe33eb9434e29fcf475827f10973f0804a1dc",
+      "sizeBytes": 32230272
+    },
+    {
+      "path": "Tomo_plot/Models_Web/UU-P26_Beta/UU_0.4_H2.5_CS2_Y2_Z1_SD3_2.0.bin",
+      "sha256": "fbc2a1f84fbe4de2742e9982ffb73e823b29a8139c8adbc6b30e42d2a432139f",
+      "sizeBytes": 90921892
+    },
+    {
+      "path": "Tomo_plot/Models_Web/VoteMaps/P+S_votes.bin",
+      "sha256": "d7dd91b5e7aa339c4a2490d1e5e78b57b4ca4d5fd53075dbbde459a6e3941515",
+      "sizeBytes": 59508976
+    },
+    {
+      "path": "Tomo_plot/Models_Web/VoteMaps/P_Votes.bin",
+      "sha256": "476f0ddbb51c3ad3d7759930ec8e2c99e56d504573312170448e26a8a321e64b",
+      "sizeBytes": 59508976
+    },
+    {
+      "path": "Tomo_plot/Models_Web/VoteMaps/S_votes.bin",
+      "sha256": "020362f8ffd9d234bb037ee412cd58d94e24ed8987ce1962dac52dd9201863b6",
+      "sizeBytes": 59508976
+    }
+  ],
+  "totalBytes": 1166273584
+}

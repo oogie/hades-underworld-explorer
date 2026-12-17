@@ -1,0 +1,396 @@
+@import '../styling/variables.css';
+
+.comp.parameter_panel {
+    --field_gap: 0.9rem;   /* ruimte tussen de velden, ook in de kindgroepen */
+    --frame: 2px solid var(--elm_background_active);   /* de rand om het paneel en de lijn boven de create-knop */
+    background: var(--elm_background);
+    border: var(--frame);
+    border-radius: var(--radius);
+    padding: 0.75rem 1rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--field_gap);
+    overflow-y: auto;
+
+    & h4 {
+        margin: 0;
+        line-height: 1.6;
+    }
+
+    & .field {
+        /* het label met eventueel het vraagteken (help_tip.css) erachter; relative voor het uitlegkader eronder */
+        & > .label_row {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 0.2rem;
+        }
+
+        /* rustig: geen rood, geen vet, geen kapitalen; de knopjes eronder dragen de kleur (input_choice.css) */
+        & > .label_row > label {
+            display: block;
+            font-size: 0.8em;
+            color: var(--txt_default);
+            line-height: 1.6;
+        }
+
+        & input[type=number], & input[type=text] {
+            width: 100%;
+            height: 1.7rem;
+            padding: 0 0.5rem;
+            background: white;
+            color: var(--txt_default);
+            border: 1px solid var(--txt_default);
+            border-radius: var(--radius);
+        }
+
+        & .range {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+
+            & .part {
+                flex: 1;
+                display: flex;
+                align-items: center;
+                gap: 0.35rem;
+                min-width: 0;
+
+                & > span {
+                    font-size: 0.75em;
+                }
+            }
+
+            & .unit {
+                font-size: 0.75em;
+            }
+        }
+
+        /* een rij getalvelden (type row): evenveel kolommen als velden, de naam boven het veld */
+        & .row {
+            display: grid;
+            grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr));
+            gap: 0.5rem;
+
+            & .part {
+                display: block;
+                min-width: 0;
+
+                & > span {
+                    display: block;
+                    font-size: 0.75em;
+                    line-height: 1.4;
+                    white-space: nowrap;
+                }
+
+                &.invalid input {
+                    outline: 2px solid var(--txt_error);
+                    outline-offset: -1px;
+                }
+            }
+        }
+
+        & .checkbox {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            height: 1.7rem;
+            cursor: pointer;
+        }
+
+        & .error {
+            font-size: 0.8em;
+            line-height: 1.4;
+        }
+
+        &.invalid input, &.invalid select {
+            outline: 2px solid var(--txt_error);
+            outline-offset: -1px;
+        }
+    }
+
+    /* de dieptebalk bovenin (smal): als een veld, met zijn kop in de stijl van de labels */
+    & .lead .depth_slider {
+        padding: 0;
+
+        & h4 {
+            font-size: 0.8em;
+            font-weight: 400;
+        }
+    }
+
+    & .bound_fields {
+        & .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.3rem 0.5rem;
+        }
+
+        & .coord {
+            display: block;
+
+            & > span {
+                display: block;
+                font-size: 0.75em;
+                line-height: 1.4;
+            }
+        }
+
+        /* het tekstvak met de punten van een pad (def.text): onder de getalvelden, over de hele breedte */
+        & .coord.text {
+            margin-top: 0.4rem;
+
+            & textarea {
+                display: block;
+                box-sizing: border-box;
+                width: 100%;
+                min-height: 4.5em;
+                resize: vertical;
+                font-family: ui-monospace, monospace;
+                font-size: 0.8em;
+                line-height: 1.4;
+                white-space: pre;
+
+                &.invalid {
+                    outline: 2px solid var(--txt_error);
+                    outline-offset: -1px;
+                }
+            }
+        }
+
+        & .error {
+            font-size: 0.8em;
+            line-height: 1.4;
+        }
+
+        /* de knop voor een padbestand; het bestandsveld zelf blijft verborgen (de knop klikt het aan) */
+        & .text_file {
+            margin-top: 0.3rem;
+
+            & input[type=file] {
+                display: none;
+            }
+
+            & button {
+                font-size: 0.85em;
+            }
+        }
+
+        & .derived {
+            margin-top: 0.4rem;
+            font-size: 0.75em;
+            line-height: 1.5;
+
+            & span {
+                display: inline-block;
+                width: 5.5em;
+            }
+        }
+    }
+
+    /* onderin geplakt: sticky binnen het scrollende paneel, een wit vlak met een lijn erboven zodat de velden
+       er zichtbaar onderdoor schuiven; de negatieve marges trekken de lijn tot de rand, de padding-bottom van
+       het paneel zit hier */
+    & > .create_actions {
+        position: sticky;
+        bottom: -1px;   /* net voorbij de rand: geen streepje onder de balk bij een gescrold paneel */
+        margin: auto -1rem 0;
+        padding: 0.5rem 1rem 1rem;
+        background: var(--elm_background);
+        border-top: var(--frame);
+    }
+
+    /* zonder create-knop (smal: die staat onder het werkblad) zelf de onderruimte */
+    &:not(:has(> .create_actions)) {
+        padding-bottom: 0.75rem;
+    }
+
+    /* eigen klasse, niet .section: die heeft in hades.css marges van 5 en 10 rem */
+    & .group {
+        display: flex;
+        flex-direction: column;
+        gap: var(--field_gap);
+    }
+
+    /* velden onder een ouder: ingesprongen achter een rode lijn die net onder de linkeronderkant van de ouder
+       begint; de negatieve marge trekt de groep tegen de ouder aan, de padding houdt de gap. Met .enter (de groep
+       verschijnt na een keuze) groeit de lijn van boven naar beneden en vliegen de velden gestaffeld van rechts in;
+       met .leave (onbeforeremove in parameter_panel.js, tijden daar) andersom: eerst de velden uit, dan de lijn */
+    & .children {
+        position: relative;
+        margin-top: calc(-1 * var(--field_gap));
+        padding: var(--field_gap) 0 0 0.75rem;
+        display: flex;
+        flex-direction: column;
+        gap: var(--field_gap);
+        /* alleen opzij afknippen (de velden vliegen van rechts in); naar beneden niet, anders valt het
+           uitlegkader van een vraagteken (help_tip.css) onder het laatste veld weg */
+        overflow-x: clip;
+        overflow-y: visible;
+
+        &::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 3px;
+            bottom: 0;
+            width: 1px;
+            background: var(--elm_primary);
+            transform-origin: top;
+        }
+
+        &.enter::before {
+            animation: children_line 0.2s ease-out both;
+        }
+
+        /* backwards, niet both: na afloop mag de transform niet blijven staan. Een veld met een transform is een
+           eigen stapelcontext, en het uitlegkader van een vraagteken (help_tip.css, z-index 5) kwam daardoor
+           onder het label van het volgende veld terecht */
+        &.enter .child {
+            animation: children_in 0.2s ease-out backwards;
+            animation-delay: calc(0.05s + var(--i, 0) * 0.06s);
+        }
+
+        /* eigen keyframes, niet children_line in reverse: bij dezelfde naam start de browser geen nieuwe animatie
+           maar draait hij de afgelopen enter-animatie om, en die staat dan meteen op scaleY(0) */
+        &.leave::before {
+            animation: children_line_out 0.2s ease-in both;
+            animation-delay: calc(var(--n, 1) * 0.06s);
+        }
+
+        &.leave .child {
+            animation: children_out 0.2s ease-in both;
+            animation-delay: calc(var(--i, 0) * 0.06s);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            &.enter::before, &.enter .child, &.leave::before, &.leave .child {
+                animation: none;
+            }
+        }
+    }
+
+    /* de inklapknop van een sectie */
+    & .group_toggle {
+        align-self: stretch;
+        width: 100%;
+        text-align: center;
+        box-shadow: none;
+        border-color: transparent;
+        background-color: transparent;
+        font-size: 0.85em;
+
+        /* de chevron draait een kwartslag als de groep openstaat; de span omdat fontawesome de <i> door een <svg> vervangt */
+        & .chevron {
+            display: inline-block;
+            transition: transform 0.2s ease;
+        }
+        &[aria-expanded='true'] .chevron {
+            transform: rotate(90deg);
+        }
+    }
+
+    /* de knop voor een instellingenbestand, onderaan in de advanced-sectie, in de stijl van de inklapknop; het
+       bestandsveld zelf blijft verborgen (de knop klikt het aan) */
+    & .import {
+        margin-top: 0.25rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.2rem;
+
+        & input[type=file] {
+            display: none;
+        }
+
+        & button {
+            font-size: 0.85em;
+            box-shadow: none;
+        }
+
+        & .hint {
+            margin: 0;
+            font-size: 0.75em;
+            line-height: 1.4;
+            color: var(--txt_default_lesser);
+            text-align: center;
+        }
+    }
+
+    /* veld met slotknop ernaast (beeldsnelheid: de keuzeknopjes, of het getalveld onder "other") */
+    & .lockable {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.3rem;
+
+        & > input, & > .input_choice {
+            flex-grow: 1;
+            min-width: 0;
+        }
+
+        & .lock {
+            flex: 0 0 auto;
+            height: 1.7rem;
+            padding: 0 0.5em;
+            box-shadow: none;
+            color: var(--txt_default_lesser);
+
+            &.on {
+                color: var(--elm_primary);
+                border-color: var(--elm_primary);
+            }
+        }
+    }
+}
+
+/* de melding en de create-knop, in het paneel en los onder het werkblad (workbench.css .create_bar) */
+.create_actions {
+    & .message {
+        margin-bottom: 0.5rem;
+        font-size: 0.85em;
+        font-weight: 700;
+        line-height: 1.4;
+        /* elke klik op create geeft het element een nieuwe key, dus de schud-animatie start opnieuw */
+        animation: message_in 0.4s ease-out both;
+
+        @media (prefers-reduced-motion: reduce) {
+            animation: none;
+        }
+    }
+
+    & .create {
+        width: 100%;
+        padding-top: 0.75rem;
+        padding-bottom: 0.75rem;
+        font-size: 1.1em;
+    }
+}
+
+@keyframes children_line {
+    from { transform: scaleY(0); }
+    to { transform: scaleY(1); }
+}
+
+@keyframes children_in {
+    from { opacity: 0; transform: translateX(3rem); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes children_out {
+    from { opacity: 1; transform: translateX(0); }
+    to { opacity: 0; transform: translateX(3rem); }
+}
+
+@keyframes children_line_out {
+    from { transform: scaleY(1); }
+    to { transform: scaleY(0); }
+}
+
+@keyframes message_in {
+    0% { opacity: 0; transform: translateX(0); }
+    20% { opacity: 1; transform: translateX(-0.3rem); }
+    40% { transform: translateX(0.3rem); }
+    60% { transform: translateX(-0.15rem); }
+    80% { transform: translateX(0.15rem); }
+    100% { transform: translateX(0); }
+}

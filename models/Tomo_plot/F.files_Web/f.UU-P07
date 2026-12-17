@@ -1,0 +1,18 @@
+    \ P06 model of Amaru (2007) PhD thesis
+    
+     TOMO_TYPE=P
+    DIR=$TOMO_PLOT/Models_Web/UU-P07
+    \ tomo-model
+    FILE1=$DIR/P07.bin
+    \ Other files (if existing)
+    FILE2=$DIR
+    FILE3=$DIR
+    FILE4=$DIR
+    FILE5=$DIR
+    FILE6=$DIR
+\   temperature scaled version
+    FILE13=$DIR/UU-P07_T.bin
+    MAP=$P/data/world1c_gmt
+    EVENTS= -d $P/data/events_AK135_geocentric_2000
+    \EVENTS= -d $P/data/events_EHB_2021
+

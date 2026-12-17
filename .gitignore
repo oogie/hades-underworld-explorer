@@ -1,0 +1,34 @@
+node_modules
+dist
+dist_next
+dist_prev
+dist_dev
+# markeert de dev-kopie op /dev, zie build.screen.sh
+.dev-instance
+.claude/
+*.env
+.DS_Store
+
+# de dataset die de webserver serveert, gemaakt door `npm run models`
+/data/
+# de modelbestanden; alleen de topografie en de f.<id>-bestanden van de plotsoftware staan in git
+/models/*
+!/models/Tomo_plot/
+/models/Tomo_plot/*
+!/models/Tomo_plot/F.files_Web/
+!/models/P/
+/models/P/*
+!/models/P/data/
+/models/P/data/*
+!/models/P/data/topo4c.bin
+# de gzip-versies van de bestanden van de compute engine, ook van `npm run models`
+/backend/**/*.gz
+# checkout van de repo waarin de compute engine wordt gebouwd, zie scripts/backend-import.mjs
+hades_backend_release/
+
+# de bundels van Font Awesome Pro (commerciële licentie, niet herdistribueerbaar); zonder deze map
+# bouwt de app met Font Awesome Free, zie LICENSES.md
+/src/shared/libs/fontawesome/pro/
+
+# gegenereerd door npm run fontawesome:subset, draait als eerste stap van start/watch/build
+src/shared/libs/fontawesome/generated
